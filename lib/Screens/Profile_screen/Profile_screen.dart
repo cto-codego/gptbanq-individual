@@ -523,21 +523,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(4.0),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      CustomImageWidget(
-                          imagePath: StaticAssets.logout,
-                          imageType: 'svg',
-                          height: 25),
-                      const SizedBox(width: 15),
-                      Expanded(
-                        child: Text(
-                          "Log Out",
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
-                              color: CustomColor.errorColor,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500),
-                        ),
+                      Row(
+                        children: [
+                          CustomImageWidget(
+                              imagePath: StaticAssets.logout,
+                              imageType: 'svg',
+                              height: 25),
+                          const SizedBox(width: 7),
+                          Text(
+                            "Log Out",
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.inter(
+                                color: CustomColor.errorColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500),
+                          ),
+                        ],
                       ),
                       CustomImageWidget(
                           imagePath: StaticAssets.arrowRight,
@@ -738,20 +741,24 @@ class CustomActionButton extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            CustomImageWidget(imagePath: icon, imageType: 'svg', height: 18),
-            const SizedBox(width: 15),
-            Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.inter(
-                  color: CustomColor.black,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+            Row(
+              children: [
+                CustomImageWidget(
+                    imagePath: icon, imageType: 'svg', height: 18),
+                const SizedBox(width: 15),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.inter(
+                    color: CustomColor.black,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
+              ],
             ),
             CustomImageWidget(
                 imagePath: StaticAssets.arrowRight,
