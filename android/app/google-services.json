@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "481469423279",
+    "project_id": "gptbanq-individual",
+    "storage_bucket": "gptbanq-individual.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:481469423279:android:6534988c8a7a4037c57e5a",
+        "android_client_info": {
+          "package_name": "com.gptbanq.individual"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcKBXb3O1wnxX4HBxy0oTdN2nL0DVtz58"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
