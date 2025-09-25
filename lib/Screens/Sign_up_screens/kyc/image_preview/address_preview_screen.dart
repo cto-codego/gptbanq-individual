@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -10,7 +11,6 @@ import '../../../../utils/user_data_manager.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/buttons/secondary_button_widget.dart';
-import '../../../../widgets/toast/toast_util.dart';
 import '../../bloc/signup_bloc.dart';
 
 class AddressPreviewScreen extends StatefulWidget {
@@ -38,9 +38,6 @@ class _AddressPreviewScreenState extends State<AddressPreviewScreen> {
         if (state.kycAddressVerifyModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
               context, 'kycStartScreen', (route) => false);
-        } else if (state.kycAddressVerifyModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.kycAddressVerifyModel!.message!);
         }
       },
       child: Scaffold(
@@ -87,8 +84,7 @@ class _AddressPreviewScreenState extends State<AddressPreviewScreen> {
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                     width: 3,
-                                    color: CustomColor.primaryColor
-                                        .withOpacity(0.4)),
+                                    color: CustomColor.primaryColor.withOpacity(0.4)),
                                 image: DecorationImage(
                                     image: FileImage(widget.imageFile),
                                     fit: BoxFit.cover)),
@@ -97,6 +93,7 @@ class _AddressPreviewScreenState extends State<AddressPreviewScreen> {
                       ),
                       Column(
                         children: [
+
                           SecondaryButtonWidget(
                             onPressed: () {
                               Navigator.pop(context);
@@ -104,6 +101,7 @@ class _AddressPreviewScreenState extends State<AddressPreviewScreen> {
                             buttonText: "Retake",
                             apiBackgroundColor: CustomColor.whiteColor,
                           ),
+
                           PrimaryButtonWidget(
                             onPressed: () {
                               UserDataManager()

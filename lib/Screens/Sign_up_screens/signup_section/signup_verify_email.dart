@@ -2,6 +2,7 @@ import 'package:gptbanq/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanq/utils/validator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../Config/bloc/app_bloc.dart';
@@ -31,7 +32,7 @@ class SignupEmailVerifyScreen extends StatefulWidget {
 }
 
 class _SignupEmailVerifyScreenState extends State<SignupEmailVerifyScreen> {
-  final _formKey = GlobalKey<FormState>();
+  final _formKey = new GlobalKey<FormState>();
 
   final TextEditingController _pinControl = TextEditingController();
 

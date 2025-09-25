@@ -20,7 +20,7 @@ class VerifyemailScreen extends StatefulWidget {
 }
 
 class _VerifyemailScreenState extends State<VerifyemailScreen> {
-  final _formkey = GlobalKey<FormState>();
+  final _formkey = new GlobalKey<FormState>();
 
   final TextEditingController _pincontrol = TextEditingController();
 

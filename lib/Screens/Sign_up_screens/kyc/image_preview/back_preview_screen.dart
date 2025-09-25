@@ -37,7 +37,8 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
         if (state.kycIdVerifyModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
               context, 'kycStartScreen', (route) => false);
-        } else if (state.kycIdVerifyModel?.status == 0) {
+        }
+        if (state.kycIdVerifyModel?.status == 0) {
           CustomToast.showError(
               context, "Sorry!", state.kycIdVerifyModel!.message!);
         }

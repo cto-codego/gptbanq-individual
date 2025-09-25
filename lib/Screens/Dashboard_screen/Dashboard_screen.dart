@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/foundation.dart';
 import 'package:gptbanq/Screens/Dashboard_screen/widget/ticket_banner.dart';
 import 'package:gptbanq/Screens/currency_convert_screen/currency_exchange_dashboard_screen.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/widgets/custom_image_widget.dart';
 import 'package:gptbanq/widgets/main_logo_widget.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,7 +31,6 @@ import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/custom_circle_button_widget.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/main/hub_popup_content.dart';
 import '../../widgets/main/iban_container_widget.dart';
 import '../../widgets/main/swift_transaction_details_widget.dart';
 import '../../widgets/main/transaction_card_widget.dart';
@@ -42,7 +41,6 @@ import '../../widgets/toast/toast_helper.dart';
 import '../../widgets/toast/toast_util.dart';
 import '../Profile_screen/Profile_screen.dart';
 import '../Profile_screen/bloc/profile_bloc.dart';
-import '../investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
 import '../no_network_connection/updateapp_screen.dart';
 import 'bloc/dashboard_bloc.dart';
 import 'deposit_screen.dart';
@@ -79,9 +77,6 @@ class _DashboardScreenState extends State<DashboardScreen>
   List notificationList = [];
   String? label = "";
   int? sof = 0;
-
-  bool isAccepted = false;
-  String? pageName;
 
   Future<void> _onRefresh() async {
     debugPrint('_onRefresh');
@@ -223,7 +218,6 @@ class _DashboardScreenState extends State<DashboardScreen>
                   }
                   if (state.termsPdfModel!.status == 1) {
                     User.termsPdf = state.termsPdfModel!.tcpdf!;
-                    User.tccdgpdf = state.termsPdfModel!.tccdgpdf!;
                   }
 
                   if (state.updateModel?.status == 1) {
@@ -579,6 +573,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     bloc: _dashboardBloc,
                     builder: (context, DashboardState state) {
                       final dm = state.dashboardModel;
+
                       return StreamBuilder<Object>(
                           stream: streamController.stream.asBroadcastStream(
                         onListen: (subscription) async {
@@ -872,51 +867,16 @@ class _DashboardScreenState extends State<DashboardScreen>
                                         ],
                                       ),
                                     ),
-                                    if (dm?.ticketopen == 1 || kDebugMode)
+                                    if (dm?.ticketopen == 1)
                                       TicketBanner(label: dm?.ticketopenlabel),
                                     if ((dm?.ticketopen ?? 0) == 0 &&
                                         (User.hidecdg == 0 || kDebugMode))
                                       InkWell(
                                         onTap: () {
-                                          if (User.tcCdg == 0) {
-                                            showModalBottomSheet(
-                                              context: context,
-                                              isScrollControlled: true,
-                                              backgroundColor: Colors.white,
-                                              barrierColor:
-                                                  Colors.black.withOpacity(0.2),
-                                              builder: (context) {
-                                                return TermsContent(
-                                                  pdfLink: User.tccdgpdf,
-                                                  isAccepted: isAccepted,
-                                                  onAcceptedChanged: (value) {
-                                                    isAccepted = value;
-                                                  },
-                                                  onSubmit: () {
-                                                    pageName = "cdg";
-                                                    User.tcCdg = 1;
-                                                    debugPrint("CDG");
-
-                                                    Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            CdgInvestmentDashboardScreen(
-                                                          isTcInvestmentCall:
-                                                              true,
-                                                        ), // Navigate to CryptoScreen
-                                                      ),
-                                                    );
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          } else {
-                                            Navigator.pushNamedAndRemoveUntil(
-                                                context,
-                                                'cdgInvestmentDashboardScreen',
-                                                (route) => false);
-                                          }
+                                          Navigator.pushNamedAndRemoveUntil(
+                                              context,
+                                              'cdgInvestmentDashboardScreen',
+                                              (route) => false);
                                         },
                                         child: Container(
                                           margin: EdgeInsets.only(
@@ -1475,11 +1435,11 @@ class _DashboardScreenState extends State<DashboardScreen>
     );
   }
 
-  void iosPermission() async {
+  void iOS_Permission() async {
     NotificationSettings settings = await _firebaseMessaging.requestPermission(
         alert: true, badge: true, sound: true);
 
-    debugPrint("123Settings registered: ${settings.authorizationStatus}");
+    print("123Settings registered: ${settings.authorizationStatus}");
   }
 
   void firebaseCloudMessaging_Listeners(BuildContext context) {
@@ -1532,39 +1492,33 @@ class _DashboardScreenState extends State<DashboardScreen>
                   .add(RequestForSessionDataEvent(uniqueId: uniqueId));
             }
             break;
-
           case 'custom_open_link':
             final uniqueId = data['unique_id'];
             final url = (data['url'] ?? '').toString();
             final title = (data['title'] ?? '').toString();
             final body = (data['body'] ?? '').toString();
             if (uniqueId != null) {
-              // Root navigator
-              final rootNav = Navigator.of(context, rootNavigator: true);
-              final safeCtx = rootNav.overlay?.context ?? context;
-
               DefaultCustomDialogWidget.showWarningDialog(
-                context: safeCtx,
+                context: context,
                 title: title,
                 subTitle: body,
                 btnCancelText: "Cancel",
                 btnOkText: url.isNotEmpty ? "View" : 'Ok',
                 btnOkOnPress: url.isNotEmpty
                     ? () {
-                  // rootNav.pop(); // close dialog
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    rootNav.push(
-                      MaterialPageRoute(
-                        builder: (_) => WebViewScreen(url: url),
-                      ),
-                    );
-                  });
-                }
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => WebViewScreen(url: url),
+                            ),
+                          );
+                        });
+                      }
                     : null,
               );
             }
             break;
-
           case 'ticket_chat':
             final uniqueId = data['unique_id'];
             if (uniqueId != null) {
@@ -1764,6 +1718,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     } catch (e) {
       debugPrint(e.toString());
     }
+    ;
   }
 
   Approvecoinconvert(RemoteMessage message) {
@@ -1921,6 +1876,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     } catch (e) {
       debugPrint(e.toString());
     }
+    ;
   }
 
   ApprovetransferEurotoiban(RemoteMessage message) {
@@ -2077,6 +2033,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     } catch (e) {
       debugPrint(e.toString());
     }
+    ;
   }
 
   approveBrowserLogin(RemoteMessage message) {
@@ -2269,6 +2226,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     } catch (e) {
       debugPrint(e.toString());
     }
+    ;
   }
 
   paymentConfirmation(RemoteMessage message) {

@@ -104,7 +104,7 @@ class _KycScreenState extends State<KycScreen> {
       bloc: _kycScreenBloc,
       listener: (context, SignupState state) {
         if (state.kycDocumentTypeModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.kycDocumentTypeModel!.message!);
         } else if (state.kycDocumentTypeModel?.status == 1) {
           setState(() {
             // Populate _cardTypes with the document types received from the API response

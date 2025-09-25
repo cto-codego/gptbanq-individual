@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:gptbanq/Screens/update_doc_section/bloc/update_doc_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -130,6 +131,7 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
         setState(() => status = "Please set the second image before matching!");
         if (mounted) _showToastError();
       }
+
     } catch (e) {
       if (mounted) {
         _showToastError();

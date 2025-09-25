@@ -35,7 +35,7 @@ class DashboardState {
   final CardTopUpFeeModel? cardTopUpFeeModel;
   final CardTopUpConfirmModel? cardTopUpConfirmModel;
   final TrxBiometricConfirmationNotificationsModel?
-  trxBiometricConfirmationNotificationsModel;
+      trxBiometricConfirmationNotificationsModel;
   final CardBeneficiaryListModel? cardBeneficiaryListModel;
   final AddCardBeneficiaryModel? addCardBeneficiaryModel;
   final DeleteCardBeneficiaryModel? deleteCardBeneficiaryModel;
@@ -62,6 +62,9 @@ class DashboardState {
 
   final NoResponseModel? noResponseModel;
 
+  final CardLimitTypeModel? cardLimitTypeModel;
+  final CardLimitDefaultTypeModel? cardLimitDefaultTypeModel;
+  final DeleteCardLimitModel? deleteCardLimitModel;
 
   DashboardState({
     this.isloading,
@@ -116,6 +119,9 @@ class DashboardState {
     this.cardIbanGetCustomAccountsModel,
     this.walletTransferIbanListModel,
     this.noResponseModel,
+    this.cardLimitTypeModel,
+    this.cardLimitDefaultTypeModel,
+    this.deleteCardLimitModel,
   });
 
   factory DashboardState.init() {
@@ -129,7 +135,7 @@ class DashboardState {
       ),
       transactiondetailsmodel: Transactiondetailsmodel(),
       cardordermodel:
-      Cardordermodel(isCardOrder: 222, message: '', status: 222),
+          Cardordermodel(isCardOrder: 222, message: '', status: 222),
       noResponseModel: NoResponseModel(message: '', page: '', status: 222),
       debitcardinfo: Debitcardinfo(
           cardDetails: CardinfoDetails(cardNumber: '', cvv: '', expiryDate: ''),
@@ -171,15 +177,15 @@ class DashboardState {
         the3Dsconf: The3Dsconf(status: 222, uniqueId: "", body: ""),
         sof: Sof(sourceOfWealth: 0, sourceOfWealthMsg: ""),
         profileimage:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp0xKoXUryp0JZ1Sxp-99eQiQcFrmA1M1qbQ&usqp=CAU',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp0xKoXUryp0JZ1Sxp-99eQiQcFrmA1M1qbQ&usqp=CAU',
       ),
       giftCardListModel: GiftCardListModel(status: 0, cardList: []),
       giftCardGetFeeTypeModel:
-      GiftCardGetFeeTypeModel(image: '', cardType: [], iban: []),
+          GiftCardGetFeeTypeModel(image: '', cardType: [], iban: []),
       giftCardGetFeeDataModel: GiftCardGetFeeDataModel(
           image: '', cardType: [], plan: [], status: 222),
       buyGiftCardConfirmModel:
-      BuyGiftCardConfirmModel(status: 222, message: ''),
+          BuyGiftCardConfirmModel(status: 222, message: ''),
       giftCardDetailsModel: GiftCardDetailsModel(
           status: 222,
           image: "",
@@ -229,6 +235,7 @@ class DashboardState {
             fullcardnumber: "",
             expiry: "",
             cvv: "",
+            provider: "",
             cardImage: "",
             cardType: "",
             balance: "",
@@ -239,7 +246,10 @@ class DashboardState {
             symbol: "",
             cardTrx: [],
             cid: "",
+            topupBlock: 0,
+            topupBlockMsg: "",
             cardSetting: CardSetting(
+                blockCardScreenMessage: "",
                 online: '0',
                 contactless: '0',
                 recurring: '0',
@@ -256,30 +266,30 @@ class DashboardState {
           status: 222, loadAmount: "", totalFee: "", totalPay: "", symbol: ""),
       cardTopUpConfirmModel: CardTopUpConfirmModel(status: 222, message: ""),
       trxBiometricConfirmationNotificationsModel:
-      TrxBiometricConfirmationNotificationsModel(
-          status: 222,
-          data: Data(
-              title: "", image: "", challengeExpiresAfter: "", body: "")),
+          TrxBiometricConfirmationNotificationsModel(
+              status: 222,
+              data: Data(
+                  title: "", image: "", challengeExpiresAfter: "", body: "")),
       cardBeneficiaryListModel: CardBeneficiaryListModel(
         status: 222,
         data: [],
       ),
       addCardBeneficiaryModel:
-      AddCardBeneficiaryModel(status: 222, message: ""),
+          AddCardBeneficiaryModel(status: 222, message: ""),
       deleteCardBeneficiaryModel:
-      DeleteCardBeneficiaryModel(status: 222, message: ""),
+          DeleteCardBeneficiaryModel(status: 222, message: ""),
       cardToCardTransferFeeModel: CardToCardTransferFeeModel(
           status: 222, currecny: "", loadCardFee: "", totalPay: ""),
       cardToCardTransferConfirmModel:
-      CardToCardTransferConfirmModel(status: 222, message: ""),
+          CardToCardTransferConfirmModel(status: 222, message: ""),
       downloadTransactionModel:
-      DownloadTransactionModel(status: 222, filelink: ""),
+          DownloadTransactionModel(status: 222, filelink: ""),
       transactionApprovedModel:
-      TransactionApprovedModel(status: 222, message: ""),
+          TransactionApprovedModel(status: 222, message: ""),
       ibanCurrencyModel: IbanCurrencyModel(
           status: 222, iswallet: 0, message: "", currency: [], iban: []),
       ibanKycCheckModel:
-      IbanKycCheckModel(status: 222, sumsubtoken: "", message: ""),
+          IbanKycCheckModel(status: 222, sumsubtoken: "", message: ""),
       swiftAddBeneficiaryModel: SwiftAddBeneficiaryModel(
           status: 222, curreny: [], country: [], iban: []),
       swiftDepositModel: SwiftDepositModel(
@@ -339,12 +349,30 @@ class DashboardState {
             yesterday: [],
           )),
       createIbanListModel:
-      CreateIbanListModel(status: 222, message: "", iban: []),
-      termsPdfModel: TermsPdfModel(status: 222, message: "", tcpdf: "", tccdgpdf: ""),
+          CreateIbanListModel(status: 222, message: "", iban: []),
+      termsPdfModel: TermsPdfModel(status: 222, message: "", tcpdf: ""),
       cardIbanGetCustomAccountsModel: CardIbanGetCustomAccountsModel(
           status: 222, message: "", ibaninfo: []),
       walletTransferIbanListModel: WalletTransferIbanListModel(
           status: 222, message: "", senderIban: [], receiverIban: []),
+      cardLimitTypeModel: CardLimitTypeModel(
+          status: 222, message: "", type: [], currency: [], period: []),
+      cardLimitDefaultTypeModel: CardLimitDefaultTypeModel(
+        status: 222,
+        message: "",
+        cardLimit: [
+          CardLimit(
+            limitId: "",
+            type: "",
+            currency: "",
+            maxAmount: "",
+            maxAttempts: "",
+            period: "",
+            lastupdate: "",
+          )
+        ],
+      ),
+      deleteCardLimitModel: DeleteCardLimitModel(status: 222, message: ""),
     );
   }
 
@@ -383,7 +411,7 @@ class DashboardState {
     CardTopUpFeeModel? cardTopUpFeeModel,
     CardTopUpConfirmModel? cardTopUpConfirmModel,
     TrxBiometricConfirmationNotificationsModel?
-    trxBiometricConfirmationNotificationsModel,
+        trxBiometricConfirmationNotificationsModel,
     CardBeneficiaryListModel? cardBeneficiaryListModel,
     AddCardBeneficiaryModel? addCardBeneficiaryModel,
     DeleteCardBeneficiaryModel? deleteCardBeneficiaryModel,
@@ -402,7 +430,9 @@ class DashboardState {
     TermsPdfModel? termsPdfModel,
     CardIbanGetCustomAccountsModel? cardIbanGetCustomAccountsModel,
     WalletTransferIbanListModel? walletTransferIbanListModel,
-
+    CardLimitTypeModel? cardLimitTypeModel,
+    CardLimitDefaultTypeModel? cardLimitDefaultTypeModel,
+    DeleteCardLimitModel? deleteCardLimitModel,
   }) {
     return DashboardState(
       isloading: isloading,
@@ -420,11 +450,11 @@ class DashboardState {
       dashboardModel: dashboardModel ?? this.dashboardModel,
       giftCardListModel: giftCardListModel ?? this.giftCardListModel,
       giftCardGetFeeTypeModel:
-      giftCardGetFeeTypeModel ?? this.giftCardGetFeeTypeModel,
+          giftCardGetFeeTypeModel ?? this.giftCardGetFeeTypeModel,
       giftCardGetFeeDataModel:
-      giftCardGetFeeDataModel ?? this.giftCardGetFeeDataModel,
+          giftCardGetFeeDataModel ?? this.giftCardGetFeeDataModel,
       buyGiftCardConfirmModel:
-      buyGiftCardConfirmModel ?? this.buyGiftCardConfirmModel,
+          buyGiftCardConfirmModel ?? this.buyGiftCardConfirmModel,
       giftCardDetailsModel: giftCardDetailsModel ?? this.giftCardDetailsModel,
       giftCardDeleteModel: giftCardDeleteModel ?? this.giftCardDeleteModel,
       giftCardShareModel: giftCardShareModel,
@@ -433,50 +463,54 @@ class DashboardState {
       cardTypeModel: cardTypeModel ?? this.cardTypeModel,
       cardOderDetailsModel: cardOderDetailsModel ?? this.cardOderDetailsModel,
       cardOrderConfirmModel:
-      cardOrderConfirmModel ?? this.cardOrderConfirmModel,
+          cardOrderConfirmModel ?? this.cardOrderConfirmModel,
       userCardDetailsModel: userCardDetailsModel ?? this.userCardDetailsModel,
       cardSettingsModel: cardSettingsModel ?? this.cardSettingsModel,
       cardActiveModel: cardActiveModel ?? this.cardActiveModel,
       cardBlockUnblockModel:
-      cardBlockUnblockModel ?? this.cardBlockUnblockModel,
+          cardBlockUnblockModel ?? this.cardBlockUnblockModel,
       cardReplaceModel: cardReplaceModel ?? this.cardReplaceModel,
       cardIbanListModel: cardIbanListModel ?? this.cardIbanListModel,
       cardTopUpFeeModel: cardTopUpFeeModel ?? this.cardTopUpFeeModel,
       cardTopUpConfirmModel:
-      cardTopUpConfirmModel ?? this.cardTopUpConfirmModel,
+          cardTopUpConfirmModel ?? this.cardTopUpConfirmModel,
       trxBiometricConfirmationNotificationsModel:
-      trxBiometricConfirmationNotificationsModel ??
-          this.trxBiometricConfirmationNotificationsModel,
+          trxBiometricConfirmationNotificationsModel ??
+              this.trxBiometricConfirmationNotificationsModel,
       cardBeneficiaryListModel:
-      cardBeneficiaryListModel ?? this.cardBeneficiaryListModel,
+          cardBeneficiaryListModel ?? this.cardBeneficiaryListModel,
       addCardBeneficiaryModel:
-      addCardBeneficiaryModel ?? this.addCardBeneficiaryModel,
+          addCardBeneficiaryModel ?? this.addCardBeneficiaryModel,
       deleteCardBeneficiaryModel:
-      deleteCardBeneficiaryModel ?? this.deleteCardBeneficiaryModel,
+          deleteCardBeneficiaryModel ?? this.deleteCardBeneficiaryModel,
       cardToCardTransferFeeModel:
-      cardToCardTransferFeeModel ?? this.cardToCardTransferFeeModel,
+          cardToCardTransferFeeModel ?? this.cardToCardTransferFeeModel,
       cardToCardTransferConfirmModel:
-      cardToCardTransferConfirmModel ?? this.cardToCardTransferConfirmModel,
+          cardToCardTransferConfirmModel ?? this.cardToCardTransferConfirmModel,
       downloadTransactionModel:
-      downloadTransactionModel ?? this.downloadTransactionModel,
+          downloadTransactionModel ?? this.downloadTransactionModel,
       transactionApprovedModel:
-      transactionApprovedModel ?? this.transactionApprovedModel,
+          transactionApprovedModel ?? this.transactionApprovedModel,
       ibanCurrencyModel: ibanCurrencyModel ?? this.ibanCurrencyModel,
       ibanKycCheckModel: ibanKycCheckModel ?? this.ibanKycCheckModel,
       transactionListModel: transactionListModel ?? this.transactionListModel,
       swiftAddBeneficiaryModel:
-      swiftAddBeneficiaryModel ?? this.swiftAddBeneficiaryModel,
+          swiftAddBeneficiaryModel ?? this.swiftAddBeneficiaryModel,
       swiftDepositModel: swiftDepositModel ?? this.swiftDepositModel,
       depositDashboardModel:
-      depositDashboardModel ?? this.depositDashboardModel,
+          depositDashboardModel ?? this.depositDashboardModel,
       convertCurrencyListModel:
-      convertCurrencyListModel ?? this.convertCurrencyListModel,
+          convertCurrencyListModel ?? this.convertCurrencyListModel,
       createIbanListModel: createIbanListModel ?? this.createIbanListModel,
       termsPdfModel: termsPdfModel ?? this.termsPdfModel,
       cardIbanGetCustomAccountsModel:
-      cardIbanGetCustomAccountsModel ?? this.cardIbanGetCustomAccountsModel,
+          cardIbanGetCustomAccountsModel ?? this.cardIbanGetCustomAccountsModel,
       walletTransferIbanListModel:
-      walletTransferIbanListModel ?? this.walletTransferIbanListModel,
+          walletTransferIbanListModel ?? this.walletTransferIbanListModel,
+      cardLimitTypeModel: cardLimitTypeModel ?? this.cardLimitTypeModel,
+      cardLimitDefaultTypeModel:
+          cardLimitDefaultTypeModel ?? this.cardLimitDefaultTypeModel,
+      deleteCardLimitModel: deleteCardLimitModel ?? this.deleteCardLimitModel,
     );
   }
 }

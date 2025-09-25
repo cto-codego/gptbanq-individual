@@ -1,59 +1,62 @@
 import 'package:gptbanq/Models/Card_details_model.dart';
 import 'package:gptbanq/Models/Dashboard_model.dart';
 import 'package:gptbanq/Models/beneficiary/swift_add_beneficiary_model.dart';
+import 'package:gptbanq/Models/card/add_card_beneficiary_model.dart';
+import 'package:gptbanq/Models/card/card_active_model.dart';
+import 'package:gptbanq/Models/card/card_beneficiary_list_model.dart';
+import 'package:gptbanq/Models/card/card_block_unblock_model.dart';
+import 'package:gptbanq/Models/card/card_details_model.dart';
+import 'package:gptbanq/Models/card/card_iban_get_custom_account_model.dart';
+import 'package:gptbanq/Models/card/card_iban_list_model.dart';
+import 'package:gptbanq/Models/card/card_limit_default_type_model.dart';
+import 'package:gptbanq/Models/card/card_limit_type_model.dart';
+import 'package:gptbanq/Models/card/card_list_model.dart';
+import 'package:gptbanq/Models/card/card_order_confirm_model.dart';
+import 'package:gptbanq/Models/card/card_order_details_model.dart';
+import 'package:gptbanq/Models/card/card_order_type_model.dart';
+import 'package:gptbanq/Models/card/card_replace_model.dart';
+import 'package:gptbanq/Models/card/card_settings_model.dart';
+import 'package:gptbanq/Models/card/card_to_card_transfer_confirm_model.dart';
+import 'package:gptbanq/Models/card/card_to_card_transfer_fee_model.dart';
+import 'package:gptbanq/Models/card/card_topup_confirm_model.dart';
+import 'package:gptbanq/Models/card/card_topup_fee_model.dart';
+import 'package:gptbanq/Models/card/card_type_model.dart';
+import 'package:gptbanq/Models/card/delete_card_beneficiary_model.dart';
+import 'package:gptbanq/Models/card/delete_card_limit_model.dart';
 import 'package:gptbanq/Models/card_ordermodel.dart';
+import 'package:gptbanq/Models/convert/convert_currency_list_model.dart';
+import 'package:gptbanq/Models/dashboard/create_iban_list_model.dart';
 import 'package:gptbanq/Models/dashboard/deposit_dashboard_model.dart';
+import 'package:gptbanq/Models/dashboard/iban_currency_model.dart';
+import 'package:gptbanq/Models/dashboard/iban_kyc_check_model.dart';
+import 'package:gptbanq/Models/dashboard/no_response_model.dart';
 import 'package:gptbanq/Models/dashboard/swift_deposit_model.dart';
 import 'package:gptbanq/Models/dashboard/terms_pdf_model.dart';
+import 'package:gptbanq/Models/dashboard/transaction_list_model.dart';
 import 'package:gptbanq/Models/debit_card_model.dart';
 import 'package:gptbanq/Models/debitcardinfo_model.dart';
+import 'package:gptbanq/Models/download_transaction_model.dart';
 import 'package:gptbanq/Models/gift_card/buy_gift_card_confirm_model.dart';
+import 'package:gptbanq/Models/gift_card/gift_card_delete_model.dart';
+import 'package:gptbanq/Models/gift_card/gift_card_details_model.dart';
+import 'package:gptbanq/Models/gift_card/gift_card_get_fee_data_model.dart';
 import 'package:gptbanq/Models/gift_card/gift_card_get_fee_type_model.dart';
+import 'package:gptbanq/Models/gift_card/gift_card_list_model.dart';
+import 'package:gptbanq/Models/gift_card/gift_card_share_model.dart';
+import 'package:gptbanq/Models/iban_list/iban_list.dart';
 import 'package:gptbanq/Models/pdf_model.dart';
 import 'package:gptbanq/Models/status_model.dart';
+import 'package:gptbanq/Models/transaction_approved_model.dart';
 import 'package:gptbanq/Models/transactiondetailsModel.dart';
+import 'package:gptbanq/Models/trx_biometric_confirmation_notifications_model.dart';
 import 'package:gptbanq/Models/update_model.dart';
-import 'package:gptbanq/Screens/Dashboard_screen/bloc/dashboard_respotary.dart';
+import 'package:gptbanq/Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
 import 'package:gptbanq/utils/api_exception.dart';
 import 'package:gptbanq/utils/connectivity_manager.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 
-import '../../../Models/card/add_card_beneficiary_model.dart';
-import '../../../Models/card/card_active_model.dart';
-import '../../../Models/card/card_beneficiary_list_model.dart';
-import '../../../Models/card/card_block_unblock_model.dart';
-import '../../../Models/card/card_details_model.dart';
-import '../../../Models/card/card_iban_get_custom_account_model.dart';
-import '../../../Models/card/card_iban_list_model.dart';
-import '../../../Models/card/card_list_model.dart';
-import '../../../Models/card/card_order_confirm_model.dart';
-import '../../../Models/card/card_order_details_model.dart';
-import '../../../Models/card/card_order_type_model.dart';
-import '../../../Models/card/card_replace_model.dart';
-import '../../../Models/card/card_settings_model.dart';
-import '../../../Models/card/card_to_card_transfer_confirm_model.dart';
-import '../../../Models/card/card_to_card_transfer_fee_model.dart';
-import '../../../Models/card/card_topup_confirm_model.dart';
-import '../../../Models/card/card_topup_fee_model.dart';
-import '../../../Models/card/card_type_model.dart';
-import '../../../Models/card/delete_card_beneficiary_model.dart';
-import '../../../Models/convert/convert_currency_list_model.dart';
-import '../../../Models/dashboard/iban_currency_model.dart';
-import '../../../Models/dashboard/iban_kyc_check_model.dart';
-import '../../../Models/dashboard/create_iban_list_model.dart';
-import '../../../Models/dashboard/no_response_model.dart';
-import '../../../Models/dashboard/transaction_list_model.dart';
-import '../../../Models/download_transaction_model.dart';
-import '../../../Models/gift_card/gift_card_delete_model.dart';
-import '../../../Models/gift_card/gift_card_details_model.dart';
-import '../../../Models/gift_card/gift_card_get_fee_data_model.dart';
-import '../../../Models/gift_card/gift_card_list_model.dart';
-import '../../../Models/gift_card/gift_card_share_model.dart';
-import '../../../Models/iban_list/iban_list.dart';
-import '../../../Models/transaction_approved_model.dart';
-import '../../../Models/trx_biometric_confirmation_notifications_model.dart';
-import '../../../Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
+import 'dashboard_respotary.dart';
 
 part 'dashboard_event.dart';
 
@@ -74,7 +77,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           DashboardModel dashboardModel =
-              await _dashboardRespotary.getdashboard();
+          await _dashboardRespotary.getdashboard();
 
           emit(state.update(
             isloading: false,
@@ -145,7 +148,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           DebitFees debitFees =
-              await _dashboardRespotary.ordercard(type: event.type);
+          await _dashboardRespotary.ordercard(type: event.type);
 
           emit(state.update(isloading: false, debitFees: debitFees));
         } else {
@@ -229,7 +232,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           DebitFees debitFees =
-              await _dashboardRespotary.debitcardfees(type: event.type);
+          await _dashboardRespotary.debitcardfees(type: event.type);
 
           emit(state.update(isloading: false, debitFees: debitFees));
         } else {
@@ -295,7 +298,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           CardDetails cardDetails =
-              await _dashboardRespotary.DebitCarddetails();
+          await _dashboardRespotary.DebitCarddetails();
 
           emit(state.update(isloading: false, cardDetails: cardDetails));
         } else {
@@ -358,8 +361,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           StatusModel statusModel =
-              await _dashboardRespotary.approveEurotocrypto(
-                  completed: event.completed, uniqueId: event.uniqueId);
+          await _dashboardRespotary.approveEurotocrypto(
+              completed: event.completed, uniqueId: event.uniqueId);
 
           emit(state.update(isloading: false, statusModel: statusModel));
         } else {
@@ -380,7 +383,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           Transactiondetailsmodel cardDetails =
-              await _dashboardRespotary.transactiondetails(id: event.uniqueId);
+          await _dashboardRespotary.transactiondetails(id: event.uniqueId);
 
           emit(state.update(
               isloading: false, transactiondetailsmodel: cardDetails));
@@ -402,7 +405,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           Pdfmodel statusModel =
-              await _dashboardRespotary.Dawnloadinvoice(id: event.uniqueId);
+          await _dashboardRespotary.Dawnloadinvoice(id: event.uniqueId);
 
           emit(state.update(isloading: false, pdfmodel: statusModel));
         } else {
@@ -465,10 +468,10 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           StatusModel debitcardinfo =
-              await _dashboardRespotary.updateCardSetting(
-                  cardId: event.cardId,
-                  settingName: event.settingName,
-                  settingValue: event.settingValue);
+          await _dashboardRespotary.updateCardSetting(
+              cardId: event.cardId,
+              settingName: event.settingName,
+              settingValue: event.settingValue);
 
           emit(state.update(isloading: false, statusModel: debitcardinfo));
         } else {
@@ -489,8 +492,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           StatusModel debitcardinfo =
-              await _dashboardRespotary.approvmovewalletsfun(
-                  completed: event.completed, uniqueId: event.uniqueId);
+          await _dashboardRespotary.approvmovewalletsfun(
+              completed: event.completed, uniqueId: event.uniqueId);
 
           emit(state.update(isloading: false, statusModel: debitcardinfo));
         } else {
@@ -815,7 +818,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-              await _dashboardRespotary.cardOrderConfirm(ibanId: event.ibanId);
+          await _dashboardRespotary.cardOrderConfirm(ibanId: event.ibanId);
 
           if (response is StatusModel) {
             emit(state.update(isloading: false, statusModel: response));
@@ -987,7 +990,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-              await _dashboardRespotary.cardTopupFee(ibanId: event.ibanId);
+          await _dashboardRespotary.cardTopupFee(ibanId: event.ibanId);
 
           if (response is StatusModel) {
             emit(state.update(isloading: false, statusModel: response));
@@ -1012,7 +1015,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-              await _dashboardRespotary.cardTopupConfirm(ibanId: event.ibanId);
+          await _dashboardRespotary.cardTopupConfirm(ibanId: event.ibanId);
 
           if (response is StatusModel) {
             emit(state.update(isloading: false, statusModel: response));
@@ -1188,7 +1191,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic data =
-              await _dashboardRespotary.downloadTransactionStatement();
+          await _dashboardRespotary.downloadTransactionStatement();
 
           emit(state.update(isloading: false, transactionListModel: data));
         } else {
@@ -1218,11 +1221,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CreateibanEvent) {
@@ -1244,11 +1247,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is GetIbanCurrencyEvent) {
@@ -1267,11 +1270,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is getMultipleIbanEvent) {
@@ -1280,7 +1283,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-              await _dashboardRespotary.getIbanList(currency: event.currency!);
+          await _dashboardRespotary.getIbanList(currency: event.currency);
 
           if (response is StatusModel) {
             emit(state.update(isloading: false, statusModel: response));
@@ -1291,11 +1294,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is IbanSumSubVerified) {
@@ -1311,11 +1314,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is DynamicBeneficiaryCurrencyEvent) {
@@ -1331,11 +1334,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is SwiftDepositEvent) {
@@ -1350,11 +1353,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is SwiftTermsEvent) {
@@ -1370,11 +1373,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is DepositAccountDetailsEvent) {
@@ -1393,11 +1396,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           ));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ConvertCurrencyListEvent) {
@@ -1447,7 +1450,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-              await _dashboardRespotary.cardIbanGetCustomAccountDetails();
+          await _dashboardRespotary.cardIbanGetCustomAccountDetails();
 
           emit(state.update(
               isloading: false, cardIbanGetCustomAccountsModel: response));
@@ -1455,11 +1458,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CardTopUpIbanCallEvent) {
@@ -1468,7 +1471,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-              await _dashboardRespotary.cardTopUpIbanGetCustomAccountDetails();
+          await _dashboardRespotary.cardTopUpIbanGetCustomAccountDetails();
 
           emit(state.update(
               isloading: false, cardIbanGetCustomAccountsModel: response));
@@ -1476,11 +1479,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is WalletTransferIbanListEvent) {
@@ -1518,6 +1521,155 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(
             isloading: false,
             noResponseModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CardLimitTypeEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.cardLimitType();
+
+          emit(state.update(
+            isloading: false,
+            cardLimitTypeModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CardLimitDefaultTypeEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.cardLimitDefaultType();
+
+          emit(state.update(
+            isloading: false,
+            cardLimitDefaultTypeModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is AddCardLimitEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.addCardLimitType(
+              currency: event.currency,
+              editType: event.editType,
+              maxAmount: event.maxAmount,
+              type: event.type,
+              maxAttempts: event.maxAttempts,
+              period: event.period);
+
+          emit(state.update(
+            isloading: false,
+            statusModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is UpdateCardLimitEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.updateCardLimitType(
+              maxAmount: event.maxAmount,
+              maxAttempts: event.maxAttempts,
+              limitId: event.limitId);
+
+          emit(state.update(
+            isloading: false,
+            statusModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CardChangePinEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel =
+          await _dashboardRespotary.cardChangePinApi(pin: event.pin);
+
+          emit(state.update(
+            isloading: false,
+            statusModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is DeleteCardLimitTypeEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.deleteCardLimitTypeApi(
+              limitId: event.limitId);
+
+          emit(state.update(
+            isloading: false,
+            deleteCardLimitModel: dataModel,
           ));
         } else {
           emit(state.update(isloading: false));

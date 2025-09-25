@@ -20,6 +20,7 @@ import 'package:gptbanq/utils/connectivity_manager.dart';
 import 'package:gptbanq/utils/user_data_manager.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:meta/meta.dart';
 
 import '../../../Models/kyc/get_kyc_user_status_model.dart';
 import '../../../Models/kyc/kyc_address_verify_model.dart';

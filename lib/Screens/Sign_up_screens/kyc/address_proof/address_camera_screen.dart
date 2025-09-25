@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import '../image_preview/address_preview_screen.dart';
 
 class CameraScreen extends StatefulWidget {
-  const CameraScreen({super.key});
+  const CameraScreen({Key? key}) : super(key: key);
 
   @override
   _CameraScreenState createState() => _CameraScreenState();
