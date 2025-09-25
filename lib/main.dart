@@ -12,6 +12,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart' as geo;
 import 'package:permission_handler/permission_handler.dart';
 
+import 'Screens/support_ticket/support_ticket_chat_screen.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -53,10 +54,28 @@ class _MyAppState extends State<MyApp> {
   }
 
   void _handleMessage(RemoteMessage message) {
-    if (mounted) {
-      Application.navKey.currentState
-          ?.pushNamedAndRemoveUntil('dashboard', (route) => false);
+    final data = message.data;
+    final category = data['category']?.toString();
+
+    if (category == 'ticket_chat') {
+      final id = data['unique_id']?.toString();
+      if (id != null && id.isNotEmpty) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          Application.navKey.currentState?.push(
+            MaterialPageRoute(
+              builder: (_) => SupportTicketChatScreen(
+                ticketTitle: id,
+                ticketCode: id,
+              ),
+            ),
+          );
+        });
+        return;
+      }
     }
+
+    Application.navKey.currentState
+        ?.pushNamedAndRemoveUntil('dashboard', (route) => false);
   }
 
   @override

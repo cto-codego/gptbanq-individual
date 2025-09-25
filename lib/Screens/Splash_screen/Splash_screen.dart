@@ -7,8 +7,10 @@ import 'package:gptbanq/utils/input_fields/custom_color.dart';
 import 'package:gptbanq/utils/location_serveci.dart';
 import 'package:gptbanq/utils/user_data_manager.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../Config/bloc/app_respotary.dart';
@@ -35,17 +37,51 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    _boot();
+  }
+
+  Future<void> _boot() async {
     // One-shot boot work.
     _appRespo.getUserStatus();
     User.Screen = 'Splash';
     _initFcmListeners();
     _customColor.loadColors();
 
-    // Kick the first state check.
-    Future<void>.delayed(const Duration(seconds: 3), () {
-      if (!mounted) return;
-      _appBloc.add(UserstatusEvent());
-    });
+    // 1) Check for app update FIRST. If update available -> go to update screen and STOP.
+    final redirectedToUpdate = await _checkForUpdateAndMaybeRedirect();
+    if (redirectedToUpdate) return;
+
+    // 2) No update required: continue with normal flow.
+    if (!mounted) return;
+    await Future<void>.delayed(const Duration(seconds: 3));
+    if (!mounted) return;
+    _appBloc.add(UserstatusEvent());
+  }
+
+  /// Returns true if we redirected to update screen.
+  Future<bool> _checkForUpdateAndMaybeRedirect() async {
+    try {
+      final upgrader = Upgrader(
+        debugLogging: kDebugMode,
+        // If you only want **mandatory** updates to redirect, set minAppVersion in store or via backend
+        // and replace the condition below with: (await upgrader.initialize()) && upgrader.blocked()
+      );
+      await upgrader.initialize();
+
+      if (!mounted) return false;
+
+      // Redirect whenever an update is available.
+      if (upgrader.isUpdateAvailable()) {
+        // Optional: persist release notes or target version if your UpdateAppScreen needs it.
+        // UserDataManager().statusTitleSave('Update available'); // example
+        Navigator.pushNamedAndRemoveUntil(
+            context, 'updateAppScreen', (_) => false);
+        return true;
+      }
+    } catch (e) {
+      debugPrint('Upgrader check failed: $e');
+    }
+    return false;
   }
 
   @override
@@ -79,6 +115,8 @@ class _SplashScreenState extends State<SplashScreen> {
                 _goNamed('getpin');
               case UpdateDocScreenState():
                 _goNamed('updateDocScreen');
+              case UnderMaintenanceState():
+                _goNamed('underMaintenanceScreen');
 
               case LockScreenState():
                 final message = await UserDataManager().getStatusMessage();

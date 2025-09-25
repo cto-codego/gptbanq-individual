@@ -1,6 +1,8 @@
 class StaticAssets {
   static const String whiteLogo = 'assets/logo/white-logo.png';
   static const String mainLogo = 'assets/logo/applogo.png';
+  static const String appIcon = 'images/icon/logo.png';
+
 
   // static const String appIcon = 'assets/logo/applogo.png';
 

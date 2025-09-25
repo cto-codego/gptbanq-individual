@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/foundation.dart';
+import 'package:gptbanq/Screens/Dashboard_screen/widget/ticket_banner.dart';
 import 'package:gptbanq/Screens/currency_convert_screen/currency_exchange_dashboard_screen.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/widgets/custom_image_widget.dart';
@@ -25,6 +27,7 @@ import '../../utils/input_fields/custom_color.dart';
 import '../../utils/location_serveci.dart';
 import '../../utils/permissions/permission_manager.dart';
 import '../../utils/user_data_manager.dart';
+import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/custom_circle_button_widget.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
@@ -34,6 +37,7 @@ import '../../widgets/main/swift_transaction_details_widget.dart';
 import '../../widgets/main/transaction_card_widget.dart';
 import '../../widgets/main/transaction_details_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
+import '../../widgets/toast/default_custom_dialog_widget.dart';
 import '../../widgets/toast/toast_helper.dart';
 import '../../widgets/toast/toast_util.dart';
 import '../Profile_screen/Profile_screen.dart';
@@ -574,6 +578,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                 child: BlocBuilder(
                     bloc: _dashboardBloc,
                     builder: (context, DashboardState state) {
+                      final dm = state.dashboardModel;
                       return StreamBuilder<Object>(
                           stream: streamController.stream.asBroadcastStream(
                         onListen: (subscription) async {
@@ -867,7 +872,10 @@ class _DashboardScreenState extends State<DashboardScreen>
                                         ],
                                       ),
                                     ),
-                                    if (User.hidecdg == 0)
+                                    if (dm?.ticketopen == 1 || kDebugMode)
+                                      TicketBanner(label: dm?.ticketopenlabel),
+                                    if ((dm?.ticketopen ?? 0) == 0 &&
+                                        (User.hidecdg == 0 || kDebugMode))
                                       InkWell(
                                         onTap: () {
                                           if (User.tcCdg == 0) {
@@ -875,7 +883,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                                               context: context,
                                               isScrollControlled: true,
                                               backgroundColor: Colors.white,
-                                              barrierColor: Colors.black.withOpacity(0.2),
+                                              barrierColor:
+                                                  Colors.black.withOpacity(0.2),
                                               builder: (context) {
                                                 return TermsContent(
                                                   pdfLink: User.tccdgpdf,
@@ -893,8 +902,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                       MaterialPageRoute(
                                                         builder: (context) =>
                                                             CdgInvestmentDashboardScreen(
-                                                              isTcInvestmentCall: true,
-                                                            ), // Navigate to CryptoScreen
+                                                          isTcInvestmentCall:
+                                                              true,
+                                                        ), // Navigate to CryptoScreen
                                                       ),
                                                     );
                                                   },
@@ -1214,7 +1224,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                             .today![index];
                                                         return TransactionCardWidget(
                                                           uniqueId:
-                                                              today.unique_id!,
+                                                              today.uniqueId!,
                                                           image: today.image,
                                                           beneficiaryName: today
                                                               .beneficiaryName!,
@@ -1227,8 +1237,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                           status: today.status!,
                                                           type: today.type!,
                                                           onTap: () {
-                                                            trx_uniquid = today
-                                                                .unique_id!;
+                                                            trx_uniquid =
+                                                                today.uniqueId!;
                                                             _dashboardBloc.add(
                                                                 transactiondetailsEvent(
                                                                     uniqueId:
@@ -1265,7 +1275,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                         return TransactionCardWidget(
                                                           uniqueId:
                                                               yesterdayList
-                                                                  .unique_id!,
+                                                                  .uniqueId!,
                                                           image: yesterdayList
                                                               .image,
                                                           beneficiaryName:
@@ -1285,7 +1295,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                           onTap: () {
                                                             trx_uniquid =
                                                                 yesterdayList
-                                                                    .unique_id!;
+                                                                    .uniqueId!;
                                                             _dashboardBloc.add(
                                                                 transactiondetailsEvent(
                                                                     uniqueId:
@@ -1465,11 +1475,11 @@ class _DashboardScreenState extends State<DashboardScreen>
     );
   }
 
-  void iOS_Permission() async {
+  void iosPermission() async {
     NotificationSettings settings = await _firebaseMessaging.requestPermission(
         alert: true, badge: true, sound: true);
 
-    print("123Settings registered: ${settings.authorizationStatus}");
+    debugPrint("123Settings registered: ${settings.authorizationStatus}");
   }
 
   void firebaseCloudMessaging_Listeners(BuildContext context) {
@@ -1520,6 +1530,46 @@ class _DashboardScreenState extends State<DashboardScreen>
             if (uniqueId != null) {
               _dashboardBloc
                   .add(RequestForSessionDataEvent(uniqueId: uniqueId));
+            }
+            break;
+
+          case 'custom_open_link':
+            final uniqueId = data['unique_id'];
+            final url = (data['url'] ?? '').toString();
+            final title = (data['title'] ?? '').toString();
+            final body = (data['body'] ?? '').toString();
+            if (uniqueId != null) {
+              // Root navigator
+              final rootNav = Navigator.of(context, rootNavigator: true);
+              final safeCtx = rootNav.overlay?.context ?? context;
+
+              DefaultCustomDialogWidget.showWarningDialog(
+                context: safeCtx,
+                title: title,
+                subTitle: body,
+                btnCancelText: "Cancel",
+                btnOkText: url.isNotEmpty ? "View" : 'Ok',
+                btnOkOnPress: url.isNotEmpty
+                    ? () {
+                  // rootNav.pop(); // close dialog
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    rootNav.push(
+                      MaterialPageRoute(
+                        builder: (_) => WebViewScreen(url: url),
+                      ),
+                    );
+                  });
+                }
+                    : null,
+              );
+            }
+            break;
+
+          case 'ticket_chat':
+            final uniqueId = data['unique_id'];
+            if (uniqueId != null) {
+              _dashboardBloc.add(DashboarddataEvent());
+              _dashboardBloc.add(checkcardEvent());
             }
             break;
 

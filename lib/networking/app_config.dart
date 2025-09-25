@@ -409,4 +409,14 @@ class AppConfig {
 
   //device info
   static const String codegoRequestForSessionDataApi = 'sendevicedetail';
+
+
+  //support ticket
+  static const String supportTicketDataListApi = 'ticket_listopenticket';
+  static const String supportTicketChatDetailsApi = 'ticket_getTicketdetail';
+  static const String supportTicketSendMessageApi = 'ticket_sendMsg';
+  static const String supportTicketSendFileApi = 'ticket_sendFile';
+
+
+
 }
