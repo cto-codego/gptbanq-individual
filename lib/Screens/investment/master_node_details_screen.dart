@@ -1,5 +1,6 @@
 import 'package:gptbanq/Screens/investment/bloc/investment_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanq/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
@@ -450,7 +451,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                           child: Column(
                             children: [
                               const Padding(
-                                padding: EdgeInsets.symmetric(
+                                padding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 10),
                                 child: Row(
                                   mainAxisAlignment:

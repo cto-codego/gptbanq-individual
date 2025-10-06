@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ffi';
 
 import 'package:gptbanq/Models/crypto/stake_custom_period_model.dart';
 import 'package:gptbanq/Models/stake/iban_get_custom_account_model.dart';

@@ -1,13 +1,14 @@
 import 'dart:convert';
 
 import 'package:gptbanq/Models/application.dart';
-import 'package:gptbanq/Screens/Splash_screen/Welcom_screen.dart';
+import 'package:gptbanq/Screens/Splash_screen/welcome_screen.dart';
 import 'package:gptbanq/Screens/no_network_connection/no_network_connection.dart';
 import 'package:gptbanq/utils/connectionStatusSingleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 import 'app_config.dart';
+import 'logger.dart';
 
 enum HttpMethod { Get, Post, Put, Patch, Delete }
 
@@ -34,7 +35,19 @@ class NetworkManager {
     if (!_interceptorAdded) {
       dio.interceptors.add(
         InterceptorsWrapper(
+          onRequest: (options, handler) {
+            // log request
+            AppLogger.instance.httpRequest(
+              method: options.method,
+              uri: options.uri,
+              headers: Map<String, dynamic>.from(options.headers),
+              query: options.queryParameters,
+              body: options.data,
+            );
+            handler.next(options);
+          },
           onResponse: (response, handler) {
+            // 401 via payload or status
             if (_isUnauthorizedPayload(response.data) ||
                 response.statusCode == 401) {
               _redirectToLogin();
@@ -48,7 +61,35 @@ class NetworkManager {
               );
               return;
             }
+
+            // log response (status + human label)
+            final code = response.statusCode ?? 0;
+            AppLogger.instance.httpResponse(
+              method: response.requestOptions.method,
+              uri: response.requestOptions.uri,
+              statusCode: code,
+              message: _statusLabel(code),
+              normalized: {
+                'status': code,
+                'label': _statusLabel(code),
+                'raw': response.data,
+              },
+            );
+
             handler.next(response);
+          },
+          onError: (error, handler) {
+            // log error
+            AppLogger.instance.httpError(
+              method: error.requestOptions.method,
+              uri: error.requestOptions.uri,
+              statusCode: error.response?.statusCode,
+              data: error.response?.data,
+              message: error.message,
+              error: error,
+              stackTrace: error.stackTrace,
+            );
+            handler.next(error);
           },
         ),
       );
@@ -77,65 +118,134 @@ class NetworkManager {
 
     if (await ConnectionStatusSingleton.getInstance().isConnectedToInternet()) {
       try {
+        Response resp;
         switch (method) {
           case HttpMethod.Get:
-            return await dio.get(
+            resp = await dio.get(
               requestURL,
               queryParameters: queryParameters,
               options: options,
             );
+            break;
           case HttpMethod.Post:
-            return await dio.post(
+            resp = await dio.post(
               requestURL,
               queryParameters: queryParameters,
               options: options,
               data: isMedia ? formData : body,
             );
+            break;
           case HttpMethod.Put:
-            return await dio.put(
+            resp = await dio.put(
               requestURL,
               queryParameters: queryParameters,
               options: options,
               data: formData,
             );
+            break;
           case HttpMethod.Patch:
-            return await dio.patch(
+            resp = await dio.patch(
               requestURL,
               queryParameters: queryParameters,
               options: options,
               data: formData,
             );
+            break;
           case HttpMethod.Delete:
-            return await dio.delete(
+            resp = await dio.delete(
               requestURL,
               options: options,
             );
+            break;
         }
+
+        // extra status log at call-site boundary
+        final code = resp.statusCode ?? 0;
+        AppLogger.instance.i(
+          "API ${resp.requestOptions.method} ${resp.requestOptions.uri} → $code ${_statusLabel(code)}",
+        );
+
+        return resp;
       } on DioException catch (error) {
         final resp = error.response;
         final data =
             resp?.data ?? {'message': error.message ?? 'Request error'};
-        return Response(
+        final fallback = Response(
           data: data,
           statusCode: resp?.statusCode ?? 0,
           requestOptions:
-              resp?.requestOptions ?? RequestOptions(path: requestURL),
+          resp?.requestOptions ?? RequestOptions(path: requestURL),
         );
+
+        // log the mapped status for fallback too
+        final code = fallback.statusCode ?? 0;
+        AppLogger.instance.w(
+          "API ${fallback.requestOptions.method} ${fallback.requestOptions.uri} → $code ${_statusLabel(code)}",
+        );
+
+        return fallback;
       }
     } else {
       debugPrint("No internet connection.");
       Application.navKey.currentState!.push(
         MaterialPageRoute(builder: (context) => NoNetworkConnectionScreen()),
       );
-      return Response(
+      final offline = Response(
         requestOptions: RequestOptions(path: requestURL),
+        statusCode: 0,
+        data: {'message': 'No internet connection'},
       );
+
+      AppLogger.instance.httpResponse(
+        method: 'GET',
+        uri: Uri.parse(requestURL),
+        statusCode: 0,
+        message: _statusLabel(0),
+        normalized: offline.data,
+      );
+
+      return offline;
     }
-    return null;
+  }
+
+  // ---- Helpers ----
+
+  String _statusLabel(int code) {
+    switch (code) {
+      case 200:
+        return 'OK';
+      case 201:
+        return 'Created';
+      case 204:
+        return 'No Content';
+      case 400:
+        return 'Bad Request';
+      case 401:
+        return 'Unauthorized';
+      case 403:
+        return 'Forbidden';
+      case 404:
+        return 'Not Found';
+      case 409:
+        return 'Conflict';
+      case 422:
+        return 'Unprocessable Entity';
+      case 500:
+        return 'Internal Server Error';
+      case 502:
+        return 'Bad Gateway';
+      case 503:
+        return 'Service Unavailable';
+      case 504:
+        return 'Gateway Timeout';
+      case 0:
+        return 'Network error';
+      default:
+        return 'Request failed';
+    }
   }
 
   bool _isUnauthorizedPayload(dynamic data) {
-    // If backend returns a JSON string, parse it first
     if (data is String) {
       try {
         data = jsonDecode(data);
@@ -143,15 +253,12 @@ class NetworkManager {
         return false;
       }
     }
-
     if (data is Map) {
       final status = data['status'];
       final msg = (data['text'] ?? data['message'])?.toString().toLowerCase();
-
       if (status == 0 && msg != null) {
-        // tolerate spelling/case variations
         return msg.contains('unauthorized access') ||
-            msg.contains('unaurhorized access'); // observed typo
+            msg.contains('unauthorized access');
       }
     }
     return false;
@@ -168,7 +275,7 @@ class NetworkManager {
       }
       nav.pushAndRemoveUntil(
         MaterialPageRoute(builder: (context) => WelcomeScreen()),
-        (route) => false,
+            (route) => false,
       );
       _navigatingToLogin = false;
     });

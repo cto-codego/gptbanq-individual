@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:gptbanq/Models/user_status/user_app_status_model.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart'; // kDebugMode
+import 'package:flutter/material.dart'; // debugPrint
 import 'package:local_auth/local_auth.dart';
 import 'package:location/location.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -92,10 +93,10 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     final btn = s.button;
     if (btn == null) return;
     final udm = UserDataManager();
-    udm.darkButtonColorSave(btn.appDarkButtonColor);
-    udm.lightButtonColorSave(btn.appLightButtonColor);
-    udm.transferButtonColorSave(btn.transferButtonColor);
-    udm.depositButtonColorSave(btn.depositButtonColor);
+    udm.darkButtonColorSave(btn.appDarkButtonColor!);
+    udm.lightButtonColorSave(btn.appLightButtonColor!);
+    udm.transferButtonColorSave(btn.transferButtonColor!);
+    udm.depositButtonColorSave(btn.depositButtonColor!);
   }
 
   /// Save message/email to show on upcoming screens.

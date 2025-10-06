@@ -20,11 +20,11 @@ class LoginVerifyScreen extends StatefulWidget {
   var loginCode;
 
   LoginVerifyScreen({
-    super.key,
+    Key? key,
     required this.token,
     this.userId,
     required this.loginCode,
-  });
+  }) : super(key: key);
 
   @override
   State<LoginVerifyScreen> createState() => _LoginVerifyScreenState();
@@ -62,7 +62,7 @@ class _LoginVerifyScreenState extends State<LoginVerifyScreen> {
 
         if (state.loginEmailVerifiedModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
-              context, 'setpin', (route) => false);
+              context, 'setPinScreen', (route) => false);
         } else if (state.loginEmailVerifiedModel?.status == 2) {
           Navigator.push(
             context,

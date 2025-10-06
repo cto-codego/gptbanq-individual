@@ -20,8 +20,8 @@ import 'package:gptbanq/Screens/Sign_up_screens/plan_screen.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/receive_Address.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/step_one.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/verify_email.dart';
-import 'package:gptbanq/Screens/Splash_screen/Splash_screen.dart';
-import 'package:gptbanq/Screens/Splash_screen/Welcom_screen.dart';
+import 'package:gptbanq/Screens/Splash_screen/splash_screen.dart';
+import 'package:gptbanq/Screens/Splash_screen/welcome_screen.dart';
 import 'package:gptbanq/Screens/gift_card/buy_gift_card_details_screen.dart';
 import 'package:gptbanq/Screens/gift_card/buy_gift_card_screen.dart';
 import 'package:gptbanq/Screens/login_screen/Getpin_screen.dart';
@@ -38,6 +38,7 @@ import '../Screens/Sign_up_screens/signup_section/signup_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page1_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page2_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page3_screen.dart';
+import '../Screens/Splash_screen/loader_screen.dart';
 import '../Screens/card_section/card_change_pin_screen.dart';
 import '../Screens/card_section/card_request_screen.dart';
 import '../Screens/card_section/card_screen.dart';
@@ -49,7 +50,6 @@ import '../Screens/card_section/prepaid_card_activated_screen.dart';
 import '../Screens/crypto_screen/Crypto_screen.dart';
 import '../Screens/gift_card/show_gift_card_screen.dart';
 import '../Screens/investment/cdg_masternode/cdg_masternode_dashboard_screen.dart';
-import '../Screens/investment/cdg_masternode/cdg_stake_screen.dart';
 import '../Screens/investment/master_node_dashboard_screen.dart';
 import '../Screens/login_screen/forgot_password_screen.dart';
 import '../Screens/maintenance/under_maintenance_screen.dart';
@@ -75,7 +75,16 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'WelcomeScreen':
+    case 'loaderScreen':
+      return PageTransition(
+        child: const LoaderScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'welcomeScreen':
       return PageTransition(
         child: const WelcomeScreen(),
         type: PageTransitionType.fade,
@@ -164,7 +173,7 @@ Route generatroutecustomRoute(
     //     reverseDuration: const Duration(milliseconds: 200),
     //   );
 
-    case 'setpin':
+    case 'setPinScreen':
       return PageTransition(
         child: const SetpinScreen(),
         type: PageTransitionType.bottomToTop,
@@ -182,7 +191,7 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'getpin':
+    case 'getPinScreen':
       return PageTransition(
         child: const GetpinScreen(),
         type: PageTransitionType.bottomToTop,
@@ -261,7 +270,6 @@ Route generatroutecustomRoute(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
-
 
     case 'faceProofScreen':
       return PageTransition(
@@ -531,14 +539,6 @@ Route generatroutecustomRoute(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
-      case 'cdgStakeScreen':
-      return PageTransition(
-        child: CdgStakeScreen(),
-        type: PageTransitionType.rightToLeft,
-        alignment: Alignment.center,
-        duration: const Duration(milliseconds: 300),
-        reverseDuration: const Duration(milliseconds: 200),
-      );
 
     case 'cdgInvestmentDashboardScreen':
       return PageTransition(
@@ -549,8 +549,8 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-      /*wallet transfer section*/
-      case 'walletTransferDashboardScreen':
+    /*wallet transfer section*/
+    case 'walletTransferDashboardScreen':
       return PageTransition(
         child: WalletTransferDashboardScreen(),
         type: PageTransitionType.rightToLeft,
@@ -559,7 +559,7 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-      /*update doc section*/
+    /*update doc section*/
     case 'updateDocScreen':
       return PageTransition(
         child: const UpdateDocScreen(),
@@ -568,7 +568,7 @@ Route generatroutecustomRoute(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
-      case 'updateIdProofScreen':
+    case 'updateIdProofScreen':
       return PageTransition(
         child: const UpdateIdProofScreen(),
         type: PageTransitionType.bottomToTop,
@@ -622,7 +622,6 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-
     case 'cardChangePinScreen':
       return PageTransition(
         child: const CardChangePinScreen(),
@@ -632,10 +631,7 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-
-
-
-  // break;
+    // break;
     default:
       return MaterialPageRoute(builder: (context) => const SplashScreen());
   }

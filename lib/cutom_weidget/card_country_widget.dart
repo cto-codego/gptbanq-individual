@@ -19,7 +19,7 @@ class CardCountryWidget extends StatefulWidget {
   final List listitems;
 
   CardCountryWidget({
-    super.key,
+    Key? key,
     required this.controller,
     required this.label,
     required this.hint,
@@ -27,7 +27,7 @@ class CardCountryWidget extends StatefulWidget {
     required this.selectString,
     this.nationality,
     this.variable,
-  });
+  }) : super(key: key);
 
   @override
   State<CardCountryWidget> createState() => _CardCountryWidgetState();

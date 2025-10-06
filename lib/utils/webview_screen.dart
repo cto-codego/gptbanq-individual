@@ -1,7 +1,10 @@
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:http/http.dart' as http;
 
+import '../cutom_weidget/custom_navigationBar.dart';
 import '../widgets/buttons/custom_floating_action_button.dart';
 import '../widgets/buttons/default_back_button_widget.dart';
 import 'input_fields/custom_color.dart';
@@ -26,7 +29,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
 
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setUserAgent("gptbanq")
+      ..setUserAgent("codego-app-2023!")
       ..setBackgroundColor(const Color(0x00000000))
       ..setNavigationDelegate(
         NavigationDelegate(

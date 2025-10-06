@@ -1,9 +1,8 @@
-import 'dart:io';
-
 import 'package:gptbanq/Screens/investment/bloc/investment_bloc.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanq/constant_string/User.dart';
@@ -11,15 +10,12 @@ import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../utils/input_fields/custom_color.dart';
-import '../../../utils/strings.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/toast/toast_util.dart';
 
 class CdgInvestmentDashboardScreen extends StatefulWidget {
-  CdgInvestmentDashboardScreen({super.key, this.isTcInvestmentCall});
-
-  bool? isTcInvestmentCall;
+  const CdgInvestmentDashboardScreen({super.key});
 
   @override
   State<CdgInvestmentDashboardScreen> createState() =>
@@ -44,11 +40,6 @@ class _CdgInvestmentDashboardScreenState
     super.initState();
 
     _investmentBloc.add(CdgDeviceListEvent());
-
-    if (widget.isTcInvestmentCall == true) {
-      _investmentBloc.add(SwiftTermsEvent(
-          type: "cdg", deviceType: Platform.isAndroid ? "android" : "ios"));
-    }
   }
 
   @override
@@ -58,7 +49,7 @@ class _CdgInvestmentDashboardScreenState
         floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
         appBar: AppBar(
           title: Text(
-            '${Strings.coinName} Investment Dashboard',
+            'Investment Dashboard',
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(
                 color: CustomColor.black,
@@ -86,11 +77,6 @@ class _CdgInvestmentDashboardScreenState
         body: BlocListener(
             bloc: _investmentBloc,
             listener: (context, InvestmentState state) {
-              if (state.statusModel?.status == 0) {
-                CustomToast.showError(
-                    context, "Sorry!", state.statusModel!.message!);
-              }
-
               if (state.cdgDeviceListModel?.status == 1) {
                 User.isCdgShow = state.cdgDeviceListModel!.isCdg!;
               } else if (state.cdgDeviceListModel?.status == 0) {

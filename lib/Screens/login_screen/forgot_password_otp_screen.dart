@@ -44,7 +44,7 @@ class ForgotPasswordOtpScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
-  final _formkey = GlobalKey<FormState>();
+  final _formkey = new GlobalKey<FormState>();
   final String seonSessionId = const Uuid().v4();
   String _seonSession = 'Unknown';
   bool _isLoading = false; // Add this state variable
@@ -53,7 +53,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
 
   TextEditingController _pincontrol = TextEditingController();
 
-  SignupBloc _signupBloc = SignupBloc();
+  SignupBloc _signupBloc = new SignupBloc();
 
   FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
@@ -149,7 +149,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
 
   Future<void> _authorizeNow() async {
     final canCheckBiometrics = await _localAuthentication.canCheckBiometrics;
-    FocusScope.of(context).requestFocus(FocusNode());
+    FocusScope.of(context).requestFocus(new FocusNode());
 
     if (canCheckBiometrics) {
       List<BiometricType> availableBiometricTypes =

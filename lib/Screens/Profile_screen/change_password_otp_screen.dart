@@ -10,7 +10,7 @@ import '../../utils/input_fields/custom_color.dart';
 import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import 'bloc/profile_bloc.dart';
 
 class ChangePasswordOtpScreen extends StatefulWidget {

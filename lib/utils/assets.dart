@@ -115,6 +115,7 @@ class StaticAssets {
   static const String stakingIcon = 'assets/svg/staking.svg';
   static const String masterNodeIcon = 'assets/svg/masternode.svg';
   static const String coinIcon = 'assets/svg/coin.svg';
+  static const String supportTicketIcon = 'assets/svg/support_ticket.svg';
 
   //png image
   static const String successDialog = 'assets/images/success-dialog.png';

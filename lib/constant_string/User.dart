@@ -38,7 +38,6 @@ class User {
   static int isEu = 0;
   static int investmentHidepage = 0;
   static int tcInvestment = 0;
-  static int tcCdg = 0;
   static int cdgMasternode = 0;
   static int tcCrypto = 0;
   static int isShowConversion = 0;
@@ -56,7 +55,6 @@ class User {
   static String ibanLabel = '';
   static String cryptoBalance = '';
   static String termsPdf = '';
-  static String tccdgpdf = '';
   static String Screen = 'Main';
 
   static String Phonecode = '1';

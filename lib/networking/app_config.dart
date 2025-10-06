@@ -376,7 +376,8 @@ class AppConfig {
   //dynamic beneficiary section
   static const String swiftDepositData = 'cycloud_getSwiftdetail';
   static const String swiftCountry = 'cycloud_getcurrencyandcountry';
-  static const String dynamicBeneficiaryFieldList = 'cycloud_getBankfields';
+  // static const String dynamicBeneficiaryFieldList = 'cycloud_getBankfields';
+  static const String dynamicBeneficiaryFieldList = 'cycloud_getBankfieldLang';
   static const String dynamicAddBeneficiary = 'cycloud_addBeneficary';
   static const String getSwiftSendMoneyData = 'cycloud_swiftmultipayment';
   static const String sdkKycUdatetc = 'sdkkyc_updatetc';
@@ -417,11 +418,24 @@ class AppConfig {
   static const String codegoRequestForSessionDataApi = 'sendevicedetail';
 
 
+  //cloud mining
+  static const String cloudMiningDashboardApi = 'cloudmining_dashboard';
+  static const String cloudMiningListMachineApi = 'cloudmining_listmachine';
+  static const String cloudMiningDevicePreviewApi = 'cloudmining_devicePreview';
+  static const String cloudMiningOrderMachineApi = 'cloudmining_orderMachine';
+
   //support ticket
   static const String supportTicketDataListApi = 'ticket_listopenticket';
   static const String supportTicketChatDetailsApi = 'ticket_getTicketdetail';
   static const String supportTicketSendMessageApi = 'ticket_sendMsg';
   static const String supportTicketSendFileApi = 'ticket_sendFile';
+
+
+  // language section
+  static const String languageApi = 'iban_updateLang';
+
+
+
 
 
 

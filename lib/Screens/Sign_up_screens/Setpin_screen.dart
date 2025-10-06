@@ -56,7 +56,7 @@ class _SetpinScreenState extends State<SetpinScreen> {
                         ),
                       )
                     : Navigator.pushNamedAndRemoveUntil(
-                        context, 'getpin', (route) => false);
+                        context, 'getPinScreen', (route) => false);
               } else if (state.setpinModel?.status == 0) {
                 CustomToast.showError(
                     context, "Sorry!", state.setpinModel!.message!);

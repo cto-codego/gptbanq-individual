@@ -12,6 +12,7 @@ import 'package:gptbanq/Models/investment/node_profit_log_model.dart';
 import 'package:gptbanq/Models/status_model.dart';
 import 'package:gptbanq/Screens/investment/models/cdg_stake_list_model.dart';
 import 'package:gptbanq/Screens/investment/models/cdg_stake_overview_model.dart';
+
 import 'package:gptbanq/Screens/investment/models/unstake_model.dart';
 import 'package:gptbanq/networking/network_manager.dart';
 import 'package:gptbanq/utils/api_exception.dart';
@@ -229,22 +230,22 @@ class InvestmentRepo {
         "device_type": deviceType,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.sdkKycUdatetc);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -263,22 +264,22 @@ class InvestmentRepo {
         "coin": symbol,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.ibanGetCustomAccount);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return IbanGetCustomAccountsModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -297,22 +298,22 @@ class InvestmentRepo {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgDeviceList);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgDeviceListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -329,22 +330,22 @@ class InvestmentRepo {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgAccounts);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgAccountsModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -362,22 +363,22 @@ class InvestmentRepo {
         "type": type,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgAccounts);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgAccountsModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -415,22 +416,22 @@ class InvestmentRepo {
         "mobile": phone,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgOrder);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -447,22 +448,22 @@ class InvestmentRepo {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgDashboard);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgDashboardModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -480,22 +481,22 @@ class InvestmentRepo {
         "order_id": orderId,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgProfitLog);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgProfitLogModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -514,22 +515,22 @@ class InvestmentRepo {
         "email": email,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgSendInvite);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -547,29 +548,29 @@ class InvestmentRepo {
         "serial_number": serialNumber,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgCheckQrCode);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgQrCodeModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
   Future cdgDeviceActive(
       {required String cdgId,
-      required String iban,
-      required String serialNumber}) async {
+        required String iban,
+        required String serialNumber}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -585,22 +586,22 @@ class InvestmentRepo {
         "iban_id": iban,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgDeviceActive);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -618,22 +619,22 @@ class InvestmentRepo {
         "amount": amount,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgConvert);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -650,22 +651,22 @@ class InvestmentRepo {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgListForStakeApi);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgStakeListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -683,26 +684,28 @@ class InvestmentRepo {
         "cdg_id": stakeSelectedCdgId,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgStakeGetOverview);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgStakeOverviewModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
-  Future cdgStakePayNow({required List<String> stakeSelectedCdgId, required int bootPercentage}) async {
+  Future cdgStakePayNow(
+      {required List<String> stakeSelectedCdgId,
+        required int bootPercentage}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -717,22 +720,22 @@ class InvestmentRepo {
         "boot_percentage": bootPercentage,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgStakePayNow);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -749,22 +752,24 @@ class InvestmentRepo {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgUnStakeApi);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return UnStakeModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
+
+
 }

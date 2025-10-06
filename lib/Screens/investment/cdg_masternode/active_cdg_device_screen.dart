@@ -1,20 +1,29 @@
+import 'dart:async';
 import 'package:barcode_scan2/platform_wrapper.dart';
+import 'package:gptbanq/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanq/Screens/investment/bloc/investment_bloc.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/widgets/custom_image_widget.dart';
 import 'package:dropdown_textfield/dropdown_textfield.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:page_transition/page_transition.dart';
 
 import '../../../Models/cdg/cdg_accounts_model.dart';
+import '../../../constant_string/User.dart';
 import '../../../utils/input_fields/custom_color.dart';
+import '../../../utils/strings.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/main/default_dropdown_field_with_title_widget.dart';
+import '../../../widgets/main_logo_widget.dart';
 import '../../../widgets/success/success_widget.dart';
 import '../../../widgets/toast/toast_util.dart';
+import 'buy_cdg_masternode_input_address_screen.dart';
 
 class ActiveCdgDeviceScreen extends StatefulWidget {
   const ActiveCdgDeviceScreen({super.key});
@@ -25,7 +34,7 @@ class ActiveCdgDeviceScreen extends StatefulWidget {
 
 class _ActiveCdgDeviceScreenState extends State<ActiveCdgDeviceScreen> {
   final InvestmentBloc _investmentBloc = InvestmentBloc();
-  final TextEditingController _qrScanController = TextEditingController();
+  TextEditingController _qrScanController = TextEditingController();
 
   @override
   void initState() {
@@ -35,313 +44,274 @@ class _ActiveCdgDeviceScreenState extends State<ActiveCdgDeviceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CustomColor.scaffoldBg,
-      // allow layout to adjust for keyboard
-      resizeToAvoidBottomInset: true,
-      // Move the primary action button out of the body to avoid Column overflow
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          child: PrimaryButtonWidget(
-            onPressed: () async {
-              var result = await BarcodeScanner.scan();
-              setState(() {
-                _qrScanController.text = result.rawContent;
-                debugPrint(_qrScanController.text);
-                if (_qrScanController.text.isNotEmpty) {
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    elevation: 5,
-                    builder: (context) {
-                      return Padding(
-                        // keeps sheet above keyboard
-                        padding: EdgeInsets.only(
-                          bottom: MediaQuery.of(context).viewInsets.bottom,
-                        ),
-                        child: SizedBox(
-                          height: MediaQuery.of(context).size.height * 0.5,
-                          child: ActiveMasternodeSheet(
-                            qrCodeData: _qrScanController.text,
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                }
-              });
-            },
-            buttonText: 'Continue',
-          ),
-        ),
-      ),
-      body: BlocListener(
-        bloc: _investmentBloc,
-        listener: (context, InvestmentState state) {},
-        child: BlocBuilder(
+        backgroundColor: CustomColor.scaffoldBg,
+        resizeToAvoidBottomInset: false,
+        body: BlocListener(
           bloc: _investmentBloc,
-          builder: (context, InvestmentState state) {
-            return SafeArea(
-              child: ProgressHUD(
-                inAsyncCall: state.isloading,
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    return SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.only(
-                        left: 16,
-                        right: 16,
-                        top: 30,
-                        bottom: 16,
-                      ),
-                      child: ConstrainedBox(
-                        constraints:
-                            BoxConstraints(minHeight: constraints.maxHeight),
-                        // IntrinsicHeight can help stretch to full height; safe to remove if undesired
-                        child: IntrinsicHeight(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              appBarSection(context, state),
-                              const SizedBox(height: 10),
-                              Text(
-                                "Activate your CDG Device",
-                                textAlign: TextAlign.left,
-                                style: GoogleFonts.inter(
-                                  color: CustomColor.black,
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w500,
+          listener: (context, InvestmentState state) {},
+          child: BlocBuilder(
+              bloc: _investmentBloc,
+              builder: (context, InvestmentState state) {
+                return SafeArea(
+                  child: ProgressHUD(
+                    inAsyncCall: state.isloading,
+                    child: Container(
+                      width: double.maxFinite,
+                      height: double.maxFinite,
+                      padding:
+                          const EdgeInsets.only(left: 16, right: 16, top: 30),
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                appBarSection(context, state),
+                                SizedBox(height: 10),
+                                Text(
+                                  "Activate your CDG Device",
+                                  textAlign: TextAlign.left,
+                                  style: GoogleFonts.inter(
+                                      color: CustomColor.black,
+                                      fontSize: 22,
+                                      fontWeight: FontWeight.w500),
                                 ),
-                              ),
-                              Text(
-                                "it will only take about 1 minutes",
-                                textAlign: TextAlign.left,
-                                style: GoogleFonts.inter(
-                                  color:
-                                      CustomColor.primaryInputHintBorderColor,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w400,
+                                Text(
+                                  "it will only take about 1 minutes",
+                                  textAlign: TextAlign.left,
+                                  style: GoogleFonts.inter(
+                                      color:
+                                          CustomColor.primaryInputHintBorderColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w400),
                                 ),
-                              ),
-                              const SizedBox(height: 20),
-                              Container(
-                                alignment: Alignment.center,
-                                margin: const EdgeInsets.symmetric(vertical: 5),
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 10),
-                                decoration: BoxDecoration(
-                                  color: CustomColor.whiteColor,
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color:
-                                        CustomColor.primaryInputHintBorderColor,
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Container(
+                                  alignment: Alignment.center,
+                                  margin: const EdgeInsets.symmetric(vertical: 5),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10, vertical: 10),
+                                  decoration: BoxDecoration(
+                                    color: CustomColor.whiteColor,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color:
+                                          CustomColor.primaryInputHintBorderColor,
+                                    ),
                                   ),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          InkWell(
-                                            onTap: () async {
-                                              var result =
-                                                  await BarcodeScanner.scan();
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            InkWell(
+                                              onTap: () async {
+                                                var result =
+                                                    await BarcodeScanner.scan();
 
-                                              setState(() {
-                                                _qrScanController.text =
-                                                    result.rawContent;
+                                                setState(() {
+                                                  _qrScanController.text =
+                                                      result.rawContent;
 
-                                                debugPrint(
-                                                    _qrScanController.text);
-                                                if (_qrScanController
-                                                    .text.isNotEmpty) {
-                                                  showModalBottomSheet(
-                                                    context: context,
-                                                    isScrollControlled: true,
-                                                    elevation: 5,
-                                                    builder: (context) {
-                                                      return Padding(
-                                                        padding:
-                                                            EdgeInsets.only(
-                                                          bottom: MediaQuery.of(
-                                                                  context)
-                                                              .viewInsets
-                                                              .bottom,
-                                                        ),
-                                                        child: SizedBox(
-                                                          height: MediaQuery.of(
-                                                                      context)
-                                                                  .size
-                                                                  .height *
+                                                  debugPrint(_qrScanController.text);
+                                                  if(_qrScanController.text.isNotEmpty){
+                                                    showModalBottomSheet(
+                                                      context: context,
+                                                      isScrollControlled: true,
+                                                      elevation: 5,
+                                                      builder: (context) {
+                                                        return SizedBox(
+                                                          height: MediaQuery.of(context).size.height *
                                                               0.5,
-                                                          child:
-                                                              ActiveMasternodeSheet(
-                                                            qrCodeData:
-                                                                _qrScanController
-                                                                    .text,
+                                                          child: ActiveMasternodeSheet(
+                                                              qrCodeData: _qrScanController.text),
+                                                        );
+                                                      },
+                                                    );
+                                                  }
+                                                });
+                                              },
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  CustomImageWidget(
+                                                    imagePath:
+                                                        StaticAssets.selfie,
+                                                    imageType: 'svg',
+                                                    height: 25,
+                                                  ),
+                                                  const SizedBox(width: 5),
+                                                  Expanded(
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          "QR Code",
+                                                          style:
+                                                              GoogleFonts.inter(
+                                                            color:
+                                                                CustomColor.black,
+                                                            fontSize: 16,
+                                                            fontWeight:
+                                                                FontWeight.w500,
                                                           ),
                                                         ),
-                                                      );
-                                                    },
-                                                  );
-                                                }
-                                              });
-                                            },
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                CustomImageWidget(
-                                                  imagePath:
-                                                      StaticAssets.selfie,
-                                                  imageType: 'svg',
-                                                  height: 25,
-                                                ),
-                                                const SizedBox(width: 5),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        "QR Code",
-                                                        style:
-                                                            GoogleFonts.inter(
-                                                          color:
-                                                              CustomColor.black,
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w500,
+                                                        Text(
+                                                          "take the qrcode under the device",
+                                                          maxLines: 2,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                          style:
+                                                              GoogleFonts.inter(
+                                                            color: CustomColor
+                                                                .primaryInputHintBorderColor,
+                                                            fontSize: 13,
+                                                            fontWeight:
+                                                                FontWeight.w400,
+                                                          ),
                                                         ),
-                                                      ),
-                                                      Text(
-                                                        "take the qrcode under the device",
-                                                        maxLines: 2,
-                                                        overflow: TextOverflow
-                                                            .ellipsis,
-                                                        style:
-                                                            GoogleFonts.inter(
-                                                          color: CustomColor
-                                                              .primaryInputHintBorderColor,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.w400,
-                                                        ),
-                                                      ),
-                                                    ],
+                                                      ],
+                                                    ),
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    CustomImageWidget(
-                                      imagePath: StaticAssets.arrowRight,
-                                      imageType: 'svg',
-                                      height: 20,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 4, horizontal: 5),
-                                    child: CustomImageWidget(
-                                      imagePath: StaticAssets.info,
-                                      imageType: 'svg',
-                                      height: 13,
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      "We need make sure your detail match with QR. We will keep your data secure and confidential.",
-                                      textAlign: TextAlign.start,
-                                      style: GoogleFonts.inter(
-                                        color: const Color(0xff393939),
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w500,
+                                      CustomImageWidget(
+                                        imagePath: StaticAssets.arrowRight,
+                                        imageType: 'svg',
+                                        height: 20,
                                       ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 50),
-                              Container(
-                                alignment: Alignment.center,
-                                margin: const EdgeInsets.symmetric(vertical: 5),
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10, vertical: 10),
-                                decoration: BoxDecoration(
-                                  color: CustomColor.whiteColor,
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color:
-                                        CustomColor.primaryInputHintBorderColor,
+                                    ],
                                   ),
                                 ),
-                                child: Row(
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    CustomImageWidget(
-                                      imagePath: StaticAssets.qrScan,
-                                      imageType: 'svg',
-                                      height: 25,
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 5),
+                                      child: CustomImageWidget(
+                                        imagePath: StaticAssets.info,
+                                        imageType: 'svg',
+                                        height: 13,
+                                      ),
                                     ),
-                                    const SizedBox(width: 5),
-                                    Text(
-                                      "verification code",
-                                      style: GoogleFonts.inter(
-                                        color: CustomColor.black,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w500,
+                                    Expanded(
+                                      child: Text(
+                                        "We need make sure your detail match with QR. We will keep your data secure and confidential.",
+                                        textAlign: TextAlign.start,
+                                        style: GoogleFonts.inter(
+                                            color: Color(0xff393939),
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500),
                                       ),
                                     ),
                                   ],
                                 ),
-                              ),
-                              const SizedBox(height: 24),
-                              // Make the illustration flexible, not fixed 300px
-                              AspectRatio(
-                                aspectRatio: 16 / 9,
-                                child: Image.asset(
-                                  StaticAssets.cdgDeviceInvisible,
-                                  fit: BoxFit.contain,
+                                SizedBox(
+                                  height: 50,
                                 ),
-                              ),
-                              // Note: PrimaryButtonWidget removed from here; now in bottomNavigationBar
-                            ],
+                                Container(
+                                  alignment: Alignment.center,
+                                  margin: const EdgeInsets.symmetric(vertical: 5),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10, vertical: 10),
+                                  decoration: BoxDecoration(
+                                    color: CustomColor.whiteColor,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color:
+                                          CustomColor.primaryInputHintBorderColor,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      CustomImageWidget(
+                                        imagePath: StaticAssets.qrScan,
+                                        imageType: 'svg',
+                                        height: 25,
+                                      ),
+                                      const SizedBox(width: 5),
+                                      Text(
+                                        "verification code",
+                                        style: GoogleFonts.inter(
+                                          color: CustomColor.black,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
+                          Image.asset(
+                            StaticAssets.cdgDeviceInvisible,
+                            height: 300,
+                          ),
+                          PrimaryButtonWidget(
+                            onPressed: () async {
+                              var result = await BarcodeScanner.scan();
+
+                              setState(() {
+                                _qrScanController.text = result.rawContent;
+                                debugPrint(_qrScanController.text);
+                                if(_qrScanController.text.isNotEmpty){
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    elevation: 5,
+                                    builder: (context) {
+                                      return SizedBox(
+                                        height: MediaQuery.of(context).size.height *
+                                            0.5,
+                                        child: ActiveMasternodeSheet(
+                                            qrCodeData: _qrScanController.text),
+                                      );
+                                    },
+                                  );
+                                }
+
+
+
+
+                              });
+                            },
+                            buttonText: 'Continue',
+                          ),
+                        ],
                       ),
-                    );
-                  },
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
+                    ),
+                  ),
+                );
+              }),
+        ));
   }
 
-  Widget appBarSection(BuildContext context, state) {
+  appBarSection(BuildContext context, state) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30, top: 10),
       child: Row(
@@ -354,10 +324,9 @@ class _ActiveCdgDeviceScreenState extends State<ActiveCdgDeviceScreen> {
           Text(
             'Active CDG',
             style: GoogleFonts.inter(
-              color: CustomColor.black,
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-            ),
+                color: CustomColor.black,
+                fontSize: 18,
+                fontWeight: FontWeight.w500),
           ),
           Container(
             width: 20,
@@ -384,7 +353,7 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
   bool isButtonEnabled = false;
   bool isAccepted = false;
 
-  final SingleValueDropDownController _ibanAccountDropDownController =
+  SingleValueDropDownController _ibanAccountDropDownController =
       SingleValueDropDownController();
   String selectedIban = '';
   String selectedIbanCurrency = '';
@@ -417,31 +386,31 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
       bloc: _investmentBloc,
       listener: (context, InvestmentState state) {
         if (state.cdgQrCodeModel?.status == 1) {
-          activationFee = state.cdgQrCodeModel!.activateFee ?? "";
-          coin = state.cdgQrCodeModel!.coin ?? "";
-          cdgId = state.cdgQrCodeModel!.cdgId ?? "";
+          activationFee = state.cdgQrCodeModel!.activateFee!;
+          coin = state.cdgQrCodeModel!.coin!;
+          cdgId = state.cdgQrCodeModel!.cdgId!;
         } else if (state.cdgQrCodeModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.cdgQrCodeModel!.message ?? "Failed");
+              context, "Sorry!", state.cdgQrCodeModel!.message!);
         }
 
         if (state.cdgAccountsModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.cdgAccountsModel!.message ?? "Failed");
+              context, "Sorry!", state.cdgAccountsModel!.message!);
         }
 
         if (state.statusModel?.status == 1) {
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
-              builder: (context) => SuccessWidget(
+              builder: (ctx) => SuccessWidget(
                 imageType: SuccessImageType.success,
                 title: 'Activation Success',
-                subTitle: state.statusModel!.message ?? 'Success',
+                subTitle: state.statusModel!.message!,
                 btnText: 'Home',
                 onTap: () {
                   Navigator.pushNamedAndRemoveUntil(
-                      context, "dashboard", (route) => false);
+                      ctx, "dashboard", (route) => false);
                 },
                 disableButton: false,
               ),
@@ -449,229 +418,243 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
             (route) => false,
           );
         } else if (state.statusModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.statusModel!.message ?? "Failed");
+          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
         }
       },
       child: BlocBuilder(
-        bloc: _investmentBloc,
-        builder: (context, InvestmentState state) {
-          return Container(
-            height: 260,
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-            width: MediaQuery.of(context).size.width,
-            decoration: const BoxDecoration(
-              color: CustomColor.scaffoldBg,
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(20),
-              ),
-              border: Border(
-                top: BorderSide(
-                  color: Color(0xff797777),
-                  width: 1, // Set the thickness of the top border
+          bloc: _investmentBloc,
+          builder: (context, InvestmentState state) {
+            return Container(
+              height: 260,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+              width: MediaQuery.of(context).size.width,
+              decoration: const BoxDecoration(
+                color: CustomColor.scaffoldBg,
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(20),
+                ),
+                border: Border(
+                  top: BorderSide(
+                    color: Color(0xff797777),
+                    width: 1, // Set the thickness of the top border
+                  ),
                 ),
               ),
-            ),
-            child: ProgressHUD(
-              inAsyncCall: state.isloading,
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                          child: Container(
-                            alignment: Alignment.centerLeft,
-                            padding: const EdgeInsets.symmetric(vertical: 20),
-                            child: CustomImageWidget(
-                              imagePath: StaticAssets.xClose,
-                              imageType: 'svg',
-                              height: 26,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 10),
-                          child: Text(
-                            'Active Now',
-                            textAlign: TextAlign.left,
-                            style: GoogleFonts.inter(
-                              color: CustomColor.black,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500,
-                              height: 1,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 20),
-                      ],
-                    ),
-                    Form(
-                      key: _activeNFormKey,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+              child: ProgressHUD(
+                inAsyncCall: state.isloading,
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Container(
-                            padding: const EdgeInsets.all(16.0),
-                            decoration: BoxDecoration(
-                              color: CustomColor.hubContainerBgColor,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Activation Fee',
-                                  textAlign: TextAlign.center,
-                                  style: GoogleFonts.inter(
-                                    color: CustomColor.black,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                                Text(
-                                  "$activationFee $coin",
-                                  textAlign: TextAlign.center,
-                                  style: GoogleFonts.inter(
-                                    color: CustomColor.black.withOpacity(0.6),
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          if ((state.cdgAccountsModel?.cdgIbanInfo
-                                      ?.isNotEmpty ??
-                                  false) ==
-                              true)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 0),
-                              child: DefaultDropDownFieldWithTitleWidget(
-                                controller: _ibanAccountDropDownController,
-                                title: "Pay with",
-                                hint: "Select",
-                                dropDownItemCount: state.cdgAccountsModel
-                                        ?.cdgIbanInfo?.length ??
-                                    0,
-                                dropDownList:
-                                    (state.cdgAccountsModel?.cdgIbanInfo ?? [])
-                                        .map<DropDownValueModel>(
-                                            (CdgIbaninfo iban) {
-                                  return DropDownValueModel(
-                                    name: "${iban.showlabel}",
-                                    value: iban,
-                                  );
-                                }).toList(),
-                                onChanged: (val) {
-                                  setState(() {
-                                    selectedIban = (val as DropDownValueModel)
-                                        .value
-                                        ?.ibanId;
-                                    ibanId = val.value.ibanId;
-                                    selectedIbanCurrency =
-                                        val.value.currency ?? '';
-                                    debugPrint("iban id check $ibanId");
-
-                                    // If you later re-enable price logic, keep null checks:
-                                    // ratePrince = val.value.coinPrice?.toString() ?? "1";
-                                  });
-                                },
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 5),
-                      child: Row(
-                        children: [
-                          GestureDetector(
+                          InkWell(
                             onTap: () {
-                              setState(() {
-                                isAccepted = !isAccepted;
-                              });
+                              Navigator.pop(context);
                             },
                             child: Container(
-                              width: 22,
-                              height: 22,
-                              decoration: BoxDecoration(
-                                color: isAccepted
-                                    ? CustomColor.primaryColor
-                                    : Colors.transparent,
-                                border: Border.all(
-                                  color: isAccepted
-                                      ? CustomColor.primaryColor
-                                      : Colors.grey,
-                                  width: 2,
-                                ),
-                                borderRadius: BorderRadius.circular(4),
+                              alignment: Alignment.centerLeft,
+                              padding: EdgeInsets.symmetric(vertical: 20),
+                              child: CustomImageWidget(
+                                imagePath: StaticAssets.xClose,
+                                imageType: 'svg',
+                                height: 26,
                               ),
-                              child: isAccepted
-                                  ? const Icon(
-                                      Icons.check,
-                                      color: Colors.white,
-                                      size: 18,
-                                    )
-                                  : null,
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 10),
                             child: Text(
-                              "I accept the Terms and Conditions",
+                              'Active Now',
+                              textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: isAccepted
-                                    ? CustomColor.black
-                                    : Colors.grey,
-                              ),
+                                  color: CustomColor.black,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  height: 1),
                             ),
+                          ),
+                          SizedBox(
+                            width: 20,
                           ),
                         ],
                       ),
-                    ),
-                    const SizedBox(height: 20),
-                    // Submit Button
-                    PrimaryButtonWidget(
-                      onPressed: isAccepted
-                          ? () {
-                              debugPrint("iban id check $ibanId");
-                              if (_activeNFormKey.currentState?.validate() ??
-                                  false) {
-                                if (ibanId != null &&
-                                    (state.cdgQrCodeModel?.cdgId?.isNotEmpty ??
-                                        false)) {
+                      Form(
+                        key: _activeNFormKey,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.all(16.0),
+                              decoration: BoxDecoration(
+                                color: CustomColor.hubContainerBgColor,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Activation Fee',
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.inter(
+                                      color: CustomColor.black,
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  Text(
+                                    "$activationFee $coin",
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.inter(
+                                      color: CustomColor.black.withOpacity(0.6),
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (state.cdgAccountsModel!.cdgIbanInfo!.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 0),
+                                child: DefaultDropDownFieldWithTitleWidget(
+                                  controller: _ibanAccountDropDownController,
+                                  title: "Pay with",
+                                  hint: "Select",
+                                  dropDownItemCount: state.cdgAccountsModel!
+                                          .cdgIbanInfo!.length ??
+                                      0,
+                                  dropDownList: state
+                                          .cdgAccountsModel!.cdgIbanInfo!
+                                          .map<DropDownValueModel>(
+                                              (CdgIbaninfo iban) {
+                                        return DropDownValueModel(
+                                          name: "${iban.showlabel}",
+                                          value: iban,
+                                        );
+                                      }).toList() ??
+                                      [],
+                                  onChanged: (val) {
+                                    setState(() {
+                                      selectedIban = (val as DropDownValueModel)
+                                          .value
+                                          ?.ibanId;
+                                      ibanId = val.value.ibanId;
+                                      selectedIbanCurrency = val.value.currency;
+                                      debugPrint("iban id check $ibanId");
+
+                                      setState(() {
+                                        ibanId = val.value.ibanId;
+                                        debugPrint("iban id check $ibanId");
+                                      });
+                                      // if (val.value.coinPrice != null) {
+                                      //   ratePrince =
+                                      //       val.value.coinPrice.toString();
+                                      //   print(ratePrince);
+                                      //   print(ibanId!);
+                                      // } else {
+                                      //   ratePrince = "1";
+                                      //   print("else" + ratePrince);
+                                      //   print("else" + ibanId!);
+                                      // }
+
+                                      // payableAmount = totalCostMasternode *
+                                      //     double.parse(ratePrince);
+                                      // userAvailableBalance = double.parse(val
+                                      //     .value.availableBalance
+                                      //     .toString());
+                                      //
+                                      // setState(() {
+                                      //   payableAmountController.text =
+                                      //       payableAmount.toString();
+                                      //   userAvailableBalance = double.parse(
+                                      //       val.value.availableBalance
+                                      //           .toString());
+                                      // });
+                                    });
+                                  },
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 20),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 5),
+                        child: Row(
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  isAccepted = !isAccepted; // Toggle the state
+                                });
+                              },
+                              child: Container(
+                                width: 22,
+                                height: 22,
+                                decoration: BoxDecoration(
+                                  color: isAccepted
+                                      ? CustomColor.primaryColor
+                                      : Colors.transparent,
+                                  border: Border.all(
+                                    color: isAccepted
+                                        ? CustomColor.primaryColor
+                                        : Colors.grey,
+                                    width: 2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: isAccepted
+                                    ? Icon(
+                                        Icons.check,
+                                        color: Colors.white,
+                                        size: 18,
+                                      )
+                                    : null, // Show checkmark only if accepted
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                "I accept the Terms and Conditions",
+                                style: GoogleFonts.inter(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: isAccepted
+                                      ? CustomColor.black
+                                      : Colors.grey,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 20),
+                      // Submit Button
+                      PrimaryButtonWidget(
+                        onPressed: isAccepted
+                            ? () {
+                                debugPrint("iban id check $ibanId");
+                                if (_activeNFormKey.currentState!.validate()) {
                                   _investmentBloc.add(CdgDeviceActiveEvent(
-                                    ibanId: ibanId!,
-                                    cdgId: state.cdgQrCodeModel!.cdgId!,
-                                    serialNumber: widget.qrCodeData,
-                                  ));
-                                } else {
-                                  CustomToast.showError(context, "Sorry!",
-                                      "Please select an account first.");
+                                      ibanId: ibanId!,
+                                      cdgId: state.cdgQrCodeModel!.cdgId!,
+                                      serialNumber: widget.qrCodeData));
                                 }
                               }
-                            }
-                          : null,
-                      buttonText: 'Pay',
-                    ),
-                  ],
+                            : null,
+                        buttonText: 'Pay',
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        },
-      ),
+            );
+          }),
     );
   }
 }
@@ -682,13 +665,11 @@ class TermsContent extends StatefulWidget {
   final ValueChanged<bool> onAcceptedChanged;
   final VoidCallback onSubmit;
 
-  TermsContent({
-    this.termsData,
-    required this.isAccepted,
-    required this.onAcceptedChanged,
-    required this.onSubmit,
-    super.key,
-  });
+  TermsContent(
+      {this.termsData,
+      required this.isAccepted,
+      required this.onAcceptedChanged,
+      required this.onSubmit});
 
   @override
   State<TermsContent> createState() => _TermsContentState();
@@ -701,9 +682,9 @@ class _TermsContentState extends State<TermsContent> {
       builder: (context, setState) {
         return Container(
           height: MediaQuery.of(context).size.height * 0.74,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -712,7 +693,8 @@ class _TermsContentState extends State<TermsContent> {
                     GestureDetector(
                       onTap: () {
                         setState(() {
-                          widget.isAccepted = !widget.isAccepted;
+                          widget.isAccepted =
+                              !widget.isAccepted; // Toggle the state
                           widget.onAcceptedChanged(widget.isAccepted);
                         });
                       },
@@ -730,12 +712,12 @@ class _TermsContentState extends State<TermsContent> {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: widget.isAccepted
-                            ? const Icon(
+                            ? Icon(
                                 Icons.check,
                                 color: Colors.white,
                                 size: 18,
                               )
-                            : null,
+                            : null, // Show checkmark only if accepted
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -751,7 +733,7 @@ class _TermsContentState extends State<TermsContent> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
                 // Submit Button
                 PrimaryButtonWidget(
                   onPressed: widget.isAccepted ? widget.onSubmit : null,

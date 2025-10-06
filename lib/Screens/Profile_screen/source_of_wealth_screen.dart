@@ -16,7 +16,7 @@ import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import '../Sign_up_screens/bloc/signup_bloc.dart';
 
 class SourceOfWealthScreen extends StatefulWidget {

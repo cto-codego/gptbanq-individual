@@ -18,12 +18,12 @@ class IbanSelector extends StatefulWidget {
   final List<IbanListData> ibans;
 
   const IbanSelector({
-    super.key,
+    Key? key,
     required this.ibanController,
     required this.label,
     required this.hint,
     required this.ibans,
-  });
+  }) : super(key: key);
 
   @override
   State<IbanSelector> createState() => _IbanSelectorState();
@@ -155,9 +155,10 @@ class _IbanSelectionModal extends StatefulWidget {
   final ValueChanged<IbanListData> onSelectIban;
 
   const _IbanSelectionModal({
+    Key? key,
     required this.ibans,
     required this.onSelectIban,
-  });
+  }) : super(key: key);
 
   @override
   State<_IbanSelectionModal> createState() => _IbanSelectionModalState();

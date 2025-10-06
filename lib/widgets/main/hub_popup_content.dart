@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:gptbanq/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanq/Screens/investment/cdg_masternode/cdg_masternode_dashboard_screen.dart';
 import 'package:gptbanq/Screens/investment/investment_screen.dart';
 import 'package:gptbanq/widgets/custom_image_widget.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -156,7 +158,7 @@ class _HubPopupContentState extends State<HubPopupContent>
                                     barrierColor: Colors.black.withOpacity(0.2),
                                     builder: (context) {
                                       return TermsContent(
-                                        pdfLink: User.termsPdf,
+                                        termsData: termsData,
                                         isAccepted: isAccepted,
                                         onAcceptedChanged: (value) {
                                           isAccepted = value;
@@ -164,7 +166,11 @@ class _HubPopupContentState extends State<HubPopupContent>
                                         onSubmit: () {
                                           pageName = "crypto";
                                           User.tcCrypto = 1;
-                                          debugPrint("crypto");
+                                          print("crypto");
+                                          // Navigator.pushNamedAndRemoveUntil(
+                                          //     context,
+                                          //     'cryptoScreen',
+                                          //     (route) => false);
 
                                           Navigator.push(
                                             context,
@@ -199,7 +205,7 @@ class _HubPopupContentState extends State<HubPopupContent>
                                     barrierColor: Colors.black.withOpacity(0.2),
                                     builder: (context) {
                                       return TermsContent(
-                                        pdfLink: User.termsPdf,
+                                        termsData: termsData,
                                         isAccepted: isAccepted,
                                         onAcceptedChanged: (value) {
                                           isAccepted = value;
@@ -207,7 +213,7 @@ class _HubPopupContentState extends State<HubPopupContent>
                                         onSubmit: () {
                                           pageName = "investment";
                                           User.tcInvestment = 1;
-                                          debugPrint("investment");
+                                          print("investment");
 
                                           Navigator.push(
                                             context,
@@ -228,49 +234,17 @@ class _HubPopupContentState extends State<HubPopupContent>
                                 }
                               },
                             ),
+
                           if (User.hidecdg == 0)
                             HubContainerWidget(
                               title: Strings.coinName,
                               imagePath: StaticAssets.dataMining,
                               isHubContainerBorderColor: false,
                               onTap: () {
-                                if (User.tcCdg == 0) {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled: true,
-                                    backgroundColor: Colors.white,
-                                    barrierColor: Colors.black.withOpacity(0.2),
-                                    builder: (context) {
-                                      return TermsContent(
-                                        pdfLink: User.tccdgpdf,
-                                        isAccepted: isAccepted,
-                                        onAcceptedChanged: (value) {
-                                          isAccepted = value;
-                                        },
-                                        onSubmit: () {
-                                          pageName = "cdg";
-                                          User.tcCdg = 1;
-                                          debugPrint("CDG");
-
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  CdgInvestmentDashboardScreen(
-                                                isTcInvestmentCall: true,
-                                              ), // Navigate to CryptoScreen
-                                            ),
-                                          );
-                                        },
-                                      );
-                                    },
-                                  );
-                                } else {
-                                  Navigator.pushNamedAndRemoveUntil(
-                                      context,
-                                      'cdgInvestmentDashboardScreen',
-                                      (route) => false);
-                                }
+                                Navigator.pushNamedAndRemoveUntil(
+                                    context,
+                                    'cdgInvestmentDashboardScreen',
+                                    (route) => false);
                               },
                             ),
                           HubContainerWidget(
@@ -282,6 +256,7 @@ class _HubPopupContentState extends State<HubPopupContent>
                                   'beneficiaryListScreen', (route) => false);
                             },
                           ),
+
                           if (User.isCardEu == 1)
                             HubContainerWidget(
                               title: "Cards",
@@ -311,6 +286,7 @@ class _HubPopupContentState extends State<HubPopupContent>
                                   'beneficiaryListScreen', (route) => false);
                             },
                           ),
+
                           HubContainerWidget(
                             title: "Profile",
                             imagePath: StaticAssets.profile,
@@ -361,7 +337,7 @@ class _HubPopupContentState extends State<HubPopupContent>
 class SectionWidget extends StatelessWidget {
   final Map<String, dynamic> section;
 
-  const SectionWidget({super.key, required this.section});
+  const SectionWidget({Key? key, required this.section}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -432,15 +408,14 @@ class SectionWidget extends StatelessWidget {
 }
 
 class TermsContent extends StatefulWidget {
+  final termsData;
   bool isAccepted;
-  String pdfLink;
   final ValueChanged<bool> onAcceptedChanged;
   final VoidCallback onSubmit;
 
   TermsContent(
-      {super.key,
+      {this.termsData,
       required this.isAccepted,
-      required this.pdfLink,
       required this.onAcceptedChanged,
       required this.onSubmit});
 
@@ -466,7 +441,7 @@ class _TermsContentState extends State<TermsContent> {
                 SizedBox(
                   height: MediaQuery.of(context).size.height * 0.52,
                   child: SfPdfViewer.network(
-                    widget.pdfLink,
+                    User.termsPdf,
                     key: _pdfViewerKey,
                   ),
                 ),

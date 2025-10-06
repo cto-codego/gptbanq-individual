@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:gptbanq/Models/user_model.dart';
 import 'package:gptbanq/constant_string/constant_strings.dart';
 import 'package:gptbanq/utils/secure_st_manager.dart';
+import 'package:path_provider/path_provider.dart';
 
 class UserDataManager {
   static final UserDataManager _singleton = UserDataManager._internal();

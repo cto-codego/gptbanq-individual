@@ -9,13 +9,13 @@ class Tokennetworks {
     if (json['user_addresses'] != null) {
       userAddresses =   <UserAddresses> [];
       json['user_addresses'].forEach((v) {
-        userAddresses!.add(UserAddresses.fromJson(v));
+        userAddresses!.add(new UserAddresses.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = new Map<String, dynamic>();
     data['status'] = this.status;
     if (this.userAddresses != null) {
       data['user_addresses'] =
@@ -41,7 +41,7 @@ class UserAddresses {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = new Map<String, dynamic>();
     data['address'] = this.address;
     data['currency_name'] = this.currencyName;
     data['network'] = this.network;

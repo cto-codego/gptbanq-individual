@@ -6,7 +6,7 @@ class KeyPad2 extends StatelessWidget {
   final TextEditingController? pinController;
   final Function(String)? onChange;
 
-  KeyPad2({super.key, 
+  KeyPad2({
     this.onChange,
     this.pinController,
   });

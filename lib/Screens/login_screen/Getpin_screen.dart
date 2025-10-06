@@ -2,6 +2,7 @@
 
 import 'dart:io';
 
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanq/Models/application.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/touchID_screen.dart';
@@ -46,9 +47,9 @@ class _GetpinScreenState extends State<GetpinScreen> {
 
   final _seonSdkFlutterPlugin = SeonSdkFlutterPlugin();
 
-  SignupBloc _signupBloc = SignupBloc();
+  SignupBloc _signupBloc = new SignupBloc();
 
-  final _formkey = GlobalKey<FormState>();
+  final _formkey = new GlobalKey<FormState>();
 
   TextEditingController _pincontrol = TextEditingController();
   FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
@@ -89,7 +90,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
 
   Future<void> _authorizeNow() async {
     final canCheckBiometrics = await _localAuthentication.canCheckBiometrics;
-    FocusScope.of(context).requestFocus(FocusNode());
+    FocusScope.of(context).requestFocus(new FocusNode());
 
     if (canCheckBiometrics) {
       List<BiometricType> availableBiometricTypes =
@@ -238,7 +239,6 @@ class _GetpinScreenState extends State<GetpinScreen> {
                 User.tcCrypto = state.userGetPinModel!.tcCrypto!;
                 User.isCardEu = state.userGetPinModel!.isCardEu!;
                 User.hideinvest = state.userGetPinModel!.hideinvest!;
-                User.tcCdg = state.userGetPinModel!.tcCdg!;
 
                 debugPrint(
                     "------------------------------------testing ap-------------------");
@@ -256,7 +256,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
                 Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => SuccessWidget(
+                      builder: (ctx) => SuccessWidget(
                         imageType: SuccessImageType.warning,
                         title: "Upgrade App",
                         subTitle: state.userGetPinModel!.message!,
@@ -348,7 +348,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
                                       _signupBloc.add(GetUserPinEvent(
                                           userpin: _pincontrol.text,
                                           version: packageInfo.version,
-                                          seonData: ""));
+                                          seonData: _seonSession));
                                     }
                                   },
                                   validator: (value) {

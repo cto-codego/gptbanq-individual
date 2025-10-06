@@ -122,7 +122,7 @@ class _LoginFaceVerificationScreenState
 
     if (!mounted) return;
     if (simPct >= 90.0) {
-      Navigator.pushNamedAndRemoveUntil(context, 'setpin', (route) => false);
+      Navigator.pushNamedAndRemoveUntil(context, 'setPinScreen', (route) => false);
     } else {
       _showFailAndLogout("Biometric not match");
     }

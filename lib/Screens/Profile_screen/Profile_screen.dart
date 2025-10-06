@@ -13,7 +13,7 @@ import '../../Models/profile_info.dart';
 import '../../utils/strings.dart';
 import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import '../Dashboard_screen/deposit_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -227,12 +227,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           imageType: 'svg',
                           height: 15),
                       const SizedBox(width: 8),
-                      Text(
-                        'My Balance',
-                        style: GoogleFonts.inter(
-                          color: CustomColor.black.withOpacity(0.5),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
+                      Expanded(
+                        child: Text(
+                          'My Balance',
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.inter(
+                            color: CustomColor.black.withOpacity(0.5),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
                     ],
@@ -347,6 +350,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
                             child: Text(
@@ -359,19 +363,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           ),
                           const SizedBox(width: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF0A52E1).withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Text(
-                              "Main Address",
-                              style: GoogleFonts.inter(
-                                  color: CustomColor.primaryColor,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w400),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerRight,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color:
+                                      const Color(0xFF0A52E1).withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  "Main Address",
+                                  style: GoogleFonts.inter(
+                                      color: CustomColor.primaryColor,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w400),
+                                ),
+                              ),
                             ),
                           ),
                         ],
@@ -472,7 +483,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   fontWeight: FontWeight.w500)),
         ),
         Container(
-          width: MediaQuery.of(context).size.width,
+          // width: MediaQuery.of(context).size.width,
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           decoration: BoxDecoration(
@@ -495,7 +506,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: () => Navigator.pushNamedAndRemoveUntil(
                     context, 'changePasswordScreen', (route) => true),
               ),
-              Divider(color: CustomColor.black.withOpacity(0.2)),
+              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
+
+              // NEW: Support Ticket
+              // CustomActionButton(
+              //   icon: StaticAssets.supportTicketIcon,
+              //   label: 'Support Ticket',
+              //   onTap: () => Navigator.pushNamedAndRemoveUntil(
+              //       context, 'supportTicketDashboardScreen', (route) => true),
+              // ),
+              // Divider(color: CustomColor.black.withValues(alpha: 0.2)),
+
               CustomActionButton(
                 icon: StaticAssets.contactUs,
                 label: 'Contact Us',
@@ -506,7 +527,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           WebViewScreen(url: state.profileModel!.contactUs!)),
                 ),
               ),
-              Divider(color: CustomColor.black.withOpacity(0.2)),
+              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
               CustomActionButton(
                 icon: StaticAssets.info,
                 label: 'Help & FAQs',
@@ -517,7 +538,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           WebViewScreen(url: state.profileModel!.helpFaq!)),
                 ),
               ),
-              Divider(color: CustomColor.black.withOpacity(0.2)),
+              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
               InkWell(
                 onTap: () => _profileBloc.add(LogoutEvent()),
                 child: Padding(
@@ -532,13 +553,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               imageType: 'svg',
                               height: 25),
                           const SizedBox(width: 7),
-                          Text(
-                            "Log Out",
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.inter(
-                                color: CustomColor.errorColor,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500),
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.5,
+                            child: Text(
+                              "Log Out",
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.inter(
+                                  color: CustomColor.errorColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500),
+                            ),
                           ),
                         ],
                       ),
@@ -741,29 +765,38 @@ class CustomActionButton extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                CustomImageWidget(
-                    imagePath: icon, imageType: 'svg', height: 18),
-                const SizedBox(width: 15),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
-                    color: CustomColor.black,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
+            // leading icon (fixed)
             CustomImageWidget(
-                imagePath: StaticAssets.arrowRight,
-                imageType: 'svg',
-                height: 24),
+              imagePath: icon,
+              imageType: 'svg',
+              height: 18,
+              width: 18,
+            ),
+            const SizedBox(width: 12),
+
+            // label (flexes, ellipsizes)
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.inter(
+                  color: CustomColor.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+
+            // trailing arrow (fixed)
+            const SizedBox(width: 8),
+            CustomImageWidget(
+              imagePath: StaticAssets.arrowRight,
+              imageType: 'svg',
+              height: 24,
+              width: 24,
+            ),
           ],
         ),
       ),

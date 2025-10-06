@@ -12,7 +12,7 @@ import 'package:local_auth/local_auth.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CardPinVerifyScreen extends StatefulWidget {
-  CardPinVerifyScreen({super.key});
+  CardPinVerifyScreen();
 
   @override
   _TransactionPinVerifyScreenState createState() =>

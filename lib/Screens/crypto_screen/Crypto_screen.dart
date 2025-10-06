@@ -184,7 +184,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       text: TextSpan(
                                         children: [
                                           if (state.coins?.portfolio
-                                                  ?.isNotEmpty ==
+                                              ?.isNotEmpty ==
                                               true)
                                             TextSpan(
                                               text: state.coins!.portfolio!,
@@ -228,15 +228,15 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       color: cashPortfolio
                                           ? CustomColor.whiteColor
                                           : CustomColor
-                                              .currencyCustomSelectorColor,
+                                          .currencyCustomSelectorColor,
                                       boxShadow: cashPortfolio
                                           ? [
-                                              const BoxShadow(
-                                                color: Color(0x0D000000),
-                                                offset: Offset(0, 2),
-                                                blurRadius: 4,
-                                              ),
-                                            ]
+                                        const BoxShadow(
+                                          color: Color(0x0D000000),
+                                          offset: Offset(0, 2),
+                                          blurRadius: 4,
+                                        ),
+                                      ]
                                           : [],
                                     ),
                                     child: Text(
@@ -245,7 +245,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                         color: cashPortfolio
                                             ? CustomColor.black
                                             : CustomColor.black
-                                                .withOpacity(0.6),
+                                            .withOpacity(0.6),
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -267,17 +267,17 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       borderRadius: BorderRadius.circular(24),
                                       color: cashPortfolio
                                           ? CustomColor
-                                              .currencyCustomSelectorColor
+                                          .currencyCustomSelectorColor
                                           : CustomColor.whiteColor,
                                       boxShadow: cashPortfolio
                                           ? []
                                           : [
-                                              const BoxShadow(
-                                                color: Color(0x0D000000),
-                                                offset: Offset(0, 2),
-                                                blurRadius: 4,
-                                              ),
-                                            ],
+                                        const BoxShadow(
+                                          color: Color(0x0D000000),
+                                          offset: Offset(0, 2),
+                                          blurRadius: 4,
+                                        ),
+                                      ],
                                     ),
                                     child: Text(
                                       'Crypto Portfolio',
@@ -300,61 +300,61 @@ class _CryptoScreenState extends State<CryptoScreen> {
                         cashPortfolio
                             ? _cashPortfolioWidget(context, state)
                             : Flexible(
-                                child: Container(
-                                  padding: const EdgeInsets.all(16),
-                                  decoration: BoxDecoration(
-                                    color: CustomColor.whiteColor,
-                                    borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(
-                                      width: 1,
-                                      color: CustomColor.black.withOpacity(0.1),
-                                    ),
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(bottom: 5),
-                                        child: CryptoSearchInputWidget(
-                                          controller: _search,
-                                          onChanged: (String v) {
-                                            if (v.isEmpty ||
-                                                _search.text == '') {
-                                              setState(() {
-                                                state.coins!.coin =
-                                                    state.coins!.curruncylist;
-                                              });
-                                            } else {
-                                              final list2 = state
-                                                  .coins!.curruncylist!
-                                                  .where((element) {
-                                                final title = element
-                                                    .currencyName!
-                                                    .toLowerCase();
-                                                final symbol = element
-                                                    .currencySymbol!
-                                                    .toLowerCase();
-                                                final searc = v.toLowerCase();
-                                                return title.contains(searc) ||
-                                                    symbol.contains(searc);
-                                              }).toList();
+                          child: Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: CustomColor.whiteColor,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                width: 1,
+                                color: CustomColor.black.withOpacity(0.1),
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding:
+                                  const EdgeInsets.only(bottom: 5),
+                                  child: CryptoSearchInputWidget(
+                                    controller: _search,
+                                    onChanged: (String v) {
+                                      if (v.isEmpty ||
+                                          _search.text == '') {
+                                        setState(() {
+                                          state.coins!.coin =
+                                              state.coins!.curruncylist;
+                                        });
+                                      } else {
+                                        final list2 = state
+                                            .coins!.curruncylist!
+                                            .where((element) {
+                                          final title = element
+                                              .currencyName!
+                                              .toLowerCase();
+                                          final symbol = element
+                                              .currencySymbol!
+                                              .toLowerCase();
+                                          final searc = v.toLowerCase();
+                                          return title.contains(searc) ||
+                                              symbol.contains(searc);
+                                        }).toList();
 
-                                              setState(() {
-                                                state.coins!.coin = list2;
-                                              });
-                                            }
-                                          },
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: CoinListView(
-                                          coins: state.coins?.coin ?? const [],
-                                        ),
-                                      ),
-                                    ],
+                                        setState(() {
+                                          state.coins!.coin = list2;
+                                        });
+                                      }
+                                    },
                                   ),
                                 ),
-                              ),
+                                Expanded(
+                                  child: CoinListView(
+                                    coins: state.coins?.coin ?? const [],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -365,7 +365,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
         ),
       ),
       floatingActionButton:
-          isKeyboardOpen ? null : CustomFloatingActionButton(),
+      isKeyboardOpen ? null : CustomFloatingActionButton(),
     );
   }
 
@@ -441,18 +441,18 @@ class _CryptoScreenState extends State<CryptoScreen> {
                       Eurocoin![0].image!.isEmpty
                           ? Container()
                           : Container(
-                              width: 48,
-                              height: 48,
-                              margin: const EdgeInsets.only(right: 10),
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                image: DecorationImage(
-                                  image: NetworkImage(Eurocoin![0].image!),
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
+                        width: 48,
+                        height: 48,
+                        margin: const EdgeInsets.only(right: 10),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                            image: NetworkImage(Eurocoin![0].image!),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -613,7 +613,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       borderRadius: BorderRadius.circular(10)),
                                   child: Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
@@ -682,7 +682,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
         },
         barrierDismissible: true,
         barrierLabel:
-            MaterialLocalizations.of(context).modalBarrierDismissLabel,
+        MaterialLocalizations.of(context).modalBarrierDismissLabel,
         barrierColor: Colors.black.withOpacity(0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
@@ -747,7 +747,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       borderRadius: BorderRadius.circular(10)),
                                   child: Column(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
@@ -816,7 +816,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
         },
         barrierDismissible: true,
         barrierLabel:
-            MaterialLocalizations.of(context).modalBarrierDismissLabel,
+        MaterialLocalizations.of(context).modalBarrierDismissLabel,
         barrierColor: Colors.black.withOpacity(0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
@@ -877,18 +877,18 @@ class CoinListView extends StatelessWidget {
                         coins[index].image!.isEmpty
                             ? Container()
                             : Container(
-                                width: 48,
-                                height: 48,
-                                margin: const EdgeInsets.only(right: 10),
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  image: DecorationImage(
-                                    image: NetworkImage(coins[index].image!),
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              ),
+                          width: 48,
+                          height: 48,
+                          margin: const EdgeInsets.only(right: 10),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: DecorationImage(
+                              image: NetworkImage(coins[index].image!),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,

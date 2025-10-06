@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../constant_string/User.dart';
 import 'custom_color.dart';
 
 class OptionSelectorWidget extends StatefulWidget {

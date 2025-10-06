@@ -1,5 +1,6 @@
 import 'package:gptbanq/Screens/investment/bloc/investment_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
@@ -89,13 +90,13 @@ class _BuyCdgMasternodeInputAddressScreenState
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => SuccessWidget(
+                  builder: (ctx) => SuccessWidget(
                     imageType: SuccessImageType.success,
                     title: 'Order Success',
                     subTitle: state.statusModel!.message!,
                     btnText: 'Home',
                     onTap: () {
-                      Navigator.pushNamedAndRemoveUntil(context,
+                      Navigator.pushNamedAndRemoveUntil(ctx,
                           "cdgMasternodeDashboardScreen", (route) => false);
                     },
                     disableButton: false,

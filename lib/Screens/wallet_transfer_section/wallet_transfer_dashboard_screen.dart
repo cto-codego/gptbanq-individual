@@ -14,6 +14,7 @@ import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/exchange_input_field_widget.dart';
+import '../../widgets/toast/custom_dialog_widget.dart';
 import '../../widgets/toast/toast_util.dart';
 
 class WalletTransferDashboardScreen extends StatefulWidget {
