@@ -1,10 +1,9 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:gptbanq/Screens/transfer_screen/bloc/transfer_bloc.dart';
 import 'package:gptbanq/constant_string/User.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
-import 'package:gptbanq/widgets/toast/toast_util.dart';
+import 'package:gptbanq/widgets/toast/custom_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -222,7 +221,7 @@ class _TransferConfirmationScreenState
     if (!mounted) return;
     setState(() {
       similarityStatus =
-          matches.isNotEmpty ? "${simPct.toStringAsFixed(2)}%" : "failed";
+      matches.isNotEmpty ? "${simPct.toStringAsFixed(2)}%" : "failed";
       _similarity = simPct.toStringAsFixed(2);
       status = "Ready";
     });
@@ -265,7 +264,7 @@ class _TransferConfirmationScreenState
                 },
               ),
             ),
-            (route) => false,
+                (route) => false,
           );
         } else if (state.pushModel?.status == 0) {
           setState(() => buttonActive = true);
@@ -284,7 +283,7 @@ class _TransferConfirmationScreenState
                 },
               ),
             ),
-            (route) => false,
+                (route) => false,
           );
         }
 
@@ -331,10 +330,10 @@ class _TransferConfirmationScreenState
                           children: [
                             Padding(
                               padding:
-                                  const EdgeInsets.only(bottom: 30, top: 10),
+                              const EdgeInsets.only(bottom: 30, top: 10),
                               child: Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                MainAxisAlignment.spaceBetween,
                                 children: [
                                   DefaultBackButtonWidget(
                                       onTap: () => Navigator.pop(context)),
@@ -364,7 +363,7 @@ class _TransferConfirmationScreenState
                                   vertical: 12, horizontal: 16),
                               decoration: BoxDecoration(
                                 color:
-                                    CustomColor.transactionFromContainerColor,
+                                CustomColor.transactionFromContainerColor,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
                                     color: CustomColor
@@ -372,7 +371,7 @@ class _TransferConfirmationScreenState
                               ),
                               child: Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text("Amount",
                                       style: GoogleFonts.inter(
@@ -392,7 +391,7 @@ class _TransferConfirmationScreenState
                             ),
                             Container(
                               margin:
-                                  const EdgeInsets.only(top: 10, bottom: 20),
+                              const EdgeInsets.only(top: 10, bottom: 20),
                               padding: const EdgeInsets.all(16),
                               width: double.infinity,
                               decoration: BoxDecoration(
@@ -503,24 +502,24 @@ class _TransferConfirmationScreenState
                       PrimaryButtonWidget(
                         onPressed: buttonActive
                             ? () {
-                                setState(() => buttonActive = false);
-                                if (widget.isSwift) {
-                                  _transferBloc
-                                      .add(ApproveibanSwiftTransactionEvent(
-                                    uniqueId: widget.id,
-                                    completed: 'Completed',
-                                    lat: lat.toString(),
-                                    long: long.toString(),
-                                  ));
-                                } else {
-                                  _transferBloc.add(ApproveibanTransactionEvent(
-                                    uniqueId: widget.id,
-                                    completed: 'Completed',
-                                    lat: lat.toString(),
-                                    long: long.toString(),
-                                  ));
-                                }
-                              }
+                          setState(() => buttonActive = false);
+                          if (widget.isSwift) {
+                            _transferBloc
+                                .add(ApproveibanSwiftTransactionEvent(
+                              uniqueId: widget.id,
+                              completed: 'Completed',
+                              lat: lat.toString(),
+                              long: long.toString(),
+                            ));
+                          } else {
+                            _transferBloc.add(ApproveibanTransactionEvent(
+                              uniqueId: widget.id,
+                              completed: 'Completed',
+                              lat: lat.toString(),
+                              long: long.toString(),
+                            ));
+                          }
+                        }
                             : null,
                         buttonText: 'Transfer',
                       ),

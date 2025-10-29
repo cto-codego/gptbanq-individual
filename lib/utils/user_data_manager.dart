@@ -1,10 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:gptbanq/Models/user_model.dart';
 import 'package:gptbanq/constant_string/constant_strings.dart';
 import 'package:gptbanq/utils/secure_st_manager.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:flutter/material.dart';
 
 class UserDataManager {
   static final UserDataManager _singleton = UserDataManager._internal();
@@ -638,7 +637,7 @@ class UserDataManager {
 
   // Clear iban account
   Future<void> clearUserIbanAccount() async {
-    print("useriban deleted");
+    debugPrint("useriban deleted");
     await SecureSt().getInstance().delete(key: 'userIban');
   }
 
@@ -672,7 +671,7 @@ class UserDataManager {
   }
 
   Future<void> clearUserIbanData() async {
-    print("user iban data deleted");
+    debugPrint("user iban data deleted");
     await SecureSt().getInstance().delete(key: 'ibanData');
   }
 
@@ -695,6 +694,7 @@ class UserDataManager {
         await SecureSt().getInstance().read(key: 'statusMessage') ?? '';
     return statusMessage;
   }
+
 
   void statusTitleSave(String statusTitle) async {
     SecureSt().getInstance().write(key: 'statusTitle', value: statusTitle);
@@ -726,7 +726,7 @@ class UserDataManager {
   }
 
   Future<void> clearForgotPassUniqueId() async {
-    print("user uniqueId deleted");
+    debugPrint("user uniqueId deleted");
     await SecureSt().getInstance().delete(key: 'uniqueId');
   }
 
@@ -740,7 +740,7 @@ class UserDataManager {
   }
 
   Future<void> clearForgotPassUserId() async {
-    print("user user id deleted");
+    debugPrint("user user id deleted");
     await SecureSt().getInstance().delete(key: 'userId');
   }
 
@@ -811,5 +811,83 @@ class UserDataManager {
     String userImage =
         await SecureSt().getInstance().read(key: 'userDeviceInfo') ?? '';
     return userImage;
+  }
+
+
+  //location data
+  void setLongDataSave(String long) async {
+    SecureSt().getInstance().write(key: 'long', value: long);
+  }
+
+  Future<String> getLongData() async {
+    String data =
+        await SecureSt().getInstance().read(key: 'long') ?? '';
+    return data;
+  }
+
+
+  void setLetDataSave(String let) async {
+    SecureSt().getInstance().write(key: 'let', value: let);
+  }
+
+  Future<String> getLetData() async {
+    String data =
+        await SecureSt().getInstance().read(key: 'let') ?? '';
+    return data;
+  }
+
+  void setUserNameSave(String username) async {
+    SecureSt().getInstance().write(key: 'username', value: username);
+  }
+
+  Future<String> getUserNameData() async {
+    String username =
+        await SecureSt().getInstance().read(key: 'username') ?? '';
+    return username;
+  }
+
+
+  Future<void> clearUserSessionData() async {
+    final storage = SecureSt().getInstance();
+
+    final keysToDelete = [
+      ConstantStrings.USER_ID_KEY,
+      ConstantStrings.USER_ID_TOKEN,
+      ConstantStrings.MOBILE_NUMBER_KEY,
+      ConstantStrings.PINK_KEY,
+      'chatid',
+      'fixedImei',
+      'username',
+      'long',
+      'let',
+      'userImage',
+      'similarityUserImage',
+      'similarity',
+      'similarityImage',
+      'idCardFrontsPath',
+      'idCardBackPath',
+      'passportImagePath',
+      'addressImagePath',
+      'userIban',
+      'ibanData',
+      'sumSubToken',
+      'statusMessage',
+      'statusTitle',
+      'email',
+      'uniqueId',
+      'userId',
+      'card',
+      'cardId',
+      'cardNumber',
+      'cardIban',
+      'amount',
+      // ... add more keys if needed
+    ];
+
+    for (final key in keysToDelete) {
+      await storage.delete(key: key);
+    }
+
+    debugPrint("✅ User session data cleared.");
   }
 }

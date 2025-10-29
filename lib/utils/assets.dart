@@ -3,7 +3,6 @@ class StaticAssets {
   static const String mainLogo = 'assets/logo/applogo.png';
   static const String appIcon = 'images/icon/logo.png';
 
-
   // static const String appIcon = 'assets/logo/applogo.png';
 
   //splash screen

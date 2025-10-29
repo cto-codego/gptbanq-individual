@@ -12,22 +12,25 @@ class TermsPdfModel {
   final int? status;
   final String? message;
   final String? tcpdf;
+  final String? tccdgpdf;
 
   TermsPdfModel({
     this.status,
     this.message,
     this.tcpdf,
+    this.tccdgpdf,
   });
 
   factory TermsPdfModel.fromJson(Map<String, dynamic> json) => TermsPdfModel(
     status: json["status"],
     message: json["message"],
     tcpdf: json["tcpdf"],
+    tccdgpdf: json["tccdgpdf"],
   );
 
   Map<String, dynamic> toJson() => {
     "status": status,
     "message": message,
-    "tcpdf": tcpdf,
+    "tccdgpdf": tccdgpdf,
   };
 }

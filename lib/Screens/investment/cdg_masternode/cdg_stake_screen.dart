@@ -5,7 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:gptbanq/Screens/investment/bloc/investment_bloc.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
-import 'package:gptbanq/widgets/toast/toast_util.dart';
+import 'package:gptbanq/widgets/toast/custom_toast.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';

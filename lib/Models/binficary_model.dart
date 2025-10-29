@@ -13,8 +13,7 @@ class BinficaryModel {
   String? message;
   int? isPaymentPurposeCodes;
 
-  BinficaryModel(
-      {this.status, this.data, this.message, this.isPaymentPurposeCodes});
+  BinficaryModel({this.status, this.data, this.message,  this.isPaymentPurposeCodes});
 
   factory BinficaryModel.fromJson(Map<String, dynamic> json) => BinficaryModel(
         status: json["status"],

@@ -7,7 +7,7 @@ class BinificarySelectinput extends StatefulWidget {
 
   final List listitems;
 
-  BinificarySelectinput(
+  const BinificarySelectinput(
       {super.key,
       required this.controller,
       required this.label,
@@ -56,6 +56,7 @@ class _BinificarySelectinputState extends State<BinificarySelectinput> {
               readOnly: true,
               onTap: () {
                 showModalBottomSheet(
+                          useSafeArea: true,
                     context: context,
                     isDismissible: true,
                     enableDrag: true,

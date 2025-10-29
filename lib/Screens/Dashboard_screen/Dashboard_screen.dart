@@ -1529,7 +1529,7 @@ class _DashboardScreenState extends State<DashboardScreen>
 
           case 'current-location':
             if (await Permission.location.isGranted) {
-              Locationservece().getCurrentLocation();
+              LocationService().getCurrentLocation();
             }
             break;
 

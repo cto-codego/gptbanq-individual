@@ -51,7 +51,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
     });
   }
 
-  bool _isLoading = false;
+  final bool _isLoading = false;
 
   @override
   Widget build(BuildContext context) {

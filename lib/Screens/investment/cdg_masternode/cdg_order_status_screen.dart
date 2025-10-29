@@ -4,7 +4,6 @@ import 'package:gptbanq/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../constant_string/User.dart';
 import '../../../utils/custom_style.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';

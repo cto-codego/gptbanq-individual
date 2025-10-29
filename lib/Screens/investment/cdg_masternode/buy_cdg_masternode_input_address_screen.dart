@@ -1,6 +1,5 @@
 import 'package:gptbanq/Screens/investment/bloc/investment_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
@@ -15,7 +14,7 @@ import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/success/success_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class BuyCdgMasternodeInputAddressScreen extends StatefulWidget {
   BuyCdgMasternodeInputAddressScreen(
@@ -245,7 +244,7 @@ class _BuyCdgMasternodeInputAddressScreenState
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Padding appBarSection(BuildContext context, state) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30, top: 10),
       child: Row(

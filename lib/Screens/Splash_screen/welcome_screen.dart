@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../utils/input_fields/custom_color.dart';
+import '../../utils/permissions/permission_manager.dart';
+import '../../utils/user_data_manager.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/buttons/secondary_button_widget.dart';
 import '../../widgets/main_logo_widget.dart';
@@ -29,11 +31,11 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             children: [
               const Expanded(
                   child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 30),
-                child: MainLogoWidget(
-                  width: double.maxFinite,
-                ),
-              )),
+                    padding: EdgeInsets.symmetric(horizontal: 30),
+                    child: MainLogoWidget(
+                      width: double.maxFinite,
+                    ),
+                  )),
               PrimaryButtonWidget(
                 onPressed: () {
                   Navigator.pushNamed(context, 'login');

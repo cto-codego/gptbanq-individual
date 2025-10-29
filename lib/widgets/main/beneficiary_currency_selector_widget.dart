@@ -133,6 +133,7 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
   void _showCurrencySelectionSheet(BuildContext context) {
 
     showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
@@ -250,7 +251,7 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
         widget.controller.text = currency.code;
         selectedFlag = currency.name;
 
-        print(currency.code);
+        debugPrint(currency.code);
         setState(() {
           isBorderHighlighted = true;
         });

@@ -6,6 +6,7 @@ class SignupState {
   final Planlinkmodel? planlinkmodel;
 
   final StatusModel? statusModel;
+  final FaceBioModel? faceBioModel;
 
   final CurrunciesModel? currunciesModel;
 
@@ -40,9 +41,10 @@ class SignupState {
   final ForgotPasswordModel? forgotPasswordModel;
   final ForgotPasswordOtpModel? forgotPasswordOtpModel;
 
-  SignupState({
+  const SignupState({
     this.isloading,
     this.statusModel,
+    this.faceBioModel,
     this.currunciesModel,
     this.signUpResponseModel,
     this.setpinModel,
@@ -75,6 +77,7 @@ class SignupState {
         isloading: false,
         sourceFund: SourceFund(soruceFund: []),
         statusModel: StatusModel(message: '', status: 222),
+        faceBioModel: FaceBioModel(message: '', status: 222),
         currunciesModel: CurrunciesModel(status: 222, wallet: []),
         planlinkmodel: Planlinkmodel(
             businessPriceLink: '', personPriceLink: '', status: 222),
@@ -93,7 +96,7 @@ class SignupState {
           isSetpin: 222,
           sendlink: 222,
         ),
-        kycDocumentTypeModel: KycDocumentTypeModel(status: 222, message: "", doc: []),
+        kycDocumentTypeModel: KycDocumentTypeModel(status: 222, doc: []),
         kycIdVerifyModel: KycIdVerifyModel(status: 222, message: ''),
         kycAddressVerifyModel: KycAddressVerifyModel(
           status: 222,
@@ -147,6 +150,7 @@ class SignupState {
   SignupState update({
     bool? isloading,
     StatusModel? statusModel,
+    FaceBioModel? faceBioModel,
     CurrunciesModel? currunciesModel,
     LoginResponse? loginResponse,
     SignUpResponseModel? signUpResponseModel,
@@ -177,6 +181,7 @@ class SignupState {
     return SignupState(
       isloading: isloading,
       statusModel: statusModel,
+      faceBioModel: faceBioModel ?? this.faceBioModel,
       sourceFund: sourceFund ?? this.sourceFund,
       planlinkmodel: planlinkmodel ?? planlinkmodel,
       currunciesModel: currunciesModel ?? this.currunciesModel,

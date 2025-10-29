@@ -4,7 +4,6 @@ import 'package:gptbanq/Models/binficary_model.dart';
 import 'package:gptbanq/Models/push_model.dart';
 import 'package:gptbanq/Models/status_model.dart';
 import 'package:gptbanq/Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
-import 'package:gptbanq/Screens/transfer_screen/bloc/transfer_respotary.dart';
 import 'package:gptbanq/Screens/wallet_transfer_section/bloc/wallet_transfer_repo.dart';
 import 'package:gptbanq/utils/api_exception.dart';
 import 'package:gptbanq/utils/connectivity_manager.dart';

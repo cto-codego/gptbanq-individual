@@ -1,9 +1,8 @@
 import 'package:gptbanq/Screens/investment/bloc/investment_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanq/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanq/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanq/constant_string/User.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,7 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/custom_image_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class MasterNodeDetailsScreen extends StatefulWidget {
   MasterNodeDetailsScreen({
@@ -272,7 +271,7 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Row appBarSection(BuildContext context, state) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -451,7 +450,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                           child: Column(
                             children: [
                               const Padding(
-                                padding: const EdgeInsets.symmetric(
+                                padding: EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 10),
                                 child: Row(
                                   mainAxisAlignment:

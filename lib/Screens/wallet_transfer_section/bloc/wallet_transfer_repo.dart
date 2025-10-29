@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:gptbanq/Models/binficary_model.dart';
 import 'package:gptbanq/Models/status_model.dart';
 import 'package:gptbanq/Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
 import 'package:gptbanq/networking/network_manager.dart';

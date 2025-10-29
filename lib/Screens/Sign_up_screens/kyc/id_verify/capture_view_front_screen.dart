@@ -1,20 +1,20 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
+import 'package:gptbanq/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../utils/input_fields/custom_color.dart';
 import '../captuer/capture_controller.dart';
 import '../image_preview/front_preview_screen.dart';
 
 class CaptureViewFrontScreen extends StatefulWidget {
   const CaptureViewFrontScreen(
       {super.key,
-        required this.fileCallback,
-        required this.title,
-        this.info,
-        this.hideIdWidget});
+      required this.fileCallback,
+      required this.title,
+      this.info,
+      this.hideIdWidget});
 
   /// Callback function that receives the captured and cropped image as an [XFile].
   final Function(File imagePath) fileCallback;
@@ -189,7 +189,7 @@ class _CaptureViewFrontScreenState extends State<CaptureViewFrontScreen> {
 
                         // Crop the captured image.
                         File? savedImage =
-                        await CaptureController.saveImage(File(file.path));
+                            await CaptureController.saveImage(File(file.path));
 
                         // Callback to handle the cropped image.
                         widget.fileCallback(savedImage!);
@@ -201,11 +201,11 @@ class _CaptureViewFrontScreenState extends State<CaptureViewFrontScreen> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => FrontPreviewScreen(
-                                idCapture: savedImage,
-                                isPassport: false,
-                                title:
-                                "Front page of your\nID card/driving license",
-                              )),
+                                    idCapture: savedImage,
+                                    isPassport: false,
+                                    title:
+                                        "Front page of your\nID card/driving license",
+                                  )),
                         );
                       },
                       icon: const Icon(

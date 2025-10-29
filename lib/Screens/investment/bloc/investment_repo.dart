@@ -12,7 +12,8 @@ import 'package:gptbanq/Models/investment/node_profit_log_model.dart';
 import 'package:gptbanq/Models/status_model.dart';
 import 'package:gptbanq/Screens/investment/models/cdg_stake_list_model.dart';
 import 'package:gptbanq/Screens/investment/models/cdg_stake_overview_model.dart';
-
+import 'package:gptbanq/Screens/investment/models/cloud_mining_dasboard_model.dart';
+import 'package:gptbanq/Screens/investment/models/cloud_mining_device_list_model.dart';
 import 'package:gptbanq/Screens/investment/models/unstake_model.dart';
 import 'package:gptbanq/networking/network_manager.dart';
 import 'package:gptbanq/utils/api_exception.dart';
@@ -22,6 +23,7 @@ import 'package:flutter/cupertino.dart';
 
 import '../../../Models/stake/iban_get_custom_account_model.dart';
 import '../../../networking/app_config.dart';
+import '../models/cloud_mining_device_preview_model.dart';
 
 class InvestmentRepo {
   Future nodeCheckModule() async {
@@ -569,8 +571,8 @@ class InvestmentRepo {
 
   Future cdgDeviceActive(
       {required String cdgId,
-        required String iban,
-        required String serialNumber}) async {
+      required String iban,
+      required String serialNumber}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -705,7 +707,7 @@ class InvestmentRepo {
 
   Future cdgStakePayNow(
       {required List<String> stakeSelectedCdgId,
-        required int bootPercentage}) async {
+      required int bootPercentage}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -771,5 +773,140 @@ class InvestmentRepo {
     }
   }
 
+  //cloud mining
 
+  Future cloudMiningDashboardApi() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cloudMiningDashboardApi);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CloudMiningDashboardModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
+  Future cloudMiningDeviceListApi() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cloudMiningListMachineApi);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CloudMiningDeviceListModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
+  Future cloudMiningDevicePreviewApi({required String deviceId}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "device_id": deviceId,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cloudMiningDevicePreviewApi);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CloudMiningDevicePreviewModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
+  Future cloudMiningOrderDeviceApi(
+      {required String deviceId,
+      required String ibanId,
+      required String quantity}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "device_id": deviceId,
+        "iban_id": ibanId,
+        "quantity": quantity,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cloudMiningOrderMachineApi);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return StatusModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
 }

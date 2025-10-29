@@ -2,7 +2,6 @@
 
 import 'dart:io';
 
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanq/Models/application.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/touchID_screen.dart';
@@ -29,8 +28,8 @@ import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../utils/permissions/permission_manager.dart';
 import '../../utils/strings.dart';
 import '../../widgets/success/success_widget.dart';
-import '../../widgets/toast/toast_util.dart';
-import '../Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../../widgets/toast/custom_toast.dart';
+import '../dashboard/bloc/dashboard_bloc.dart';
 
 class GetpinScreen extends StatefulWidget {
   const GetpinScreen({super.key});
@@ -47,17 +46,17 @@ class _GetpinScreenState extends State<GetpinScreen> {
 
   final _seonSdkFlutterPlugin = SeonSdkFlutterPlugin();
 
-  SignupBloc _signupBloc = new SignupBloc();
+  final SignupBloc _signupBloc = SignupBloc();
 
-  final _formkey = new GlobalKey<FormState>();
+  final _formkey = GlobalKey<FormState>();
 
-  TextEditingController _pincontrol = TextEditingController();
-  FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-  LocalAuthentication _localAuthentication = LocalAuthentication();
+  final TextEditingController _pincontrol = TextEditingController();
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  final LocalAuthentication _localAuthentication = LocalAuthentication();
 
   FocusNode focusNode = FocusNode();
 
-  getIsUsingBiometricAuth() async {
+  Future<void> getIsUsingBiometricAuth() async {
     String isBioMetric = await UserDataManager().getIsUsingBiometricAuth();
 
     if (isBioMetric == '1') {
@@ -65,7 +64,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
     }
   }
 
-  getNewToken() async {
+  Future<void> getNewToken() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
     UserDataManager().getPin().then((pin) {
@@ -78,7 +77,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
     NotificationSettings settings = await _firebaseMessaging.requestPermission(
         alert: true, badge: true, sound: true);
 
-    print("123Settings registered: ${settings.authorizationStatus}");
+    debugPrint("123Settings registered: ${settings.authorizationStatus}");
   }
 
   // Map modifyIosJson(Map<String, dynamic> message) {
@@ -90,14 +89,14 @@ class _GetpinScreenState extends State<GetpinScreen> {
 
   Future<void> _authorizeNow() async {
     final canCheckBiometrics = await _localAuthentication.canCheckBiometrics;
-    FocusScope.of(context).requestFocus(new FocusNode());
+    FocusScope.of(context).requestFocus(FocusNode());
 
     if (canCheckBiometrics) {
       List<BiometricType> availableBiometricTypes =
           await _localAuthentication.getAvailableBiometrics();
 
       if (Platform.isIOS) {
-        print("ABABA **************** iOS");
+        debugPrint("ABABA **************** iOS");
 
         if (availableBiometricTypes.contains(BiometricType.face)) {
           final isAuthenticated = await _localAuthentication.authenticate(
@@ -108,9 +107,9 @@ class _GetpinScreenState extends State<GetpinScreen> {
           if (isAuthenticated) {
             getNewToken();
 
-            print("store data in storage");
+            debugPrint("store data in storage");
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Face ID.
         } else if (availableBiometricTypes
@@ -123,13 +122,13 @@ class _GetpinScreenState extends State<GetpinScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
 
           // Touch ID.
         }
       } else if (Platform.isAndroid) {
-        print("ABABA **************** Android");
+        debugPrint("ABABA **************** Android");
 
         if (availableBiometricTypes.contains(BiometricType.strong)) {
           final isAuthenticated = await _localAuthentication.authenticate(
@@ -140,7 +139,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Face ID.
         } else if (availableBiometricTypes
@@ -153,7 +152,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Touch ID.
         }
@@ -180,13 +179,11 @@ class _GetpinScreenState extends State<GetpinScreen> {
     PermissionManager.checkAndRequestPermissions(
       context,
       onDataCollected: (jsonData) {
-        print('Collected JSON data in AnotherScreen: $jsonData');
+        debugPrint('Collected JSON data in AnotherScreen: $jsonData');
         UserDataManager().userDeviceInfoSave(jsonData.toString());
       },
     );
   }
-
-
 
   // Method to get fingerprint
   Future<void> getFingerprint() async {
@@ -239,6 +236,13 @@ class _GetpinScreenState extends State<GetpinScreen> {
                 User.tcCrypto = state.userGetPinModel!.tcCrypto!;
                 User.isCardEu = state.userGetPinModel!.isCardEu!;
                 User.hideinvest = state.userGetPinModel!.hideinvest!;
+                User.tcCdg = state.userGetPinModel!.tcCdg!;
+                User.hideshocloudmine =
+                    state.userGetPinModel!.hideshocloudmine!;
+                User.moduleinvestment =
+                    state.userGetPinModel!.moduleinvestment!;
+                var username =  state.userGetPinModel!.uname!;
+                UserDataManager().setUserNameSave(username);
 
                 debugPrint(
                     "------------------------------------testing ap-------------------");
@@ -334,12 +338,12 @@ class _GetpinScreenState extends State<GetpinScreen> {
                                         .cardNumberShowSave("true");
 
                                     if (orderConfirm == "Yes") {
-                                      print("order Confirmed");
+                                      debugPrint("order Confirmed");
                                       final DashboardBloc
-                                          _buyGiftCardConfirmDetails =
+                                          buyGiftCardConfirmDetails =
                                           DashboardBloc();
 
-                                      _buyGiftCardConfirmDetails
+                                      buyGiftCardConfirmDetails
                                           .add(GiftCardGetOrderConfirmEvent());
                                       // buyGiftCardScreen
                                       Navigator.pushNamed(
@@ -348,7 +352,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
                                       _signupBloc.add(GetUserPinEvent(
                                           userpin: _pincontrol.text,
                                           version: packageInfo.version,
-                                          seonData: _seonSession));
+                                          seonData: ""));
                                     }
                                   },
                                   validator: (value) {
@@ -416,17 +420,17 @@ class _GetpinScreenState extends State<GetpinScreen> {
 
     _firebaseMessaging.getToken().then((token) {
       User.deviceToken = token;
-      print("_123firebaseMessaging.getToken:  " + token!);
+      debugPrint("_123firebaseMessaging.getToken:  ${token!}");
     });
 
     FirebaseMessaging.instance.getInitialMessage().then((message) async {
       if (message != null) {
-        print('on Lunch');
+        debugPrint('on Lunch');
 
         if (message.notification != null) {
           if (message.data['category'] == 'current-location') {
             if (await Permission.location.isGranted) {
-              Locationservece().getCurrentLocation();
+              LocationService().getCurrentLocation();
             }
           }
 
@@ -445,12 +449,12 @@ class _GetpinScreenState extends State<GetpinScreen> {
     });
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      print('dashboard screen on onResume $message');
+      debugPrint('dashboard screen on onResume $message');
 
       if (message.notification != null) {
         if (message.data['category'] == 'current-location') {
           if (await Permission.location.isGranted) {
-            Locationservece().getCurrentLocation();
+            LocationService().getCurrentLocation();
           }
         }
 
@@ -466,11 +470,11 @@ class _GetpinScreenState extends State<GetpinScreen> {
 Future myBackgroundMessageHandler(RemoteMessage message) async {
   if (message.data != null) {
     // Handle data message
-    print('get pin screen on myBackgroundMessageHandler   $message');
+    debugPrint('get pin screen on myBackgroundMessageHandler   $message');
     final dynamic data = message.data;
     if (message.data['category'] == 'current-location') {
       if (await Permission.location.isGranted) {
-        Locationservece().getCurrentLocation();
+        LocationService().getCurrentLocation();
       }
     }
 
@@ -480,12 +484,12 @@ Future myBackgroundMessageHandler(RemoteMessage message) async {
 
   if (message.notification != null) {
     // Handle notification message
-    print('get pin on myBackgroundMessageHandler   $message');
+    debugPrint('get pin on myBackgroundMessageHandler   $message');
     final dynamic notification = message.notification;
 
     if (message.data['category'] == 'current-location') {
       if (await Permission.location.isGranted) {
-        Locationservece().getCurrentLocation();
+        LocationService().getCurrentLocation();
       }
     }
   }

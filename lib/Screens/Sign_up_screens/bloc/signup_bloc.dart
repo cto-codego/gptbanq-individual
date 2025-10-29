@@ -20,7 +20,6 @@ import 'package:gptbanq/utils/connectivity_manager.dart';
 import 'package:gptbanq/utils/user_data_manager.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meta/meta.dart';
 
 import '../../../Models/kyc/get_kyc_user_status_model.dart';
 import '../../../Models/kyc/kyc_address_verify_model.dart';
@@ -29,6 +28,7 @@ import '../../../Models/kyc/kyc_document_type_model.dart';
 import '../../../Models/kyc/kyc_face_verify_model.dart';
 import '../../../Models/kyc/kyc_submit_model.dart';
 import '../../../Models/kyc/user_kyc_check_status_model.dart';
+import '../../../Models/login_section/face_bio_model.dart';
 import '../../../Models/login_section/login_email_verified_model.dart';
 import '../../../Models/signup_models/signup_email_verified_model.dart';
 import '../../../Models/signup_models/user_signup_account_model.dart';
@@ -513,11 +513,58 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is LoginRequestVerifyFaceBioEvent) {
+      emit(state.update(
+        isloading: true,
+      ));
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await _signupRespo.loginRequestVerifyFaceBio(
+            userImage: event.userImage,
+            similarity: event.similarity,
+          );
+
+          emit(state.update(isloading: false, faceBioModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is ForgotPassVerifyFaceBioEvent) {
+      emit(state.update(
+        isloading: true,
+      ));
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await _signupRespo.forgotPassVerifyFaceBio(
+            userImage: event.userImage,
+            similarity: event.similarity,
+            userId: event.userId,
+          );
+
+          emit(state.update(isloading: false, faceBioModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is LoginBioStatusEvent) {
@@ -536,11 +583,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycGetUserStatusEvent) {
@@ -556,11 +603,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycDocumentTypeEvent) {
@@ -576,11 +623,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycIdVerifyEvent) {
@@ -596,11 +643,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycAddressVerifyEvent) {
@@ -616,11 +663,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycGetUserImageEvent) {
@@ -636,11 +683,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycFaceVerifyEvent) {
@@ -657,11 +704,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycSubmitEvent) {
@@ -677,11 +724,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycSubmitIsWalletEvent) {
@@ -697,11 +744,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycStatusCheckEvent) {
@@ -717,11 +764,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycCreateEvent) {
@@ -737,11 +784,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is UserKycCheckStatusEvent) {
@@ -761,11 +808,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ForgotPasswordEvent) {
@@ -789,11 +836,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ForgotPasswordOtpEvent) {
@@ -818,11 +865,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ForgotPasswordBiometricEvent) {
@@ -843,11 +890,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ResetPasswordEvent) {
@@ -870,11 +917,11 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     }

@@ -10,7 +10,7 @@ class Selectplaninput extends StatefulWidget {
 
   final List listitems;
 
-  Selectplaninput({
+  const Selectplaninput({
     super.key,
     required this.controller,
     required this.label,
@@ -63,6 +63,7 @@ class _SelectplaninputState extends State<Selectplaninput> {
           readOnly: true,
           onTap: () {
             showModalBottomSheet(
+                          useSafeArea: true,
                 context: context,
                 isDismissible: true,
                 enableDrag: true,

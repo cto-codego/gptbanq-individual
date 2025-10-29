@@ -12,12 +12,12 @@ String userAppStatusModelToJson(UserAppStatusModel data) =>
 
 class UserAppStatusModel {
   int? status;
+  String? message;
   String? title;
   String? email;
   String? version;
   int? locationhide; // prefer int?
   Button? button; // nullable
-  String? message;
   String? language;
 
   UserAppStatusModel({

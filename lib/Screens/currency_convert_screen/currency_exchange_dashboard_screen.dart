@@ -17,7 +17,7 @@ import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/exchange_input_field_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class CurrencyExchangeDashboardScreen extends StatefulWidget {
   String buyCurrency;
@@ -66,8 +66,8 @@ class _CurrencyExchangeDashboardScreenState
   bool _isTimerRunning = false;
 
   // Create FocusNodes
-  FocusNode _amountFocusNode = FocusNode();
-  FocusNode _convertedAmountFocusNode = FocusNode();
+  final FocusNode _amountFocusNode = FocusNode();
+  final FocusNode _convertedAmountFocusNode = FocusNode();
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _convertedAmountController =
       TextEditingController();
@@ -83,7 +83,7 @@ class _CurrencyExchangeDashboardScreenState
     super.initState();
     User.Screen = 'converter screen';
 
-    print(widget.buyCurrency);
+    debugPrint(widget.buyCurrency);
     if (callCurrencyList == true) {
       _converterBloc
           .add(ConvertCurrencyListEvent(buyCurrency: widget.buyCurrency));
@@ -124,8 +124,9 @@ class _CurrencyExchangeDashboardScreenState
   }
 
   void _startUpdateRateTimer() {
-    if (_isTimerRunning)
+    if (_isTimerRunning) {
       return; // Prevent starting a new timer if one is already running
+    }
 
     _updateRateTimer = Timer.periodic(Duration(seconds: 10), (timer) {
       if (sellCurrencyIbanId.text.isNotEmpty &&
@@ -145,7 +146,7 @@ class _CurrencyExchangeDashboardScreenState
     }
   }
 
-  updateCurrencyRate() {
+  void updateCurrencyRate() {
     _converterBloc.add(CurrencyRateNoLoadingEvent(
       sellCurrency: sellCurrencyIbanId.text,
       // Use the IBAN ID here
@@ -182,7 +183,7 @@ class _CurrencyExchangeDashboardScreenState
     _amountController.text = amount.toStringAsFixed(2);
 
     if (_amountController.text.isNotEmpty) {
-      print(
+      debugPrint(
           "check--------- ${sellBalanceCheckController.text} > amount ${_amountController.text}");
       checkBalanceFn(
         sellUserBalance:
@@ -193,7 +194,7 @@ class _CurrencyExchangeDashboardScreenState
     }
   }
 
-  checkBalanceFn({
+  void checkBalanceFn({
     required String sellUserBalance,
     required String amountConvertBalance,
   }) {
@@ -358,9 +359,9 @@ class _CurrencyExchangeDashboardScreenState
                                                   sellCurrencySymbolController
                                                           .text =
                                                       sellCurrencySymbol;
-                                                  print(
+                                                  debugPrint(
                                                       "Sell Currency IBAN ID: $sellCurrencyIbanId"); // Debugging
-                                                  print(
+                                                  debugPrint(
                                                       "Buy Currency IBAN ID: $buyCurrencyIbanId"); // Debugging
 
                                                   _converterBloc
@@ -458,9 +459,9 @@ class _CurrencyExchangeDashboardScreenState
                                                       .text = buyCurrencySymbol;
 
 
-                                                  print(
+                                                  debugPrint(
                                                       "Sell Currency IBAN ID: $sellCurrencyIbanId + symbol $sellCurrencySymbolController"); // Debugging
-                                                  print(
+                                                  debugPrint(
                                                       "Buy Currency IBAN ID: $buyCurrencyIbanId + symbol $buyCurrencySymbolController"); // Debugging
 
                                                   _converterBloc
@@ -618,7 +619,7 @@ class _CurrencyExchangeDashboardScreenState
     );
   }
 
-  _appBarTextSectionWidget() {
+  Container _appBarTextSectionWidget() {
     return Container(
       padding: const EdgeInsets.only(top: 10, bottom: 16),
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -739,11 +740,11 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
         widget.ibanController!.text = currencyIbanId;
         widget.balanceController!.text = selectedCurrency.balance!;
         widget.currencySymbol!.text = selectedCurrency.symbol!;
-        print("Currency list  ${widget.ibanController!.text}");
+        debugPrint("Currency list  ${widget.ibanController!.text}");
       }
     } else {
       // Handle the case where the currency list is empty
-      print("Currency list is empty. Please check the data source.");
+      debugPrint("Currency list is empty. Please check the data source.");
       // You might want to set a default value or show an error message
       selectedCurrency =
           CurrencyList(currency: "Default Currency", flag: "default_flag_url");
@@ -754,7 +755,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
         widget.ibanController!.text = currencyIbanId;
         widget.balanceController!.text = selectedCurrency.balance!;
         widget.currencySymbol!.text = selectedCurrency.symbol!;
-        print(widget.ibanController!.text);
+        debugPrint(widget.ibanController!.text);
       }
     }
   }
@@ -842,6 +843,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
   void _showCurrencyPicker(BuildContext context,
       Function(String, String, String, String)? onChanged, String currencyId) {
     showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       backgroundColor: CustomColor.whiteColor,
       shape: RoundedRectangleBorder(
@@ -940,7 +942,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                                   currency.ibanId!,
                                   currency.balance!,
                                   currency.symbol!);
-                              print("${currency.balance} money check");
+                              debugPrint("${currency.balance} money check");
                             }
 
                             if (widget.controller != null) {

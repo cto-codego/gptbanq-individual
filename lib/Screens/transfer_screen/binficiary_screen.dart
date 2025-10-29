@@ -13,7 +13,7 @@ import '../../utils/strings.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/search_input_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class BeneficiaryListScreen extends StatefulWidget {
   const BeneficiaryListScreen({super.key});
@@ -24,7 +24,7 @@ class BeneficiaryListScreen extends StatefulWidget {
 
 class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
   final TransferBloc _transferBloc = TransferBloc();
-  TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
   List<Datum> _filteredBeneficiaries = []; // Store filtered beneficiaries
 
   @override
@@ -75,7 +75,7 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
                   if (_filteredBeneficiaries.isEmpty &&
                       state.binficaryModel != null) {
                     _filteredBeneficiaries = state.binficaryModel!.data!;
-                    // print(state.binficaryModel?.isPaymentPurposeCodes);
+                    // debugPrint(state.binficaryModel?.isPaymentPurposeCodes);
                   }
 
                   return Stack(
@@ -127,7 +127,7 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
                                               ]),
                                           child: InkWell(
                                             onTap: () {
-                                              print(
+                                              debugPrint(
                                                   '${_filteredBeneficiaries[index].profileimage}');
 
                                               if (_filteredBeneficiaries[index]
@@ -413,7 +413,7 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: EdgeInsets.only(bottom: 20),
       child: Row(

@@ -1,7 +1,6 @@
 import 'package:gptbanq/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 

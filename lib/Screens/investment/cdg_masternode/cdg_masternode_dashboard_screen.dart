@@ -17,12 +17,12 @@ import '../../../Models/cdg/cdg_accounts_model.dart';
 import '../../../constant_string/User.dart';
 import '../../../cutom_weidget/input_textform.dart';
 import '../../../utils/input_fields/custom_color.dart';
-import '../../../utils/strings.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/main/default_dropdown_field_with_title_widget.dart';
 import '../../../widgets/success/success_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_dialog_widget.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import 'active_cdg_device_screen.dart';
 import 'buy_cdg_masternode_input_address_screen.dart';
 
@@ -61,13 +61,39 @@ class _CdgMasternodeDashboardScreenState
         bloc: _investmentBloc,
         listener: (context, InvestmentState state) {
           if (state.cdgDashboardModel?.status == 0) {
-            CustomToast.showError(
-                context, "Sorry!", state.cdgDashboardModel!.message!);
+            CustomToast.showError(context, "Sorry!",
+                state.cdgDashboardModel?.message ?? "Failed");
+          }
+
+          if (state.unStakeModel?.status == 1) {
+            CustomToast.showSuccess(
+                context, "Hey!", state.unStakeModel!.message!);
+            Navigator.pushNamedAndRemoveUntil(
+                context, 'cdgMasternodeDashboardScreen', (route) => false);
+          } else if (state.unStakeModel?.status == 0) {
+            CustomToast.showSuccess(
+                context, "Hey!", state.unStakeModel!.message!);
+            Navigator.pushNamedAndRemoveUntil(
+                context, 'cdgMasternodeDashboardScreen', (route) => false);
           }
         },
         child: BlocBuilder(
           bloc: _investmentBloc,
           builder: (context, InvestmentState state) {
+            // 0 HIDE NO BUTTON, 1 SHOW UNSTAKE , 2 STAKE BUTTON
+            final dashboard = state.cdgDashboardModel;
+            final priceText = dashboard?.price ?? "--";
+            final balanceText = dashboard?.balance ?? "--";
+            final usdBalanceText = dashboard?.usdBalance ?? "--";
+            final logo = dashboard?.logo ?? "";
+            final totalWorking = dashboard?.totalWorking ?? "0";
+            final totalDevice = dashboard?.totalDevice ?? "0";
+            final totalOffline = dashboard?.totalOffline ?? "0";
+            final workingList = dashboard?.working ?? const [];
+            final deviceList = dashboard?.device ?? const [];
+            final offlineList = dashboard?.offline ?? const [];
+            final popupText = dashboard?.popupText ?? "";
+
             return SafeArea(
               child: ProgressHUD(
                 inAsyncCall: state.isloading,
@@ -92,135 +118,147 @@ class _CdgMasternodeDashboardScreenState
                     ),
                     RefreshIndicator(
                       onRefresh: _onRefresh,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Column(
-                              children: [
-                                appBarSection(context, state),
-                                Divider(),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          state.cdgDashboardModel!.price!,
-                                          textAlign: TextAlign.center,
-                                          style: GoogleFonts.inter(
-                                              color: CustomColor.black,
-                                              fontSize: 20,
-                                              fontWeight: FontWeight.w500),
-                                        ),
-                                        Text(
-                                          "Available Balance",
-                                          style: GoogleFonts.inter(
-                                              color: Colors.grey,
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.w400),
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 5),
-                                          child: InkWell(
-                                            onTap: () {
-                                              showModalBottomSheet(
-                                                context: context,
-                                                isScrollControlled: true,
-                                                elevation: 5,
-                                                builder: (context) {
-                                                  return SizedBox(
+                        children: [
+                          // Header / App bar
+                          Column(
+                            children: [
+                              appBarSection(context, state),
+                              const Divider(),
+                              // Balance block
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        priceText,
+                                        textAlign: TextAlign.center,
+                                        style: GoogleFonts.inter(
+                                            color: CustomColor.black,
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w500),
+                                      ),
+                                      Text(
+                                        "Available Balance",
+                                        style: GoogleFonts.inter(
+                                            color: Colors.grey,
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w400),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 5),
+                                        child: InkWell(
+                                          onTap: () {
+                                            showModalBottomSheet(
+                          useSafeArea: true,
+                                              context: context,
+                                              isScrollControlled: true,
+                                              elevation: 5,
+                                              builder: (context) {
+                                                return Padding(
+                                                  // keep sheet above keyboard
+                                                  padding: EdgeInsets.only(
+                                                    bottom:
+                                                        MediaQuery.of(context)
+                                                            .viewInsets
+                                                            .bottom,
+                                                  ),
+                                                  child: SizedBox(
                                                     height:
                                                         MediaQuery.of(context)
                                                                 .size
                                                                 .height *
                                                             0.8,
                                                     child: ShareMasternodeSheet(
-                                                      description: state
-                                                          .cdgDashboardModel!
-                                                          .popupText!,
+                                                      description: popupText,
                                                     ),
-                                                  );
-                                                },
-                                              );
-                                            },
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 8,
-                                                      vertical: 8),
-                                              decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: CustomColor.black
-                                                      .withAlpha(10)),
-                                              child: Icon(
-                                                Icons.share,
-                                                color: CustomColor.black,
-                                                size: 15,
-                                              ),
+                                                  ),
+                                                );
+                                              },
+                                            );
+                                          },
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 8, vertical: 8),
+                                            decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: CustomColor.black
+                                                    .withAlpha(10)),
+                                            child: Icon(
+                                              Icons.share,
+                                              color: CustomColor.black,
+                                              size: 15,
                                             ),
                                           ),
                                         ),
-                                      ],
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 10),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          if (state.cdgDashboardModel!.logo!
-                                              .isNotEmpty)
-                                            Image.network(
-                                              state.cdgDashboardModel!.logo!,
-                                              height: 50,
-                                              width: 50,
+                                      ),
+                                    ],
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        if (logo.isNotEmpty)
+                                          Image.network(
+                                            logo,
+                                            height: 50,
+                                            width: 50,
+                                          )
+                                        else
+                                          const SizedBox(width: 50, height: 50),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Text(
+                                              balanceText,
+                                              textAlign: TextAlign.center,
+                                              style: GoogleFonts.inter(
+                                                  color: CustomColor.black,
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.w500),
                                             ),
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                state.cdgDashboardModel!
-                                                    .balance!,
-                                                textAlign: TextAlign.center,
-                                                style: GoogleFonts.inter(
-                                                    color: CustomColor.black,
-                                                    fontSize: 20,
-                                                    fontWeight:
-                                                        FontWeight.w500),
-                                              ),
-                                              Text(
-                                                state.cdgDashboardModel!
-                                                    .usdBalance!,
-                                                textAlign: TextAlign.center,
-                                                style: GoogleFonts.inter(
-                                                    color: Colors.grey,
-                                                    fontSize: 20,
-                                                    fontWeight:
-                                                        FontWeight.w500),
-                                              ),
-                                            ],
-                                          ),
-                                          InkWell(
-                                            onTap: () {
-                                              showModalBottomSheet(
-                                                context: context,
-                                                isScrollControlled: true,
-                                                elevation: 5,
-                                                builder: (context) {
-                                                  return SizedBox(
+                                            Text(
+                                              usdBalanceText,
+                                              textAlign: TextAlign.center,
+                                              style: GoogleFonts.inter(
+                                                  color: Colors.grey,
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.w500),
+                                            ),
+                                          ],
+                                        ),
+                                        InkWell(
+                                          onTap: () {
+                                            showModalBottomSheet(
+                          useSafeArea: true,
+                                              context: context,
+                                              isScrollControlled: true,
+                                              elevation: 5,
+                                              builder: (context) {
+                                                return Padding(
+                                                  padding: EdgeInsets.only(
+                                                    bottom:
+                                                        MediaQuery.of(context)
+                                                            .viewInsets
+                                                            .bottom,
+                                                  ),
+                                                  child: SizedBox(
                                                     height:
                                                         MediaQuery.of(context)
                                                                 .size
@@ -228,308 +266,429 @@ class _CdgMasternodeDashboardScreenState
                                                             0.85,
                                                     child:
                                                         CdgCurrencyExchangeScreen(
-                                                      balance: state
-                                                          .cdgDashboardModel!
-                                                          .balance!,
-                                                      price: state
-                                                          .cdgDashboardModel!
-                                                          .price!,
-                                                    ),
-                                                  );
-                                                },
-                                              );
-                                            },
-                                            child: CustomImageWidget(
-                                              height: 24,
-                                              width: 24,
-                                              imagePath:
-                                                  StaticAssets.cdgExchange,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 10),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      showModalBottomSheet(
-                                        context: context,
-                                        isScrollControlled: true,
-                                        elevation: 5,
-                                        builder: (context) {
-                                          return SizedBox(
-                                            height: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
-                                                0.85,
-                                            child: OrderCdgMasternodeSheet(),
-                                          );
-                                        },
-                                      );
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: CustomColor.primaryColor,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(100),
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 20, vertical: 12),
-                                    ),
-                                    child: Text(
-                                      "Order Masternode",
-                                      textAlign: TextAlign.center,
-                                      style: GoogleFonts.inter(
-                                        color: CustomColor.whiteColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(width: 5),
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      Navigator.push(
-                                        context,
-                                        PageTransition(
-                                          type: PageTransitionType.scale,
-                                          alignment: Alignment.center,
-                                          isIos: true,
-                                          duration:
-                                              const Duration(microseconds: 500),
-                                          child: ActiveCdgDeviceScreen(),
-                                        ),
-                                      );
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: CustomColor.primaryColor,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(100),
-                                      ),
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 20, vertical: 12),
-                                    ),
-                                    child: Text(
-                                      "Active",
-                                      style: GoogleFonts.inter(
-                                        color: CustomColor.whiteColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 10),
-                            DefaultTabController(
-                              length: 3,
-                              child: Column(
-                                children: [
-                                  TabBar(
-                                    labelColor: CustomColor.black,
-                                    unselectedLabelColor: Colors.grey,
-                                    indicatorColor: CustomColor.primaryColor,
-                                    dividerColor: CustomColor.transparent,
-                                    indicatorWeight: 0.2,
-                                    indicatorPadding: EdgeInsets.only(top: 5),
-                                    padding: EdgeInsets.zero,
-                                    labelPadding: EdgeInsets.all(8),
-                                    tabs: [
-                                      Tab(
-                                        child: Container(
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            color: CustomColor
-                                                .dashboardProfileBorderColor,
-                                            borderRadius:
-                                                BorderRadius.circular(100),
-                                            border: Border.all(
-                                                color: Color(0xff37E01A)),
-                                          ),
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 8, vertical: 4),
-                                          margin: EdgeInsets.only(bottom: 10),
-                                          child: Text(
-                                            "Working : ${state.cdgDashboardModel!.totalWorking}",
-                                            style: GoogleFonts.inter(
-                                              color: CustomColor.black,
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Tab(
-                                        child: Container(
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            color: CustomColor
-                                                .dashboardProfileBorderColor,
-                                            borderRadius:
-                                                BorderRadius.circular(100),
-                                            border:
-                                                Border.all(color: Colors.grey),
-                                          ),
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 8, vertical: 4),
-                                          margin: EdgeInsets.only(bottom: 10),
-                                          child: Text(
-                                            "Devices : ${state.cdgDashboardModel!.totalDevice}",
-                                            style: GoogleFonts.inter(
-                                              color: CustomColor.black,
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Tab(
-                                        child: Container(
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            color: CustomColor
-                                                .dashboardProfileBorderColor,
-                                            borderRadius:
-                                                BorderRadius.circular(100),
-                                            border: Border.all(
-                                                color: CustomColor.errorColor),
-                                          ),
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 8, vertical: 4),
-                                          margin: EdgeInsets.only(bottom: 10),
-                                          child: Text(
-                                            "Offline : ${state.cdgDashboardModel!.totalOffline}",
-                                            style: GoogleFonts.inter(
-                                              color: CustomColor.black,
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 10),
-                                  SizedBox(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.5,
-                                    child: TabBarView(
-                                      children: [
-                                        ListView.builder(
-                                          itemCount: state.cdgDashboardModel!
-                                              .working!.length,
-                                          itemBuilder: (context, index) {
-                                            final item = state
-                                                .cdgDashboardModel!
-                                                .working![index];
-                                            return CdgDeviceListItem(
-                                              image: item.image,
-                                              serialNumber: item.serialNumber,
-                                              orderId: item.orderId,
-                                              status: item.status,
-                                              onTap: () {
-                                                Navigator.push(
-                                                  context,
-                                                  PageTransition(
-                                                    type: PageTransitionType
-                                                        .scale,
-                                                    alignment: Alignment.center,
-                                                    isIos: true,
-                                                    duration: const Duration(
-                                                        microseconds: 500),
-                                                    child:
-                                                        CdgMasternodeLogDetailsScreen(
-                                                      orderId: item.orderId,
+                                                      balance: balanceText,
+                                                      price: priceText,
                                                     ),
                                                   ),
                                                 );
                                               },
                                             );
                                           },
-                                        ),
-                                        ListView.builder(
-                                          itemCount: state.cdgDashboardModel!
-                                              .device!.length,
-                                          itemBuilder: (context, index) {
-                                            final item = state
-                                                .cdgDashboardModel!
-                                                .device![index];
-                                            return CdgDeviceListItem(
-                                              image: item.image,
-                                              serialNumber: item.serialNumber,
-                                              orderId: item.orderId,
-                                              status: item.status,
-                                              onTap: () {
-                                                Navigator.push(
-                                                  context,
-                                                  PageTransition(
-                                                    type: PageTransitionType
-                                                        .scale,
-                                                    alignment: Alignment.center,
-                                                    isIos: true,
-                                                    duration: const Duration(
-                                                        microseconds: 500),
-                                                    child:
-                                                        CdgMasternodeLogDetailsScreen(
-                                                      orderId: item.orderId,
-                                                    ),
-                                                  ),
-                                                );
-                                              },
-                                            );
-                                          },
-                                        ),
-                                        ListView.builder(
-                                          itemCount: state.cdgDashboardModel!
-                                              .offline!.length,
-                                          itemBuilder: (context, index) {
-                                            final item = state
-                                                .cdgDashboardModel!
-                                                .offline![index];
-                                            return CdgDeviceListItem(
-                                              image: item.image,
-                                              serialNumber: item.serialNumber,
-                                              orderId: item.orderId,
-                                              status: item.status,
-                                              onTap: () {
-                                                Navigator.push(
-                                                  context,
-                                                  PageTransition(
-                                                    type: PageTransitionType
-                                                        .scale,
-                                                    alignment: Alignment.center,
-                                                    isIos: true,
-                                                    duration: const Duration(
-                                                        microseconds: 500),
-                                                    child:
-                                                        CdgMasternodeLogDetailsScreen(
-                                                      orderId: item.orderId,
-                                                    ),
-                                                  ),
-                                                );
-                                              },
-                                            );
-                                          },
+                                          child: CustomImageWidget(
+                                            height: 24,
+                                            width: 24,
+                                            imagePath: StaticAssets.cdgExchange,
+                                          ),
                                         ),
                                       ],
                                     ),
                                   ),
                                 ],
                               ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+
+                          // Action buttons
+                          Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        showModalBottomSheet(
+                          useSafeArea: true,
+                                          context: context,
+                                          isScrollControlled: true,
+                                          elevation: 5,
+                                          builder: (context) {
+                                            return Padding(
+                                              padding: EdgeInsets.only(
+                                                bottom: MediaQuery.of(context)
+                                                    .viewInsets
+                                                    .bottom,
+                                              ),
+                                              child: SizedBox(
+                                                height: MediaQuery.of(context)
+                                                        .size
+                                                        .height *
+                                                    0.85,
+                                                child:
+                                                    const OrderCdgMasternodeSheet(),
+                                              ),
+                                            );
+                                          },
+                                        );
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor:
+                                            CustomColor.primaryColor,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(100),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 20, vertical: 12),
+                                      ),
+                                      child: Text(
+                                        "Order Masternode",
+                                        textAlign: TextAlign.center,
+                                        style: GoogleFonts.inter(
+                                          color: CustomColor.whiteColor,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          PageTransition(
+                                            type: PageTransitionType.scale,
+                                            alignment: Alignment.center,
+                                            isIos: true,
+                                            duration: const Duration(
+                                                microseconds: 500),
+                                            child:
+                                                const ActiveCdgDeviceScreen(),
+                                          ),
+                                        );
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor:
+                                            CustomColor.primaryColor,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(100),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 20, vertical: 12),
+                                      ),
+                                      child: Text(
+                                        "Active",
+                                        style: GoogleFonts.inter(
+                                          color: CustomColor.whiteColor,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(
+                                height: 7,
+                              ),
+                              // 0 HIDE NO BUTTON, 1 SHOW UNSTAKE , 2 STAKE BUTTON
+                              Row(
+                                children: [
+                                  if (state.cdgDashboardModel
+                                          ?.stakeUnStakeButton ==
+                                      2)
+                                    Expanded(
+                                      child: InkWell(
+                                        borderRadius:
+                                            BorderRadius.circular(100),
+                                        onTap: () {
+                                          Navigator.pushNamedAndRemoveUntil(
+                                              context,
+                                              "cdgStakeScreen",
+                                              (route) => true);
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 20, vertical: 12),
+                                          decoration: BoxDecoration(
+                                            color: Colors.orange,
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                          ),
+                                          alignment: Alignment.center,
+                                          child: Text(
+                                            state.cdgDashboardModel?.stakeBtn ??
+                                                "Stake",
+                                            textAlign: TextAlign.center,
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.whiteColor,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  if (state.cdgDashboardModel
+                                          ?.stakeUnStakeButton ==
+                                      1)
+                                    Expanded(
+                                      child: InkWell(
+                                        borderRadius:
+                                            BorderRadius.circular(100),
+                                        onTap: () async {
+                                          CustomDialogWidget.showWarningDialog(
+                                            context: context,
+                                            title: "Confirm",
+                                            subTitle: state.cdgDashboardModel
+                                                    ?.unStakeAlert ??
+                                                "Are you sure you want to ${state.cdgDashboardModel?.unStakeBtn ?? "Unstake"}",
+                                            btnOkText: "Yes",
+                                            btnCancelText: "No",
+                                            btnOkOnPress: () {
+                                              _investmentBloc
+                                                  .add(CdgUnStakeEvent());
+                                            },
+                                            btnCancelOnPress: () {},
+                                          );
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 20, vertical: 12),
+                                          decoration: BoxDecoration(
+                                            color: CustomColor.green,
+                                            borderRadius:
+                                                BorderRadius.circular(100),
+                                          ),
+                                          alignment: Alignment.center,
+                                          child: Text(
+                                            state.cdgDashboardModel
+                                                    ?.unStakeBtn ??
+                                                "Unstake",
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.whiteColor,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              )
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+
+                          // Tabs + lists
+                          DefaultTabController(
+                            length: 3,
+                            child: Column(
+                              children: [
+                                TabBar(
+                                  labelColor: CustomColor.black,
+                                  unselectedLabelColor: Colors.grey,
+                                  indicatorColor: CustomColor.primaryColor,
+                                  dividerColor: CustomColor.transparent,
+                                  indicatorWeight: 0.2,
+                                  indicatorPadding:
+                                      const EdgeInsets.only(top: 5),
+                                  padding: EdgeInsets.zero,
+                                  labelPadding: const EdgeInsets.all(8),
+                                  tabs: [
+                                    Tab(
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: CustomColor
+                                              .dashboardProfileBorderColor,
+                                          borderRadius:
+                                              BorderRadius.circular(100),
+                                          border: Border.all(
+                                              color: const Color(0xff37E01A)),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8, vertical: 4),
+                                        margin:
+                                            const EdgeInsets.only(bottom: 10),
+                                        child: Text(
+                                          "Working : $totalWorking",
+                                          style: GoogleFonts.inter(
+                                            color: CustomColor.black,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Tab(
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: CustomColor
+                                              .dashboardProfileBorderColor,
+                                          borderRadius:
+                                              BorderRadius.circular(100),
+                                          border:
+                                              Border.all(color: Colors.grey),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8, vertical: 4),
+                                        margin:
+                                            const EdgeInsets.only(bottom: 10),
+                                        child: Text(
+                                          "Devices : $totalDevice",
+                                          style: GoogleFonts.inter(
+                                            color: CustomColor.black,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    Tab(
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: CustomColor
+                                              .dashboardProfileBorderColor,
+                                          borderRadius:
+                                              BorderRadius.circular(100),
+                                          border: Border.all(
+                                              color: CustomColor.errorColor),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8, vertical: 4),
+                                        margin:
+                                            const EdgeInsets.only(bottom: 10),
+                                        child: Text(
+                                          "Offline : $totalOffline",
+                                          style: GoogleFonts.inter(
+                                            color: CustomColor.black,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 10),
+                                // Fix a sensible height that fits on most screens;
+                                // since the parent is a ListView, this area can be tall safely.
+                                SizedBox(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.5,
+                                  child: TabBarView(
+                                    children: [
+                                      // Working list
+                                      ListView.builder(
+                                        itemCount: workingList.length,
+                                        itemBuilder: (context, index) {
+                                          final item = workingList[index];
+                                          return CdgDeviceListItem(
+                                            deviceColor:
+                                                item.status == "working"
+                                                    ? CustomColor.green
+                                                    : item.status == "offline"
+                                                        ? CustomColor.errorColor
+                                                        : Colors.grey,
+                                            image: item.image,
+                                            serialNumber: item.serialNumber,
+                                            orderId: item.orderId,
+                                            status: item.status,
+                                            onTap: () {
+                                              Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                  type:
+                                                      PageTransitionType.scale,
+                                                  alignment: Alignment.center,
+                                                  isIos: true,
+                                                  duration: const Duration(
+                                                      microseconds: 500),
+                                                  child:
+                                                      CdgMasternodeLogDetailsScreen(
+                                                    orderId: item.orderId,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          );
+                                        },
+                                      ),
+                                      // Devices list
+                                      ListView.builder(
+                                        itemCount: deviceList.length,
+                                        itemBuilder: (context, index) {
+                                          final item = deviceList[index];
+                                          return CdgDeviceListItem(
+                                            deviceColor:
+                                                item.status == "working"
+                                                    ? CustomColor.green
+                                                    : item.status == "offline"
+                                                        ? CustomColor.errorColor
+                                                        : Colors.grey,
+                                            image: item.image,
+                                            serialNumber: item.serialNumber,
+                                            orderId: item.orderId,
+                                            status: item.status,
+                                            onTap: () {
+                                              Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                  type:
+                                                      PageTransitionType.scale,
+                                                  alignment: Alignment.center,
+                                                  isIos: true,
+                                                  duration: const Duration(
+                                                      microseconds: 500),
+                                                  child:
+                                                      CdgMasternodeLogDetailsScreen(
+                                                    orderId: item.orderId,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          );
+                                        },
+                                      ),
+                                      // Offline list
+                                      ListView.builder(
+                                        itemCount: offlineList.length,
+                                        itemBuilder: (context, index) {
+                                          final item = offlineList[index];
+                                          return CdgDeviceListItem(
+                                            deviceColor:
+                                                item.status == "working"
+                                                    ? CustomColor.green
+                                                    : item.status == "offline"
+                                                        ? CustomColor.errorColor
+                                                        : Colors.grey,
+                                            image: item.image,
+                                            serialNumber: item.serialNumber,
+                                            orderId: item.orderId,
+                                            status: item.status,
+                                            onTap: () {
+                                              Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                  type:
+                                                      PageTransitionType.scale,
+                                                  alignment: Alignment.center,
+                                                  isIos: true,
+                                                  duration: const Duration(
+                                                      microseconds: 500),
+                                                  child:
+                                                      CdgMasternodeLogDetailsScreen(
+                                                    orderId: item.orderId,
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                          );
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -539,11 +698,11 @@ class _CdgMasternodeDashboardScreenState
           },
         ),
       ),
-      floatingActionButton: CustomFloatingActionButton(),
+      floatingActionButton: const CustomFloatingActionButton(),
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.only(bottom: 10, top: 10),
@@ -563,24 +722,27 @@ class CdgDeviceListItem extends StatelessWidget {
   final String? serialNumber;
   final String? orderId;
   final String? status;
+  final Color deviceColor;
   final VoidCallback onTap;
 
   const CdgDeviceListItem({
-    Key? key,
+    super.key,
     this.image,
     this.serialNumber,
     this.orderId,
     this.status,
+    required this.deviceColor,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
+    final showSerial = (serialNumber ?? '').isNotEmpty;
     return InkWell(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(16)),
           color: CustomColor.dashboardProfileBorderColor,
@@ -591,18 +753,33 @@ class CdgDeviceListItem extends StatelessWidget {
             Row(
               children: [
                 Padding(
-                  padding:  EdgeInsets.only(right: 10),
-                  child: Image.network(
-                    image!,
-                    height: 53,
-                    width: 40,
-                  ),
+                  padding: const EdgeInsets.only(right: 10),
+                  child: (image != null && image!.isNotEmpty)
+                      ? Image.network(
+                          image!,
+                          height: 53,
+                          width: 40,
+                          errorBuilder: (context, error, stack) => Container(
+                            height: 53,
+                            width: 40,
+                            color: Colors.grey[300],
+                            child: Icon(Icons.broken_image,
+                                size: 20, color: Colors.grey[600]),
+                          ),
+                        )
+                      : Container(
+                          height: 53,
+                          width: 40,
+                          color: Colors.grey[300],
+                          child: Icon(Icons.image_not_supported_outlined,
+                              size: 20, color: Colors.grey[600]),
+                        ),
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      serialNumber!.isNotEmpty ? "Serial Number" : "Order Id",
+                      showSerial ? "Serial Number" : "Order Id",
                       style: GoogleFonts.inter(
                         color: CustomColor.black,
                         fontSize: 14,
@@ -612,7 +789,7 @@ class CdgDeviceListItem extends StatelessWidget {
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.5,
                       child: Text(
-                        serialNumber!.isNotEmpty ? serialNumber! : orderId!,
+                        showSerial ? (serialNumber ?? "--") : (orderId ?? "--"),
                         maxLines: 3,
                         textAlign: TextAlign.start,
                         overflow: TextOverflow.ellipsis,
@@ -630,14 +807,11 @@ class CdgDeviceListItem extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.indigo,
+                color: deviceColor,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: Color(0xff37E01A),
-                ),
               ),
               child: Text(
-                status!,
+                status ?? "--",
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
                   color: CustomColor.whiteColor,
@@ -684,7 +858,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
   double totalCostMasternode = 00.00;
   double userAvailableBalance = 00.00;
 
-  SingleValueDropDownController _ibanAccountDropDownController =
+  final SingleValueDropDownController _ibanAccountDropDownController =
       SingleValueDropDownController();
 
   String selectedIban = '';
@@ -711,40 +885,44 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
       listener: (context, InvestmentState state) {
         if (state.cdgDeviceListModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.cdgDeviceListModel!.message!);
+              context, "Sorry!", state.cdgDeviceListModel?.message ?? "Failed");
         }
 
         if (state.cdgDeviceListModel?.status == 1) {
-          User.isCdgShow = state.cdgDeviceListModel!.isCdg!;
+          User.isCdgShow = state.cdgDeviceListModel!.isCdg ?? 0;
 
           setState(() {
-            _deviceId = state.cdgDeviceListModel!.data!.first.id!.toString();
-            baseCurrency = state
-                .cdgDeviceListModel!.data!.first.labelDeviceCost!
-                .replaceAll(RegExp(r'[0-9.]'), '')
-                .trim();
-            masternodeCurrency = state
-                .cdgDeviceListModel!.data!.first.labelProfit!
-                .replaceAll(RegExp(r'[0-9.]'), '')
-                .trim();
+            _deviceId =
+                state.cdgDeviceListModel!.data?.first.id?.toString() ?? "";
+            baseCurrency =
+                (state.cdgDeviceListModel!.data?.first.labelDeviceCost ?? "")
+                    .replaceAll(RegExp(r'[0-9.]'), '')
+                    .trim();
+            masternodeCurrency =
+                (state.cdgDeviceListModel!.data?.first.labelProfit ?? "")
+                    .replaceAll(RegExp(r'[0-9.]'), '')
+                    .trim();
             _selectedValue = 1;
-            dropdownList = state.cdgDeviceListModel!.quantity!;
-            baseMasternodePrice =
-                double.parse(state.cdgDeviceListModel!.data!.first.deviceCost!);
-            baseShippingCost = double.parse(
-                state.cdgDeviceListModel!.data!.first.shippingCost!);
+            dropdownList = state.cdgDeviceListModel!.quantity ?? [];
+            baseMasternodePrice = double.tryParse(
+                    state.cdgDeviceListModel!.data?.first.deviceCost ?? "0") ??
+                0.0;
+            baseShippingCost = double.tryParse(
+                    state.cdgDeviceListModel!.data?.first.shippingCost ??
+                        "0") ??
+                0.0;
 
-            basePerDayProfit = double.parse(state
-                .cdgDeviceListModel!.data!.first.labelProfit!
-                .replaceAll(RegExp(r'[^0-9.]'), ''));
-
+            basePerDayProfit = double.tryParse(
+                (state.cdgDeviceListModel!.data?.first.labelProfit ?? "")
+                    .replaceAll(RegExp(r'[^0-9.]'), ''))!;
             masternodePrice = baseMasternodePrice;
-            perDayProfit = basePerDayProfit * _selectedValue!;
+            perDayProfit = basePerDayProfit * (_selectedValue ?? 1);
             totalPaymentDays = baseTotalPaymentDays;
             totalCostMasternode =
-                (baseMasternodePrice * _selectedValue!) + baseShippingCost;
-            _selectedType = state.cdgDeviceListModel!.data!.first.type;
-            cdgImage = state.cdgDeviceListModel!.data!.first.image!;
+                (baseMasternodePrice * (_selectedValue ?? 1)) +
+                    baseShippingCost;
+            _selectedType = state.cdgDeviceListModel!.data?.first.type ?? "";
+            cdgImage = state.cdgDeviceListModel!.data?.first.image ?? "";
           });
         }
       },
@@ -782,7 +960,8 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                   imageType: 'svg',
                                   height: 20,
                                 )),
-                            if (_selectedType != null)
+                            if (_selectedType != null &&
+                                _selectedType!.isNotEmpty)
                               Text(
                                 'Buy $_selectedType',
                                 style: GoogleFonts.inter(
@@ -790,9 +969,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                     fontSize: 18,
                                     fontWeight: FontWeight.w600),
                               ),
-                            Container(
-                              width: 10,
-                            )
+                            Container(width: 10),
                           ],
                         ),
                         Padding(
@@ -801,60 +978,67 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                             scrollDirection: Axis.horizontal,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: state.cdgDeviceListModel!.data!
+                              children: (state.cdgDeviceListModel?.data ?? [])
                                   .map<Widget>((device) {
                                 return GestureDetector(
                                   onTap: () {
                                     setState(() {
                                       _selectedType = device.type;
-                            
-                                      var selectedDevice = state
-                                          .cdgDeviceListModel!.data!
-                                          .firstWhere(
-                                              (d) => d.type == device.type);
-                                      _deviceId = selectedDevice.id!.toString();
-                                      cdgImage = selectedDevice.image!;
-                                      baseCurrency = selectedDevice
-                                          .labelDeviceCost!
-                                          .replaceAll(RegExp(r'[0-9.]'), '')
-                                          .trim();
-                                      masternodeCurrency = selectedDevice
-                                          .labelProfit!
-                                          .replaceAll(RegExp(r'[0-9.]'), '')
-                                          .trim();
-                                      baseMasternodePrice = double.parse(
-                                          selectedDevice.deviceCost!);
-                                      baseShippingCost = double.parse(
-                                          selectedDevice.shippingCost!);
-                                      basePerDayProfit = double.parse(
-                                          selectedDevice.labelProfit!.replaceAll(
-                                              RegExp(r'[^0-9.]'), ''));
+
+                                      var selectedDevice =
+                                          (state.cdgDeviceListModel?.data ?? [])
+                                              .firstWhere(
+                                                  (d) => d.type == device.type);
+                                      _deviceId =
+                                          selectedDevice.id?.toString() ?? "";
+                                      cdgImage = selectedDevice.image ?? "";
+                                      baseCurrency =
+                                          (selectedDevice.labelDeviceCost ?? "")
+                                              .replaceAll(RegExp(r'[0-9.]'), '')
+                                              .trim();
+                                      masternodeCurrency =
+                                          (selectedDevice.labelProfit ?? "")
+                                              .replaceAll(RegExp(r'[0-9.]'), '')
+                                              .trim();
+                                      baseMasternodePrice = double.tryParse(
+                                              selectedDevice.deviceCost ??
+                                                  "0") ??
+                                          0.0;
+                                      baseShippingCost = double.tryParse(
+                                              selectedDevice.shippingCost ??
+                                                  "0") ??
+                                          0.0;
+                                      basePerDayProfit = double.tryParse(
+                                              (selectedDevice.labelProfit ?? "")
+                                                  .replaceAll(
+                                                      RegExp(r'[^0-9.]'),
+                                                      '')) ??
+                                          0.0;
                                       masternodePrice = baseMasternodePrice;
-                                      perDayProfit =
-                                          basePerDayProfit * _selectedValue!;
-                                      totalCostMasternode = (baseMasternodePrice *
-                                              _selectedValue!) +
-                                          baseShippingCost;
-                            
-                                      if (ibanId != null) {
+                                      perDayProfit = basePerDayProfit *
+                                          (_selectedValue ?? 1);
+                                      totalCostMasternode =
+                                          (baseMasternodePrice *
+                                                  (_selectedValue ?? 1)) +
+                                              baseShippingCost;
+
+                                      if (ibanId != null &&
+                                          ratePrince != null) {
                                         payableAmount = totalCostMasternode *
                                             double.parse(ratePrince);
-                            
-                                        setState(() {
-                                          payableAmountController.text =
-                                              payableAmount.toString();
-                                        });
+                                        payableAmountController.text =
+                                            payableAmount.toString();
                                       }
                                     });
                                   },
                                   child: Container(
                                     padding: const EdgeInsets.all(12),
-                                    margin:  const EdgeInsets.symmetric(horizontal: 5),
+                                    margin: const EdgeInsets.symmetric(
+                                        horizontal: 5),
                                     decoration: BoxDecoration(
                                       border: Border.all(
                                         color: _selectedType == device.type
-                                            ? CustomColor
-                                                .primaryColor // Selected border color
+                                            ? CustomColor.primaryColor
                                             : CustomColor
                                                 .primaryInputHintBorderColor,
                                         width: 2,
@@ -862,16 +1046,16 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Image.network(
-                                      device.image2!,
+                                      device.image2 ?? "",
                                       height: 100,
                                       width: 100,
                                       fit: BoxFit.contain,
-                                      errorBuilder: (context, error, stackTrace) {
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
                                         return Container(
                                           height: 100,
                                           width: 100,
                                           color: Colors.grey[300],
-                                          // Placeholder background color
                                           child: Icon(
                                             Icons.broken_image,
                                             color: Colors.grey[600],
@@ -887,7 +1071,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                           ),
                         ),
                         Container(
-                          padding: EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                               color: CustomColor.hubContainerBgColor,
                               borderRadius: BorderRadius.circular(16)),
@@ -907,9 +1091,9 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                     ),
                                   ),
                                   SizedBox(
-                                    width: 70,
+                                    width: 80,
                                     child: DropdownButtonFormField<int>(
-                                      value: _selectedValue ?? 1,
+                                      initialValue: _selectedValue ?? 1,
                                       decoration: InputDecoration(
                                         contentPadding:
                                             const EdgeInsets.symmetric(
@@ -936,29 +1120,28 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                       ),
                                       onChanged: (int? newValue) {
                                         setState(() {
-                                          _selectedValue = newValue;
-                                          if (newValue != null) {
-                                            perDayProfit =
-                                                basePerDayProfit * newValue;
-                                            totalPaymentDays =
-                                                baseTotalPaymentDays;
-                                            totalCostMasternode =
-                                                baseMasternodePrice * newValue;
+                                          _selectedValue = newValue ?? 1;
+                                          perDayProfit = basePerDayProfit *
+                                              _selectedValue!;
+                                          totalPaymentDays =
+                                              baseTotalPaymentDays;
+                                          totalCostMasternode =
+                                              baseMasternodePrice *
+                                                      _selectedValue! +
+                                                  baseShippingCost;
 
-                                            if (ratePrince != null) {
-                                              payableAmount =
-                                                  totalCostMasternode *
-                                                      double.parse(ratePrince);
-
-                                              setState(() {
-                                                payableAmountController.text =
-                                                    payableAmount.toString();
-                                              });
-                                            }
+                                          if (ratePrince != null) {
+                                            payableAmount =
+                                                totalCostMasternode *
+                                                    double.parse(ratePrince);
+                                            payableAmountController.text =
+                                                payableAmount.toString();
                                           }
                                         });
                                       },
-                                      items: dropdownList
+                                      items: (dropdownList.isNotEmpty
+                                              ? dropdownList
+                                              : [1, 2, 3, 4, 5])
                                           .map<DropdownMenuItem<int>>(
                                               (int value) {
                                         return DropdownMenuItem<int>(
@@ -970,9 +1153,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(
-                                height: 10,
-                              ),
+                              const SizedBox(height: 10),
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -997,9 +1178,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                   )
                                 ],
                               ),
-                              const SizedBox(
-                                height: 10,
-                              ),
+                              const SizedBox(height: 10),
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -1024,9 +1203,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                   )
                                 ],
                               ),
-                              const SizedBox(
-                                height: 10,
-                              ),
+                              const SizedBox(height: 10),
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -1051,9 +1228,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                   )
                                 ],
                               ),
-                              const SizedBox(
-                                height: 10,
-                              ),
+                              const SizedBox(height: 10),
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -1081,7 +1256,9 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                             ],
                           ),
                         ),
-                        if (state.cdgAccountsModel!.cdgIbanInfo!.isNotEmpty)
+                        if ((state.cdgAccountsModel?.cdgIbanInfo?.isNotEmpty ??
+                                false) ==
+                            true)
                           Form(
                             key: _formKey,
                             child: Column(
@@ -1092,19 +1269,19 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                     controller: _ibanAccountDropDownController,
                                     title: "Pay with",
                                     hint: "Select Iban",
-                                    dropDownItemCount: state.cdgAccountsModel!
-                                            .cdgIbanInfo!.length ??
+                                    dropDownItemCount: state.cdgAccountsModel
+                                            ?.cdgIbanInfo?.length ??
                                         0,
-                                    dropDownList: state
-                                            .cdgAccountsModel!.cdgIbanInfo!
+                                    dropDownList:
+                                        (state.cdgAccountsModel?.cdgIbanInfo ??
+                                                [])
                                             .map<DropDownValueModel>(
                                                 (CdgIbaninfo iban) {
-                                          return DropDownValueModel(
-                                            name: "${iban.showlabel}",
-                                            value: iban,
-                                          );
-                                        }).toList() ??
-                                        [],
+                                      return DropDownValueModel(
+                                        name: "${iban.showlabel}",
+                                        value: iban,
+                                      );
+                                    }).toList(),
                                     onChanged: (val) {
                                       setState(() {
                                         selectedIban =
@@ -1113,31 +1290,24 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                                 ?.ibanId;
                                         ibanId = val.value.ibanId;
                                         selectedIbanCurrency =
-                                            val.value.currency;
+                                            val.value.currency ?? '';
                                         if (val.value.coinPrice != null) {
                                           ratePrince =
                                               val.value.coinPrice.toString();
-                                          print(ratePrince);
-                                          print(ibanId!);
                                         } else {
                                           ratePrince = "1";
-                                          print("else" + ratePrince);
-                                          print("else" + ibanId!);
                                         }
 
                                         payableAmount = totalCostMasternode *
                                             double.parse(ratePrince);
-                                        userAvailableBalance = double.parse(val
-                                            .value.availableBalance
-                                            .toString());
+                                        userAvailableBalance = double.tryParse(
+                                                (val.value.availableBalance ??
+                                                        "0")
+                                                    .toString()) ??
+                                            0.0;
 
-                                        setState(() {
-                                          payableAmountController.text =
-                                              payableAmount.toString();
-                                          userAvailableBalance = double.parse(
-                                              val.value.availableBalance
-                                                  .toString());
-                                        });
+                                        payableAmountController.text =
+                                            payableAmount.toString();
                                       });
                                     },
                                   ),
@@ -1147,7 +1317,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                           ),
                         Container(
                           alignment: Alignment.centerLeft,
-                          padding: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.only(bottom: 10, top: 8),
                           child: Text(
                             "Your Have to Pay: $payableAmount $baseCurrency",
                             style: GoogleFonts.inter(
@@ -1173,7 +1343,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                   border: Border.all(
                                     color: _acceptTerms
                                         ? CustomColor.primaryColor
-                                        : Color(0xFF798187),
+                                        : const Color(0xFF798187),
                                     width: 1.5,
                                   ),
                                   borderRadius: BorderRadius.circular(4),
@@ -1181,7 +1351,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                 width: 18,
                                 height: 18,
                                 child: _acceptTerms
-                                    ? Icon(
+                                    ? const Icon(
                                         Icons.check,
                                         color: Colors.white,
                                         size: 14,
@@ -1212,13 +1382,16 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () async {
-                                          var url = state.buyMasterNodeModel!
-                                              .termsCondition!;
+                                          final url = state.buyMasterNodeModel
+                                                  ?.termsCondition ??
+                                              "";
+                                          if (url.isEmpty) return;
                                           if (await canLaunchUrl(
                                               Uri.parse(url))) {
                                             await launchUrl(Uri.parse(url));
                                           } else {
-                                            throw 'Could not launch $url';
+                                            CustomToast.showError(context,
+                                                "Sorry!", "Could not launch");
                                           }
                                         },
                                     ),
@@ -1229,9 +1402,12 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                           ],
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(top: 20),
+                          padding: const EdgeInsets.only(top: 20, bottom: 8),
                           child: PrimaryButtonWidget(
-                            onPressed: _acceptTerms
+                            onPressed: _acceptTerms &&
+                                    (_formKey.currentState?.validate() ??
+                                        false) &&
+                                    ibanId != null
                                 ? () {
                                     if (_formKey.currentState!.validate()) {
                                       if (kDebugMode) {
@@ -1245,9 +1421,10 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                                 microseconds: 500),
                                             child:
                                                 BuyCdgMasternodeInputAddressScreen(
-                                              deviceId: _deviceId!,
+                                              deviceId: _deviceId ?? "",
                                               numberOfNode:
-                                                  _selectedValue!.toString(),
+                                                  (_selectedValue ?? 1)
+                                                      .toString(),
                                               ibanId: ibanId!,
                                             ),
                                           ),
@@ -1269,9 +1446,10 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                                   microseconds: 500),
                                               child:
                                                   BuyCdgMasternodeInputAddressScreen(
-                                                deviceId: _deviceId!,
+                                                deviceId: _deviceId ?? "",
                                                 numberOfNode:
-                                                    _selectedValue!.toString(),
+                                                    (_selectedValue ?? 1)
+                                                        .toString(),
                                                 ibanId: ibanId!,
                                               ),
                                             ),
@@ -1333,10 +1511,12 @@ class _ShareMasternodeSheetState extends State<ShareMasternodeSheet> {
       bloc: _investmentBloc,
       listener: (context, InvestmentState state) {
         if (state.statusModel?.status == 1) {
-          CustomToast.showSuccess(context, "Hey!", state.statusModel!.message!);
+          CustomToast.showSuccess(
+              context, "Hey!", state.statusModel?.message ?? "Success");
           Navigator.pop(context);
         } else if (state.statusModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(
+              context, "Sorry!", state.statusModel?.message ?? "Failed");
         }
       },
       child: BlocBuilder(
@@ -1349,13 +1529,12 @@ class _ShareMasternodeSheetState extends State<ShareMasternodeSheet> {
               decoration: const BoxDecoration(
                 color: CustomColor.whiteColor,
                 borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(
-                      20), // Match the border radius of Material
+                  top: Radius.circular(20),
                 ),
                 border: Border(
                   top: BorderSide(
                     color: Color(0xff797777),
-                    width: 1, // Set the thickness of the top border
+                    width: 1,
                   ),
                 ),
               ),
@@ -1372,7 +1551,7 @@ class _ShareMasternodeSheetState extends State<ShareMasternodeSheet> {
                           },
                           child: Container(
                             alignment: Alignment.centerLeft,
-                            padding: EdgeInsets.symmetric(vertical: 20),
+                            padding: const EdgeInsets.symmetric(vertical: 20),
                             child: CustomImageWidget(
                               imagePath: StaticAssets.xClose,
                               imageType: 'svg',
@@ -1393,9 +1572,7 @@ class _ShareMasternodeSheetState extends State<ShareMasternodeSheet> {
                                 height: 1),
                           ),
                         ),
-                        SizedBox(
-                          width: 20,
-                        ),
+                        const SizedBox(width: 20),
                       ],
                     ),
                     Form(
@@ -1413,34 +1590,33 @@ class _ShareMasternodeSheetState extends State<ShareMasternodeSheet> {
                             ),
                           ),
                           InputTextCustom(
-                              controller: _nameController,
-                              hint: 'Write Name',
-                              label: 'Name',
-                              isEmail: false,
-                              isPassword: false,
-                              autofocus: true,
-                              onChanged: () {
-                                _checkFormValidity();
-                              }),
+                            controller: _nameController,
+                            hint: 'Write Name',
+                            label: 'Name',
+                            isEmail: false,
+                            isPassword: false,
+                            autofocus: true,
+                            onChanged: _checkFormValidity,
+                          ),
                           InputTextCustom(
-                              controller: _shareEmailController,
-                              hint: 'Write Email Address',
-                              label: 'Email',
-                              isEmail: false,
-                              isPassword: false,
-                              onChanged: () {
-                                _checkFormValidity();
-                              }),
+                            controller: _shareEmailController,
+                            hint: 'Write Email Address',
+                            label: 'Email',
+                            isEmail: false,
+                            isPassword: false,
+                            onChanged: _checkFormValidity,
+                          ),
                         ],
                       ),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     // Submit Button
                     PrimaryButtonWidget(
                       onPressed: isButtonEnabled
                           ? () {
-                              if (_activeNFormKey.currentState!.validate()) {
+                              if (_activeNFormKey.currentState?.validate() ??
+                                  false) {
                                 _investmentBloc.add(CdgInviteEvent(
                                     name: _nameController.text,
                                     email: _shareEmailController.text));
@@ -1491,10 +1667,12 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
     masternodeCurrency =
         widget.balance.replaceAll(RegExp(r'[0-9.]'), '').trim();
 
-    priceValue = double.parse(widget.price.replaceAll(RegExp(r'[^0-9.]'), ''));
+    priceValue =
+        double.tryParse(widget.price.replaceAll(RegExp(r'[^0-9.]'), '')) ?? 0.0;
 
     balanceValue =
-        double.parse(widget.balance.replaceAll(RegExp(r'[^0-9.]'), ''));
+        double.tryParse(widget.balance.replaceAll(RegExp(r'[^0-9.]'), '')) ??
+            0.0;
 
     _amountController.addListener(_checkFormValidity);
   }
@@ -1504,9 +1682,11 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
       isButtonEnabled = _amountController.text.isNotEmpty;
 
       if (_amountController.text.isNotEmpty) {
-        double parsedValue = double.parse(_amountController.text);
-        double amountValue = double.parse(parsedValue.toStringAsFixed(6));
+        final parsedValue = double.tryParse(_amountController.text) ?? 0.0;
+        final amountValue = double.parse(parsedValue.toStringAsFixed(6));
         convertValue = amountValue * priceValue;
+      } else {
+        convertValue = 0.0;
       }
     });
   }
@@ -1523,7 +1703,7 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
               builder: (ctx) => SuccessWidget(
                 imageType: SuccessImageType.success,
                 title: 'Conversion Success',
-                subTitle: state.statusModel!.message!,
+                subTitle: state.statusModel?.message ?? 'Success',
                 btnText: 'Home',
                 onTap: () {
                   Navigator.pushNamedAndRemoveUntil(
@@ -1535,7 +1715,8 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
             (route) => false,
           );
         } else if (state.statusModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(
+              context, "Sorry!", state.statusModel?.message ?? "Failed");
         }
       },
       child: BlocBuilder(
@@ -1579,9 +1760,7 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600),
                             ),
-                            Container(
-                              width: 10,
-                            )
+                            Container(width: 10),
                           ],
                         ),
                         Form(
@@ -1589,20 +1768,19 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
                           child: Column(
                             children: [
                               InputTextCustom(
-                                  controller: _amountController,
-                                  hint: 'White Your Amount',
-                                  label: 'Sell CDG',
-                                  isEmail: false,
-                                  isPassword: false,
-                                  autofocus: true,
-                                  keyboardType: TextInputType.number,
-                                  onChanged: () {
-                                    _checkFormValidity();
-                                  }),
+                                controller: _amountController,
+                                hint: 'White Your Amount',
+                                label: 'Sell CDG',
+                                isEmail: false,
+                                isPassword: false,
+                                autofocus: true,
+                                keyboardType: TextInputType.number,
+                                onChanged: _checkFormValidity,
+                              ),
                               Container(
                                 margin:
                                     const EdgeInsets.symmetric(vertical: 16),
-                                padding: EdgeInsets.all(16.0),
+                                padding: const EdgeInsets.all(16.0),
                                 decoration: BoxDecoration(
                                   color: CustomColor.hubContainerBgColor,
                                   borderRadius: BorderRadius.circular(12),
@@ -1717,9 +1895,12 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
                             onPressed: isButtonEnabled &&
                                     0.00 < balanceValue &&
                                     balanceValue >=
-                                        double.parse(_amountController.text)
+                                        (double.tryParse(
+                                                _amountController.text) ??
+                                            double.infinity)
                                 ? () {
-                                    if (_formKey.currentState!.validate()) {
+                                    if (_formKey.currentState?.validate() ??
+                                        false) {
                                       _investmentBloc.add(CdgConvertEvent(
                                           amount: _amountController.text));
                                     }

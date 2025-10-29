@@ -9,7 +9,7 @@ import 'package:gptbanq/constant_string/User.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 
 import '../../cutom_weidget/custom_navigationBar.dart';
-import '../Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../dashboard/bloc/dashboard_bloc.dart';
 
 class CardRequestScreen extends StatefulWidget {
   const CardRequestScreen({super.key});

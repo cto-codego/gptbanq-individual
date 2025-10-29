@@ -3,6 +3,8 @@ class AppConfig {
   static String baseUrl =
       "https://api7645348654.codegotech.com/new_cardapi/"; // For cardapi
   static String subBaseUrl = "https://api7645348654.codegotech.com/new_cardapi";
+  static String subBaseUrl2 = "https://api7645348654.codegotech.com/faceapi/";
+
 
   static const String version = "/api/v1/";
   static const String authKey =
@@ -356,7 +358,12 @@ class AppConfig {
   static const String userSignupEmailVerification = 'sdkkyc_verifyemail';
   static const String refreshSumSubToken = 'sdkkyc_sumsubRefreshToken';
   static const String userLoginAccount = 'sdkkyc_login';
+
   static const String userLoginVerify = 'sdkkyc_verifylogin';
+  // static const String userLoginVerify = 'sdkkyc_verifyloginbio'; //for test
+  static const String userLoginFaceBiometric = 'sdkkyc_facebiometric';
+  static const String userForgotPassFaceBiometric = 'sdkkyc_forgot_facebiometric';
+
   static const String userLoginBiometric = 'sdkkyc_updateBioStatus';
   static const String userKycCheckStatus = 'sdkkyc_checkKycstatus';
   static const String kycUploadIdDoc = 'sdkkyc_uploadIdDocument';
@@ -376,8 +383,7 @@ class AppConfig {
   //dynamic beneficiary section
   static const String swiftDepositData = 'cycloud_getSwiftdetail';
   static const String swiftCountry = 'cycloud_getcurrencyandcountry';
-  // static const String dynamicBeneficiaryFieldList = 'cycloud_getBankfields';
-  static const String dynamicBeneficiaryFieldList = 'cycloud_getBankfieldLang';
+  static const String dynamicBeneficiaryFieldList = 'cycloud_getBankfields';
   static const String dynamicAddBeneficiary = 'cycloud_addBeneficary';
   static const String getSwiftSendMoneyData = 'cycloud_swiftmultipayment';
   static const String sdkKycUdatetc = 'sdkkyc_updatetc';
@@ -417,7 +423,6 @@ class AppConfig {
   //device info
   static const String codegoRequestForSessionDataApi = 'sendevicedetail';
 
-
   //cloud mining
   static const String cloudMiningDashboardApi = 'cloudmining_dashboard';
   static const String cloudMiningListMachineApi = 'cloudmining_listmachine';
@@ -430,13 +435,7 @@ class AppConfig {
   static const String supportTicketSendMessageApi = 'ticket_sendMsg';
   static const String supportTicketSendFileApi = 'ticket_sendFile';
 
-
-  // language section
-  static const String languageApi = 'iban_updateLang';
-
-
-
-
-
-
+  //device info
+  static const String deiceInfo = 'device_info';
+  static const String userCurrentLocation = 'sendLocation';
 }

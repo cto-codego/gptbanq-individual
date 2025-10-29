@@ -580,11 +580,11 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakePeriodEvent) {
@@ -618,18 +618,18 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response = await cryptoRespo.swiftTermsData(
-              type: event.type!, deviceType: event.deviceType!);
+              type: event.type, deviceType: event.deviceType);
 
           emit(state.update(isloading: false, statusModel: response));
         } else {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is IbanGetCustomAccountEvent) {
@@ -646,11 +646,11 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     }

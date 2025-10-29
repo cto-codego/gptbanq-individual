@@ -51,6 +51,7 @@ class _CoinDetailsState extends State<CoinDetails> {
     _cryptoBloc.add(GetcoinDetailsEvent(symbol: widget.symbol));
   }
 
+  @override
   void dispose() {
     super.dispose();
   }
@@ -603,6 +604,7 @@ class _CoinDetailsState extends State<CoinDetails> {
                                             return InkWell(
                                               onTap: () {
                                                 showModalBottomSheet(
+                          useSafeArea: true,
                                                     context: context,
                                                     isDismissible: true,
                                                     enableDrag: true,

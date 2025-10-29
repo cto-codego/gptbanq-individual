@@ -1,5 +1,5 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:gptbanq/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanq/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanq/constant_string/User.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/widgets/custom_image_widget.dart';
@@ -13,7 +13,7 @@ import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class ShowGiftCardScreen extends StatefulWidget {
   const ShowGiftCardScreen({super.key});
@@ -188,6 +188,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                     return InkWell(
                                       onTap: () {
                                         showModalBottomSheet(
+                          useSafeArea: true,
                                           context: context,
                                           isScrollControlled: true,
                                           backgroundColor:
@@ -1013,7 +1014,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
     );
   }
 
-  _detailsWidget(
+  Padding _detailsWidget(
       BuildContext context, String cardNumber, String expiryDate, String cvv) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -1047,6 +1048,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
               ),
               onPressed: () {
                 showModalBottomSheet(
+                          useSafeArea: true,
                   context: context,
                   isScrollControlled: true,
                   backgroundColor: CustomColor.whiteColor,
@@ -1223,13 +1225,14 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                 ],
               ),
               onPressed: () {
-                final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-                final TextEditingController _emailController =
+                final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+                final TextEditingController emailController =
                     TextEditingController();
-                final TextEditingController _nameController =
+                final TextEditingController nameController =
                     TextEditingController();
 
                 showModalBottomSheet(
+                          useSafeArea: true,
                   context: context,
                   isScrollControlled: true,
                   backgroundColor: CustomColor.whiteColor,
@@ -1276,7 +1279,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                             ],
                           ),
                           DefaultInputFieldWithTitleWidget(
-                            controller: _nameController,
+                            controller: nameController,
                             title: 'Name',
                             hint: 'Enter Name',
                             isEmail: false,
@@ -1285,7 +1288,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                             isPassword: false,
                           ),
                           DefaultInputFieldWithTitleWidget(
-                            controller: _emailController,
+                            controller: emailController,
                             title: 'Email',
                             hint: 'Enter Email',
                             isEmail: true,
@@ -1297,12 +1300,12 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                             padding: const EdgeInsets.only(top: 10),
                             child: PrimaryButtonWidget(
                               onPressed: () {
-                                if (_formKey.currentState!.validate()) {
+                                if (formKey.currentState!.validate()) {
                                   _giftCardDetailsBloc
                                       .add(GiftCardShareEvent());
                                 } else {
                                   // _giftCardDetailsBloc.add(GiftCardShareEvent());
-                                  print('cant do');
+                                  debugPrint('cant do');
                                 }
                               },
                               buttonText: 'Share',
@@ -1382,7 +1385,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
     );
   }
 
-  _transactionTitleWidget(BuildContext context) {
+  Container _transactionTitleWidget(BuildContext context) {
     return Container(
       alignment: Alignment.centerLeft,
       padding: const EdgeInsets.symmetric(horizontal: 20),

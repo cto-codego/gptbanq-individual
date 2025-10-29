@@ -19,7 +19,7 @@ import '../../widgets/main/card_transaction_details_widget.dart';
 import '../../widgets/main_logo_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../dashboard/bloc/dashboard_bloc.dart';
 
 class CardSettingsScreen extends StatefulWidget {
   const CardSettingsScreen({super.key});
@@ -368,6 +368,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               GestureDetector(
                 onTap: () {
                   showModalBottomSheet(
+                          useSafeArea: true,
                     context: context,
                     isScrollControlled: true,
                     backgroundColor: Colors.white,
@@ -449,6 +450,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       GestureDetector(
                         onTap: () {
                           showModalBottomSheet(
+                          useSafeArea: true,
                             context: context,
                             isScrollControlled: true,
                             backgroundColor: Colors.white,

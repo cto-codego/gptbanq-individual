@@ -120,6 +120,7 @@ class _InputSelectState extends State<InputSelect> {
           readOnly: true,
           onTap: () {
             showModalBottomSheet(
+                          useSafeArea: true,
               context: context,
               isDismissible: true,
               enableDrag: true,

@@ -22,7 +22,7 @@ import '../../widgets/main/default_dropdown_field_with_title_widget.dart';
 import '../../widgets/main_logo_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../Dashboard_screen//bloc/dashboard_bloc.dart';
+import '../dashboard//bloc/dashboard_bloc.dart';
 
 class DebitCardScreen extends StatefulWidget {
   const DebitCardScreen({super.key});
@@ -271,6 +271,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                       if (result == true) {
                         if (iframe == 0) {
                           showModalBottomSheet(
+                          useSafeArea: true,
                             context: context,
                             elevation: 5,
                             isScrollControlled: true,
@@ -680,6 +681,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
           InkWell(
             onTap: () {
               showModalBottomSheet(
+                          useSafeArea: true,
                 context: context,
                 elevation: 5,
                 isScrollControlled: true,
@@ -777,6 +779,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
           InkWell(
             onTap: () {
               showModalBottomSheet(
+                          useSafeArea: true,
                 context: context,
                 elevation: 5,
                 isScrollControlled: true,
@@ -986,6 +989,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                       onTap: () {
                         if (topupBlock == 0) {
                           showModalBottomSheet(
+                          useSafeArea: true,
                             context: context,
                             elevation: 5,
                             isScrollControlled: true,
@@ -1003,6 +1007,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                           );
                         } else {
                           showModalBottomSheet(
+                          useSafeArea: true,
                             context: context,
                             elevation: 5,
                             isScrollControlled: true,
@@ -1339,6 +1344,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                           if (result == true) {
                             if (iframe == 0) {
                               showModalBottomSheet(
+                          useSafeArea: true,
                                 context: context,
                                 elevation: 5,
                                 isScrollControlled: true,
@@ -1928,6 +1934,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
               return InkWell(
                   onTap: () {
                     showModalBottomSheet(
+                          useSafeArea: true,
                         context: context,
                         isDismissible: true,
                         enableDrag: true,
@@ -2283,6 +2290,7 @@ class _PrepaidCardTopUpScreenState extends State<PrepaidCardTopUpScreen> {
         if (state.cardTopUpFeeModel?.status == 1) {
           var ibanIdData = state.cardTopUpFeeModel?.ibanId!;
           showModalBottomSheet(
+                          useSafeArea: true,
             context: context,
             elevation: 5,
             isScrollControlled: true,

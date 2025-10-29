@@ -1,10 +1,7 @@
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:http/http.dart' as http;
 
-import '../cutom_weidget/custom_navigationBar.dart';
 import '../widgets/buttons/custom_floating_action_button.dart';
 import '../widgets/buttons/default_back_button_widget.dart';
 import 'input_fields/custom_color.dart';

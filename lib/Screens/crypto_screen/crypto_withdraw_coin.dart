@@ -16,7 +16,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class SendCoinScreen extends StatefulWidget {

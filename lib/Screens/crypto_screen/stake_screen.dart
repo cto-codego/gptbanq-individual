@@ -1,16 +1,14 @@
-import 'dart:async';
 
 import 'package:gptbanq/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanq/Screens/crypto_screen/stake_confirm_screen.dart';
 import 'package:gptbanq/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../utils/input_fields/custom_color.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class StakingScreen extends StatefulWidget {
   final String symbol;

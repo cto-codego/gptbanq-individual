@@ -20,6 +20,7 @@ class UserGetPinModel {
   int? isIban;
   int? isEu;
   String? message;
+  String? uname;
   int? showgc;
   int? tcInvestment;
   int? tcCrypto;
@@ -27,28 +28,36 @@ class UserGetPinModel {
   int? isCardEu;
   int? hidecdg;
   int? hideinvest;
+  int? tcCdg;
+  int? moduleinvestment;
+  int? hideshocloudmine;
 
   UserGetPinModel(
       {this.status,
-      this.token,
-      this.defaultWallet,
-      this.symbol,
-      this.hidepage,
-      this.risk,
-      this.isEu,
-      this.isIban,
-      this.message,
-      this.showgc,
-      this.tcInvestment,
-      this.isWallet,
-      this.isCardEu,
-      this.hidecdg,
-      this.hideinvest,
-      this.tcCrypto});
+        this.token,
+        this.uname,
+        this.defaultWallet,
+        this.symbol,
+        this.hidepage,
+        this.risk,
+        this.isEu,
+        this.isIban,
+        this.message,
+        this.showgc,
+        this.tcInvestment,
+        this.isWallet,
+        this.isCardEu,
+        this.hidecdg,
+        this.hideinvest,
+        this.tcCdg,
+        this.moduleinvestment,
+        this.hideshocloudmine,
+        this.tcCrypto});
 
   factory UserGetPinModel.fromJson(Map<String, dynamic> json) =>
       UserGetPinModel(
         status: json["status"],
+        uname: json["uname"],
         token: json["token"],
         defaultWallet: json["default_wallet"],
         symbol: json["symbol"],
@@ -64,24 +73,31 @@ class UserGetPinModel {
         isCardEu: json["is_card_eu"],
         hidecdg: json["hidecdg"],
         hideinvest: json["hideinvest"],
+        tcCdg: json["tc_cdg"],
+        moduleinvestment: json["moduleinvestment"],
+        hideshocloudmine: json["hideshocloudmine"],
       );
 
   Map<String, dynamic> toJson() => {
-        "status": status,
-        "token": token,
-        "default_wallet": defaultWallet,
-        "symbol": symbol,
-        "hidepage": hidepage,
-        "risk": risk,
-        "is_iban": isIban,
-        "is_eu": isEu,
-        "message": message,
-        "showgc": showgc,
-        "tc_investment": tcInvestment,
-        "tc_crypto": tcCrypto,
-        "is_wallet": isWallet,
-        "is_card_eu": isCardEu,
-        "hidecdg": hidecdg,
-        "hideinvest": hideinvest,
-      };
+    "status": status,
+    "uname": uname,
+    "token": token,
+    "default_wallet": defaultWallet,
+    "symbol": symbol,
+    "hidepage": hidepage,
+    "risk": risk,
+    "is_iban": isIban,
+    "is_eu": isEu,
+    "message": message,
+    "showgc": showgc,
+    "tc_investment": tcInvestment,
+    "tc_crypto": tcCrypto,
+    "is_wallet": isWallet,
+    "is_card_eu": isCardEu,
+    "hidecdg": hidecdg,
+    "hideinvest": hideinvest,
+    "tc_cdg": tcCdg,
+    "moduleinvestment": moduleinvestment,
+    "hideshocloudmine": hideshocloudmine,
+  };
 }

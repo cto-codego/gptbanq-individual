@@ -1,5 +1,4 @@
-import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:gptbanq/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanq/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanq/constant_string/User.dart';
 
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
@@ -13,7 +12,7 @@ import '../../utils/user_data_manager.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class BuyGiftCardScreen extends StatefulWidget {
   const BuyGiftCardScreen({super.key});

@@ -14,7 +14,7 @@ import '../../utils/strings.dart';
 import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../Dashboard_screen/deposit_screen.dart';
+import '../dashboard/deposit_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -349,8 +349,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // ✅ Fixed Overflow here
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
                             child: Text(
@@ -364,6 +365,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           const SizedBox(width: 6),
                           Flexible(
+                            fit: FlexFit.loose,
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               alignment: Alignment.centerRight,
@@ -483,7 +485,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   fontWeight: FontWeight.w500)),
         ),
         Container(
-          // width: MediaQuery.of(context).size.width,
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           decoration: BoxDecoration(
@@ -506,17 +507,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: () => Navigator.pushNamedAndRemoveUntil(
                     context, 'changePasswordScreen', (route) => true),
               ),
-              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
-
-              // NEW: Support Ticket
-              // CustomActionButton(
-              //   icon: StaticAssets.supportTicketIcon,
-              //   label: 'Support Ticket',
-              //   onTap: () => Navigator.pushNamedAndRemoveUntil(
-              //       context, 'supportTicketDashboardScreen', (route) => true),
-              // ),
-              // Divider(color: CustomColor.black.withValues(alpha: 0.2)),
-
+              Divider(color: CustomColor.black.withOpacity(0.2)),
               CustomActionButton(
                 icon: StaticAssets.contactUs,
                 label: 'Contact Us',
@@ -527,7 +518,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           WebViewScreen(url: state.profileModel!.contactUs!)),
                 ),
               ),
-              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
+              Divider(color: CustomColor.black.withOpacity(0.2)),
               CustomActionButton(
                 icon: StaticAssets.info,
                 label: 'Help & FAQs',
@@ -538,7 +529,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           WebViewScreen(url: state.profileModel!.helpFaq!)),
                 ),
               ),
-              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
+              Divider(color: CustomColor.black.withOpacity(0.2)),
               InkWell(
                 onTap: () => _profileBloc.add(LogoutEvent()),
                 child: Padding(
@@ -581,7 +572,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  /// Fixed: prevents horizontal overflow by constraining left and right parts.
   Widget _buildFeePaySection(BuildContext context, ProfileState state) {
     final profile = state.profileModel!;
     return Column(
@@ -612,7 +602,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // LEFT side takes remaining width
               Expanded(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -655,10 +644,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ],
                 ),
               ),
-
               const SizedBox(width: 8),
-
-              // RIGHT side shrinks or scrolls horizontally if tight
               if ((profile.paywith ?? '').isNotEmpty)
                 Flexible(
                   fit: FlexFit.loose,
@@ -766,7 +752,6 @@ class CustomActionButton extends StatelessWidget {
         padding: const EdgeInsets.all(4.0),
         child: Row(
           children: [
-            // leading icon (fixed)
             CustomImageWidget(
               imagePath: icon,
               imageType: 'svg',
@@ -774,8 +759,6 @@ class CustomActionButton extends StatelessWidget {
               width: 18,
             ),
             const SizedBox(width: 12),
-
-            // label (flexes, ellipsizes)
             Expanded(
               child: Text(
                 label,
@@ -788,8 +771,6 @@ class CustomActionButton extends StatelessWidget {
                 ),
               ),
             ),
-
-            // trailing arrow (fixed)
             const SizedBox(width: 8),
             CustomImageWidget(
               imagePath: StaticAssets.arrowRight,

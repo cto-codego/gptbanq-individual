@@ -80,16 +80,16 @@ class _SetpinScreenState extends State<SetpinScreen> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      DefaultBackButtonWidget(onTap: () {
-                                        Navigator.pop(context);
-                                      }),
-                                      Container()
-                                    ],
-                                  ),
+                                  // Row(
+                                  //   mainAxisAlignment:
+                                  //       MainAxisAlignment.spaceBetween,
+                                  //   children: [
+                                  //     DefaultBackButtonWidget(onTap: () {
+                                  //       Navigator.pop(context);
+                                  //     }),
+                                  //     Container()
+                                  //   ],
+                                  // ),
                                   const SizedBox(
                                     height: 50,
                                   ),

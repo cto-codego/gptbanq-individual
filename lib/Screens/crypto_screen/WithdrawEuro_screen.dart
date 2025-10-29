@@ -15,7 +15,7 @@ import '../../widgets/buttons/custom_icon_button_widget.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/amount_input_field_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class WithdrawEuro extends StatefulWidget {
@@ -307,6 +307,7 @@ class _WithdrawEuroState extends State<WithdrawEuro> {
                                     active = false;
                                     if (_formKey.currentState!.validate()) {
                                       showModalBottomSheet(
+                          useSafeArea: true,
                                           context: context,
                                           isDismissible: true,
                                           enableDrag: true,

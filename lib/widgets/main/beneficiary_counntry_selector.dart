@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../constant_string/User.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../buttons/custom_icon_button_widget.dart';
@@ -136,6 +135,7 @@ class _BeneficiaryCountrySelectorState
 
   void _showCurrencySelectionSheet(BuildContext context) {
     showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,

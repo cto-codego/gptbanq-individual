@@ -7,5 +7,5 @@ class AssetsRes {
   AssetsRes._();
 
   static const String PROJECT_NAME = 'gptbanq';
-  static const String PROJECT_VERSION = '1.0.4+8';
+  static const String PROJECT_VERSION = '2.0.42+80';
 }

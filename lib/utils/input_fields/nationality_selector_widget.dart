@@ -69,6 +69,7 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
           readOnly: true,
           onTap: () {
             showModalBottomSheet(
+                          useSafeArea: true,
                 context: context,
                 isDismissible: true,
                 enableDrag: true,

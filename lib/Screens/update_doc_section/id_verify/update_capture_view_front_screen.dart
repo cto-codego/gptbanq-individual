@@ -11,10 +11,10 @@ import '../image_preview/update_front_preview_screen.dart';
 class UpdateCaptureViewFrontScreen extends StatefulWidget {
   const UpdateCaptureViewFrontScreen(
       {super.key,
-        required this.fileCallback,
-        required this.title,
-        this.info,
-        this.hideIdWidget});
+      required this.fileCallback,
+      required this.title,
+      this.info,
+      this.hideIdWidget});
 
   /// Callback function that receives the captured and cropped image as an [XFile].
   final Function(File imagePath) fileCallback;
@@ -161,9 +161,9 @@ class _UpdateCaptureViewFrontScreenState
                     alignment: Alignment.center,
                     width: MediaQuery.of(context).size.width * 0.95,
                     margin:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                        const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                     padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                     decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20)),
@@ -192,7 +192,7 @@ class _UpdateCaptureViewFrontScreenState
 
                         // Crop the captured image.
                         File? savedImage =
-                        await CaptureController.saveImage(File(file.path));
+                            await CaptureController.saveImage(File(file.path));
 
                         // Callback to handle the cropped image.
                         widget.fileCallback(savedImage!);
@@ -204,11 +204,11 @@ class _UpdateCaptureViewFrontScreenState
                           context,
                           MaterialPageRoute(
                               builder: (context) => UpdateFrontPreviewScreen(
-                                idCapture: savedImage,
-                                isPassport: false,
-                                title:
-                                "Front page of your\nID card/driving license",
-                              )),
+                                    idCapture: savedImage,
+                                    isPassport: false,
+                                    title:
+                                        "Front page of your\nID card/driving license",
+                                  )),
                         );
                       },
                       icon: const Icon(

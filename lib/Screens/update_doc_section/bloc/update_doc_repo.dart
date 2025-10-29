@@ -33,7 +33,10 @@ class UpdateDocRepo {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   Future Sendkyc() async {
-    String? imei = await DeviceIMEI().creatrandom();
+     String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     String userID;
     userID = await UserDataManager().getUserId();
@@ -70,7 +73,10 @@ class UpdateDocRepo {
   //kyc section
 
   Future getKycUserStatus() async {
-    String? imei = await DeviceIMEI().creatrandom();
+     String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     try {
       Map<String, dynamic> bodyData = {
@@ -122,7 +128,7 @@ class UpdateDocRepo {
 
       UserDataManager().kycDocTypeSave(jsonResponse["doc"][0]["type"] ?? "");
 
-      print(jsonResponse["doc"][0]["type"]);
+      debugPrint(jsonResponse["doc"][0]["type"]);
       return KycDocumentTypeModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
@@ -229,10 +235,10 @@ class UpdateDocRepo {
       }
     } on ApiException catch (e) {
       debugPrint(e.toString());
-      throw e; // Rethrow ApiException for handling in higher-level code
+      rethrow; // Rethrow ApiException for handling in higher-level code
     } catch (e) {
       debugPrint(e.toString());
-      throw e; // Rethrow other exceptions for handling in higher-level code
+      rethrow; // Rethrow other exceptions for handling in higher-level code
     }
   }
 
@@ -314,10 +320,10 @@ class UpdateDocRepo {
       }
     } on ApiException catch (e) {
       debugPrint(e.toString());
-      throw e; // Rethrow ApiException for handling in higher-level code
+      rethrow; // Rethrow ApiException for handling in higher-level code
     } catch (e) {
       debugPrint(e.toString());
-      throw e; // Rethrow other exceptions for handling in higher-level code
+      rethrow; // Rethrow other exceptions for handling in higher-level code
     }
   }
 
@@ -343,7 +349,7 @@ class UpdateDocRepo {
       debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
-      print("${jsonResponse["profileimage"]}");
+      debugPrint("${jsonResponse["profileimage"]}");
       return KycGetUserImageModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
@@ -369,7 +375,7 @@ class UpdateDocRepo {
     similarity = await UserDataManager().getSimilarityData();
     String ipAddress = await GetIPAddress().getIps();
 
-    print(userImage);
+    debugPrint(userImage);
 
     try {
       Map<String, dynamic> bodyData = {
@@ -477,7 +483,10 @@ class UpdateDocRepo {
   }
 
   Future userKycStatusCheck() async {
-    String? imei = await DeviceIMEI().creatrandom();
+     String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
     String userID;
     userID = await UserDataManager().getUserId();
 
@@ -512,7 +521,10 @@ class UpdateDocRepo {
   }
 
   Future kycStatusCheck() async {
-    String? imei = await DeviceIMEI().creatrandom();
+     String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     try {
       Map<String, dynamic> bodyData = {

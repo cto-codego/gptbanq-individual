@@ -13,6 +13,8 @@ class DashboardModel {
   int? isShowConversion;
   int? isShowMoveBalance;
   int? ticketopen;
+  int? isCustomMsg;
+  String? customMsg;
   String? ticketopenlabel;
   String? accountLabel;
   String? provider;
@@ -44,6 +46,8 @@ class DashboardModel {
   DashboardModel({
     this.status,
     this.showDeposit,
+    this.isCustomMsg,
+    this.customMsg,
     this.isShowConversion,
     this.isShowMoveBalance,
     this.ticketopen,
@@ -80,6 +84,8 @@ class DashboardModel {
     status: json["status"],
     provider: json["provider"],
     name: json["name"],
+    isCustomMsg: json["is_custom_msg"],
+    customMsg: json["custom_msg"],
     accountLabel: json["account_label"],
     showDeposit: json["show_deposit"],
     isShowConversion: json["is_show_converion"],

@@ -1,4 +1,4 @@
-import 'package:gptbanq/Screens/Dashboard_screen/Dashboard_screen.dart';
+import 'package:gptbanq/Screens/dashboard/dashboard_screen.dart';
 import 'package:gptbanq/Screens/Profile_screen/Profile_screen.dart';
 import 'package:gptbanq/Screens/card_section/card_screen.dart';
 import 'package:gptbanq/Screens/crypto_screen/Crypto_screen.dart';

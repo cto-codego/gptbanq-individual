@@ -17,6 +17,9 @@ import '../../../Models/cdg/cdg_qr_code_model.dart';
 import '../../../Models/stake/iban_get_custom_account_model.dart';
 import '../models/cdg_stake_list_model.dart';
 import '../models/cdg_stake_overview_model.dart';
+import '../models/cloud_mining_dasboard_model.dart';
+import '../models/cloud_mining_device_list_model.dart';
+import '../models/cloud_mining_device_preview_model.dart';
 import '../models/unstake_model.dart';
 
 part 'investment_event.dart';
@@ -474,6 +477,89 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           dynamic response = await investmentRepo.cdgUnStake();
 
           emit(state.update(isloading: false, unStakeModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CloudMiningDashboardEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cloudMiningDashboardApi();
+
+          emit(state.update(
+              isloading: false, cloudMiningDashboardModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CloudMiningDeviceListEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cloudMiningDeviceListApi();
+
+          emit(state.update(
+              isloading: false, cloudMiningDeviceListModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CloudMiningDevicePreviewEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cloudMiningDevicePreviewApi(
+              deviceId: event.deviceId);
+
+          emit(state.update(
+              isloading: false, cloudMiningDevicePreviewModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CloudMiningOrderDeviceEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cloudMiningOrderDeviceApi(
+              deviceId: event.deviceId,
+              ibanId: event.ibanId,
+              quantity: event.quantity);
+
+          emit(state.update(isloading: false, statusModel: response));
         } else {
           emit(state.update(isloading: false));
         }

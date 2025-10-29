@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mobile_operator_info/mobile_operator_info.dart';
+// import 'package:mobile_operator_info/mobile_operator_info.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:battery_plus/battery_plus.dart';
@@ -336,6 +337,7 @@ class PermissionManager {
     Function(String, bool) onPermissionChanged,
   ) async {
     await showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
@@ -468,7 +470,7 @@ class _PermissionBottomSheetState extends State<_PermissionBottomSheet> {
         ),
       ),
       trailing: Switch(
-        activeColor: CustomColor.primaryColor,
+        activeThumbColor: CustomColor.primaryColor,
         activeTrackColor: CustomColor.primaryColor.withOpacity(0.2),
         inactiveTrackColor: CustomColor.black.withOpacity(0.2),
         inactiveThumbColor: CustomColor.black.withOpacity(0.5),

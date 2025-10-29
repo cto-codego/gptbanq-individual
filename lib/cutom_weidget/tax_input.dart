@@ -68,6 +68,7 @@ class _TaxinputState extends State<Taxinput> {
           readOnly: true,
           onTap: () {
             showModalBottomSheet(
+                          useSafeArea: true,
                 context: context,
                 isDismissible: true,
                 enableDrag: true,

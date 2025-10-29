@@ -65,11 +65,13 @@ class _LoaderScreenState extends State<LoaderScreen> {
       final existingImei = await UserDataManager().getImei();
       if (existingImei.isEmpty) {
         final newImei = await _deviceImei.creatrandom();
-        if (kDebugMode)
+        if (kDebugMode) {
           debugPrint('DeviceIMEI generated: ${newImei.isNotEmpty}');
+        }
       } else {
-        if (kDebugMode)
+        if (kDebugMode) {
           debugPrint('DeviceIMEI exists: ${existingImei.isNotEmpty}');
+        }
       }
     } catch (e) {
       debugPrint('DeviceIMEI init error: $e');
@@ -205,7 +207,7 @@ class _LoaderScreenState extends State<LoaderScreen> {
                     onTap: () => Navigator.pop(context),
                   ),
                 ),
-                    (_) => false,
+                (_) => false,
               );
 
             case OpenScreenstate():
@@ -290,7 +292,7 @@ Future<void> myBackgroundMessageHandler(RemoteMessage message) async {
   if (data.isNotEmpty) {
     debugPrint('BG data category: ${data['category']}');
     if (data['category'] == 'current-location') {
-      Locationservece().getbgcurruntlocation();
+      LocationService().getbgcurruntlocation();
     }
   }
 

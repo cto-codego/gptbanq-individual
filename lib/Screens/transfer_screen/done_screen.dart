@@ -1,15 +1,14 @@
-import 'package:gptbanq/Screens/Dashboard_screen/Dashboard_screen.dart';
+import 'package:gptbanq/Screens/dashboard/dashboard_screen.dart';
 import 'package:gptbanq/Screens/transfer_screen/binficiary_screen.dart';
 import 'package:gptbanq/Screens/transfer_screen/bloc/transfer_bloc.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class DoneScreen extends StatefulWidget {
   const DoneScreen({super.key});

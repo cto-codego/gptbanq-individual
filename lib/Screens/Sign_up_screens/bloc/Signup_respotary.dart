@@ -37,6 +37,7 @@ import '../../../Models/dashboard/refresh_sumsub_token_model.dart';
 import '../../../Models/kyc/get_kyc_user_status_model.dart';
 import '../../../Models/kyc/kyc_create_model.dart';
 import '../../../Models/kyc/kyc_document_type_model.dart';
+import '../../../Models/login_section/face_bio_model.dart';
 import '../../../Models/login_section/forgot_password_model.dart';
 import '../../../Models/login_section/forgot_password_otp_model.dart';
 import '../../../Models/login_section/login_email_verified_model.dart';
@@ -52,9 +53,11 @@ class SignupRespo {
       required String verificationCode,
       required String userId}) async {
     try {
-      String? imei = await DeviceIMEI().creatrandom();
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
       String? sessionData = await UserDataManager().getUserDeviceInfo();
-
 
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
@@ -88,8 +91,95 @@ class SignupRespo {
     }
   }
 
+  Future loginRequestVerifyFaceBio(
+      {required String userImage, required String similarity}) async {
+    try {
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
+      String? sessionData = await UserDataManager().getUserDeviceInfo();
+      String? userId = await UserDataManager().getUserId();
+      String? token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "imei": imei,
+        "user_id": userId,
+        "token": token,
+        "userimage": userImage,
+        "similarity": similarity,
+      };
+
+      debugPrint("loginRequest bodyData");
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.userLoginFaceBiometric);
+
+      debugPrint("response : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return FaceBioModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future forgotPassVerifyFaceBio(
+      {required String userImage,
+      required String similarity,
+      required String userId}) async {
+    try {
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "imei": imei,
+        "user_id": userId,
+        "userimage": userImage,
+        "similarity": similarity,
+      };
+
+      debugPrint("loginRequest bodyData");
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.userForgotPassFaceBiometric);
+
+      debugPrint("response : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return FaceBioModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
   Future<StatusModel> Sendemaiotp({required String email}) async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
     String ipAddress = '';
     ipAddress = await GetIPAddress().getIps();
 
@@ -102,8 +192,8 @@ class SignupRespo {
         'imei': imei,
         'ipaddress': ipAddress,
       };
-      print("bodyData : ");
-      print(bodyData);
+      debugPrint("bodyData : ");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -125,7 +215,10 @@ class SignupRespo {
 
   Future refreshSumSubTokenRequest() async {
     try {
-      String? imei = await DeviceIMEI().creatrandom();
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
 
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
@@ -168,13 +261,15 @@ class SignupRespo {
     required String seOnSession,
   }) async {
     try {
-      String? imei = await DeviceIMEI().creatrandom();
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
       String? deviceToken = await getDeviceToken();
       String ipAddress = '';
       ipAddress = await GetIPAddress().getIps();
       debugPrint('ipAddress: $ipAddress');
       String? sessionData = await UserDataManager().getUserDeviceInfo();
-
 
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
@@ -213,7 +308,10 @@ class SignupRespo {
 
   Future<UserGetPinModel> getNewPin(String userPin, version, seonData) async {
     try {
-      String? imei = await DeviceIMEI().creatrandom();
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
       String? sessionData = await UserDataManager().getUserDeviceInfo();
@@ -374,10 +472,10 @@ class SignupRespo {
       }
     } on ApiException catch (e) {
       debugPrint(e.toString());
-      throw (e);
+      rethrow;
     } catch (e) {
       debugPrint(e.toString());
-      throw (e);
+      rethrow;
     }
   }
 
@@ -385,7 +483,10 @@ class SignupRespo {
       {required String otp,
       required String email,
       required String deviceType}) async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
     String? deviceToken = await getDeviceToken();
 
     try {
@@ -425,7 +526,10 @@ class SignupRespo {
   }
 
   Future<StatusModel> ResendtpVerification() async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
     String ipAddress = '';
     ipAddress = await GetIPAddress().getIps();
 
@@ -459,7 +563,10 @@ class SignupRespo {
   }
 
   Future Setpin({required String pincode}) async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     String userID;
     userID = await UserDataManager().getUserId();
@@ -495,7 +602,10 @@ class SignupRespo {
   }
 
   Future Sendkyc() async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     String userID;
     userID = await UserDataManager().getUserId();
@@ -530,7 +640,10 @@ class SignupRespo {
   }
 
   Future upgradeplan({String? unquid}) async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     String userID;
     userID = await UserDataManager().getUserId();
@@ -566,7 +679,10 @@ class SignupRespo {
   }
 
   Future Getplanlist() async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     String userID;
     userID = await UserDataManager().getUserId();
@@ -734,12 +850,14 @@ class SignupRespo {
     required String seonSession,
   }) async {
     try {
-      String? imei = await DeviceIMEI().creatrandom();
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
       String ipAddress = '';
       ipAddress = await GetIPAddress().getIps();
       debugPrint('ipAddress: $ipAddress');
       // String? sessionData = await UserDataManager().getUserDeviceInfo();
-
 
       UserDataManager().setUserEmailSave(email);
       User.email = email;
@@ -799,14 +917,16 @@ class SignupRespo {
     }
     debugPrint('deviceCompleteModel: $deviceCompleteModel');
 
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
     String ipAddress = '';
     ipAddress = await GetIPAddress().getIps();
 
     String userEmail = "";
     userEmail = await UserDataManager().getUserEmail();
     String sessionData = await UserDataManager().getUserDeviceInfo();
-
 
     try {
       Map<String, dynamic> bodyData = {
@@ -886,7 +1006,10 @@ class SignupRespo {
   //kyc section
 
   Future getKycUserStatus() async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     try {
       Map<String, dynamic> bodyData = {
@@ -939,7 +1062,7 @@ class SignupRespo {
 
       UserDataManager().kycDocTypeSave(jsonResponse["doc"][0]["type"] ?? "");
 
-      print(jsonResponse["doc"][0]["type"]);
+      debugPrint(jsonResponse["doc"][0]["type"]);
       return KycDocumentTypeModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
@@ -953,7 +1076,10 @@ class SignupRespo {
   }
 
   // Future kycIdVerify() async {
-  //   String? imei = await DeviceIMEI().creatrandom();
+  //    String imei = (await UserDataManager().getImei()).trim();
+  //   if (imei.isEmpty) {
+  //     imei = await DeviceIMEI().creatrandom();
+  //   }
   //   String ipAddress = '';
   //   ipAddress = await GetIPAddress().getIps();
   //
@@ -968,12 +1094,12 @@ class SignupRespo {
   //       ? isFront = await UserDataManager().getPassportImage()
   //       : isFront = await UserDataManager().getIdCardFrontImageCheck();
   //
-  //   print(isFront);
+  //   debugPrint(isFront);
   //
   //   String isBack;
   //   isBack = await UserDataManager().getIdCardBackImage();
   //
-  //   print(isBack);
+  //   debugPrint(isBack);
   //
   //   try {
   //     Map<String, dynamic> bodyData = {
@@ -1102,10 +1228,10 @@ class SignupRespo {
       }
     } on ApiException catch (e) {
       debugPrint(e.toString());
-      throw e; // Rethrow ApiException for handling in higher-level code
+      rethrow; // Rethrow ApiException for handling in higher-level code
     } catch (e) {
       debugPrint(e.toString());
-      throw e; // Rethrow other exceptions for handling in higher-level code
+      rethrow; // Rethrow other exceptions for handling in higher-level code
     }
   }
 
@@ -1119,7 +1245,7 @@ class SignupRespo {
   //   // String addressImage;
   //   // addressImage = await UserDataManager().getAddressImage();
   //
-  //   // print("addressImage : $addressImage");
+  //   // debugPrint("addressImage : $addressImage");
   //
   //   try {
   //     Map<String, dynamic> bodyData = {
@@ -1230,10 +1356,10 @@ class SignupRespo {
       }
     } on ApiException catch (e) {
       debugPrint(e.toString());
-      throw e; // Rethrow ApiException for handling in higher-level code
+      rethrow; // Rethrow ApiException for handling in higher-level code
     } catch (e) {
       debugPrint(e.toString());
-      throw e; // Rethrow other exceptions for handling in higher-level code
+      rethrow; // Rethrow other exceptions for handling in higher-level code
     }
   }
 
@@ -1258,7 +1384,7 @@ class SignupRespo {
       debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
-      print("${jsonResponse["profileimage"]}");
+      debugPrint("${jsonResponse["profileimage"]}");
       return KycGetUserImageModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
@@ -1274,7 +1400,10 @@ class SignupRespo {
   Future loginBioStatus(
       {required String status, required String userId}) async {
     try {
-      String? imei = await DeviceIMEI().creatrandom();
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
 
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
@@ -1316,7 +1445,7 @@ class SignupRespo {
     String similarity;
     similarity = await UserDataManager().getSimilarityData();
 
-    print(userImage);
+    debugPrint(userImage);
 
     try {
       Map<String, dynamic> bodyData = {
@@ -1420,7 +1549,10 @@ class SignupRespo {
   }
 
   Future userKycStatusCheck() async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
     String userID;
     userID = await UserDataManager().getUserId();
 
@@ -1455,7 +1587,10 @@ class SignupRespo {
   }
 
   Future kycStatusCheck() async {
-    String? imei = await DeviceIMEI().creatrandom();
+    String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     try {
       Map<String, dynamic> bodyData = {
@@ -1678,17 +1813,17 @@ class SignupRespo {
   }
 
   Future<void> firebaseCloudMessaging_Listeners() async {
-    if (Platform.isIOS) iOS_Permission();
+    if (Platform.isIOS) iosPermission();
 
     User.deviceToken = await _firebaseMessaging.getToken();
   }
 
-  void iOS_Permission() {
+  void iosPermission() {
     _firebaseMessaging.requestPermission(alert: true, badge: true, sound: true);
   }
 
   Future<String?> getDeviceToken() async {
-    if (Platform.isIOS) iOS_Permission();
+    if (Platform.isIOS) iosPermission();
 
     String? deviceToken = await _firebaseMessaging.getToken();
 
