@@ -265,7 +265,7 @@ class _CardScreenState extends State<CardScreen> {
                                         return GestureDetector(
                                           onTap: () {
                                             showModalBottomSheet(
-                          useSafeArea: true,
+                                              useSafeArea: true,
                                               context: context,
                                               elevation: 5,
                                               builder: (context) {
@@ -638,7 +638,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                     await UserDataManager().getCardType();
 
                                 showModalBottomSheet(
-                          useSafeArea: true,
+                                  useSafeArea: true,
                                   context: context,
                                   elevation: 5,
                                   builder: (context) {
@@ -717,7 +717,9 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                         SizedBox(
                                           width: 230,
                                           child: Text(
-                                            'You can assign your debit card to your IBAN and pay with your account funds.',
+                                            state.cardOrderTypeModel!
+                                                    .tagLineForDebit ??
+                                                " ",
                                             textAlign: TextAlign.left,
                                             overflow: TextOverflow.ellipsis,
                                             maxLines: 3,
@@ -750,7 +752,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                     await UserDataManager().getCardType();
 
                                 showModalBottomSheet(
-                          useSafeArea: true,
+                                  useSafeArea: true,
                                   context: context,
                                   elevation: 5,
                                   builder: (context) {
@@ -831,7 +833,9 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                         SizedBox(
                                           width: 220,
                                           child: Text(
-                                            'You can top up your prepaid card using an IBAN account.',
+                                            state.cardOrderTypeModel!
+                                                    .tagLineForPrepaid ??
+                                                " ",
                                             textAlign: TextAlign.left,
                                             overflow: TextOverflow.ellipsis,
                                             maxLines: 3,
@@ -936,7 +940,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                             UserDataManager().cardholderSave("0");
 
                             showModalBottomSheet(
-                          useSafeArea: true,
+                              useSafeArea: true,
                               context: context,
                               elevation: 5,
                               isScrollControlled: true,
@@ -1029,7 +1033,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                           onTap: () {
                             UserDataManager().cardholderSave("1");
                             showModalBottomSheet(
-                          useSafeArea: true,
+                              useSafeArea: true,
                               context: context,
                               elevation: 5,
                               builder: (context) {
@@ -1164,7 +1168,7 @@ class _BottomSheetContentStep3State extends State<BottomSheetContentStep3> {
 
         if (state.cardOderDetailsModel?.status == 1) {
           showModalBottomSheet(
-                          useSafeArea: true,
+            useSafeArea: true,
             context: context,
             elevation: 5,
             builder: (context) {
@@ -1387,10 +1391,9 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                             title: "Pay with",
                             hint: "Select Iban",
                             dropDownItemCount: state
-                                    .cardIbanGetCustomAccountsModel!
-                                    .ibaninfo!
-                                    .length ??
-                                0,
+                                .cardIbanGetCustomAccountsModel!
+                                .ibaninfo!
+                                .length,
                             dropDownList: state
                                     .cardIbanGetCustomAccountsModel!.ibaninfo!
                                     .map<DropDownValueModel>((Ibaninfo iban) {

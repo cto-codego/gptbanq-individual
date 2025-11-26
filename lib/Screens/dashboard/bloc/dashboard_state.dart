@@ -209,6 +209,8 @@ class DashboardState {
       cardListModel: CardListModel(status: 222, card: []),
       cardOrderTypeModel: CardOrderTypeModel(
         status: 222,
+        tagLineForDebit: "",
+        tagLineForPrepaid: "",
         prepaid: Prepaid(image: ""),
         debit: Debit(image: ""),
       ),

@@ -50,6 +50,8 @@ import 'deposit_screen.dart';
 import 'widget/balance_card.dart';
 import 'widget/cdg_banner.dart';
 import 'widget/dashboard_appbar.dart';
+import 'widget/iban_status_checking_screen.dart';
+import 'widget/notification_carousel_section_widget.dart';
 import 'widget/quick_actions_row.dart';
 import 'widget/sof_banner.dart';
 import 'widget/three_ds_banner.dart';
@@ -65,6 +67,9 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen>
     with SingleTickerProviderStateMixin {
   final CarouselSliderController _controller = CarouselSliderController();
+  final ScrollController _scrollController = ScrollController();
+  List notificationList = [];
+  int _current = 0;
 
   // final ScrollController _scrollController = ScrollController();
   bool active = false;
@@ -80,11 +85,9 @@ class _DashboardScreenState extends State<DashboardScreen>
       StreamController<Object>.broadcast();
   late TargetPlatform? platform;
 
-  bool shownotification = true;
   final DashboardBloc _dashboardBloc = DashboardBloc();
   final ProfileBloc _profileBloc = ProfileBloc();
 
-  List notificationList = [];
   String? label = "";
   int? sof = 0;
 
@@ -184,54 +187,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   @override
   Widget build(BuildContext context) {
     return User.isIban == 0
-        ? Scaffold(
-            backgroundColor: CustomColor.dashboardBgColor,
-            body: BlocListener(
-              bloc: _profileBloc,
-              listener: (context, ProfileState state) {
-                if (state.logoutModel?.status == 1) {
-                  Navigator.pushNamedAndRemoveUntil(
-                      context, '/', (route) => false);
-                }
-              },
-              child: Container(
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    MainLogoWidget(
-                      width: double.maxFinite,
-                    ),
-                    const SizedBox(
-                      height: 42,
-                    ),
-                    Container(
-                        alignment: Alignment.center,
-                        child: Image.asset('images/kyc_welcome.png')),
-                    Text(
-                      'Please wait while we verify your information, after while you will be redirected to your dashboard.',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: CustomColor.black),
-                    ),
-                    const SizedBox(
-                      height: 30,
-                    ),
-                    PrimaryButtonWidget(
-                      onPressed: () {
-                        _profileBloc.add(LogoutEvent());
-                      },
-                      buttonText: 'Logout',
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          )
+        ? IbanStatusCheckingScreen()
         : Scaffold(
             backgroundColor: CustomColor.dashboardBgColor,
             floatingActionButtonLocation:
@@ -267,7 +223,10 @@ class _DashboardScreenState extends State<DashboardScreen>
                           state.dashboardModel?.ibanId.toString());
                       UserDataManager().dashboardIbanSave(
                           state.dashboardModel!.ibanId!.toString());
+                    } else if (state.dashboardModel?.status == 50) {
+                      Navigator.pushReplacementNamed(context, 'loaderScreen');
                     }
+
                     if (state.termsPdfModel!.status == 1) {
                       User.termsPdf = state.termsPdfModel!.tcpdf!;
                       User.tccdgpdf = state.termsPdfModel!.tccdgpdf!;
@@ -647,6 +606,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                       builder: (context, DashboardState state) {
                         final dm = state.dashboardModel;
                         final cdgText = state.dashboardModel?.cdgText;
+                        final notifications =
+                            state.dashboardModel!.notifications!;
 
                         return ProgressHUD(
                           inAsyncCall: state.isloading,
@@ -917,7 +878,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                       ],
                                     ),
                                   ),
-                                  // // if (dm?.notifications!.isNotEmpty ?? false)
+                                  // if (dm?.notifications!.isNotEmpty ?? false)
                                   // InkWell(
                                   //   onTap: () {
                                   //     // Example: Navigate to Notifications screen
@@ -980,6 +941,50 @@ class _DashboardScreenState extends State<DashboardScreen>
                                   //     ),
                                   //   ),
                                   // ),
+
+                                  if (notifications.isNotEmpty)
+                                    NotificationCarouselSection(
+                                      showNotification: true,
+                                      notifications: notifications,
+                                      controller: _controller,
+                                      currentIndex: _current,
+                                      onIndexChanged: (index) {
+                                        setState(() => _current = index);
+                                      },
+                                      onCloseNotification: (notifId) {
+                                        _dashboardBloc.add(
+                                          UpdateNotificationEvent(
+                                              notificationId: notifId.toString()),
+                                        );
+                                      },
+                                      btnOkOnPressed: () {
+                                        final currentNotification =
+                                            notifications[_current];
+                                        final currentId =
+                                            currentNotification.id!;
+                                        final currentUrl =
+                                            currentNotification.url ?? '';
+                                        final hasUrl = currentUrl.isNotEmpty;
+
+                                        _dashboardBloc.add(
+                                          UpdateNotificationEvent(
+                                              notificationId: currentId),
+                                        );
+                                        _onRefresh();
+
+                                        if (hasUrl) {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  WebViewScreen(
+                                                      url: currentUrl),
+                                            ),
+                                          );
+                                        }
+                                      },
+                                    ),
+
                                   if (dm?.isCustomMsg == 1)
                                     NoteBanner(
                                       label: dm?.customMsg ?? "",

@@ -93,6 +93,7 @@ class _CdgMasternodeDashboardScreenState
             final deviceList = dashboard?.device ?? const [];
             final offlineList = dashboard?.offline ?? const [];
             final popupText = dashboard?.popupText ?? "";
+            final convertBtn = dashboard?.convertBtn ?? 0;
 
             return SafeArea(
               child: ProgressHUD(
@@ -160,7 +161,7 @@ class _CdgMasternodeDashboardScreenState
                                         child: InkWell(
                                           onTap: () {
                                             showModalBottomSheet(
-                          useSafeArea: true,
+                                              useSafeArea: true,
                                               context: context,
                                               isScrollControlled: true,
                                               elevation: 5,
@@ -243,43 +244,50 @@ class _CdgMasternodeDashboardScreenState
                                             ),
                                           ],
                                         ),
-                                        InkWell(
-                                          onTap: () {
-                                            showModalBottomSheet(
-                          useSafeArea: true,
-                                              context: context,
-                                              isScrollControlled: true,
-                                              elevation: 5,
-                                              builder: (context) {
-                                                return Padding(
-                                                  padding: EdgeInsets.only(
-                                                    bottom:
-                                                        MediaQuery.of(context)
-                                                            .viewInsets
-                                                            .bottom,
-                                                  ),
-                                                  child: SizedBox(
-                                                    height:
-                                                        MediaQuery.of(context)
-                                                                .size
-                                                                .height *
-                                                            0.85,
-                                                    child:
-                                                        CdgCurrencyExchangeScreen(
-                                                      balance: balanceText,
-                                                      price: priceText,
+                                        if (convertBtn == 1)
+                                          InkWell(
+                                            onTap: () {
+                                              showModalBottomSheet(
+                                                useSafeArea: true,
+                                                context: context,
+                                                isScrollControlled: true,
+                                                elevation: 5,
+                                                builder: (context) {
+                                                  return Padding(
+                                                    padding: EdgeInsets.only(
+                                                      bottom:
+                                                          MediaQuery.of(context)
+                                                              .viewInsets
+                                                              .bottom,
                                                     ),
-                                                  ),
-                                                );
-                                              },
-                                            );
-                                          },
-                                          child: CustomImageWidget(
-                                            height: 24,
+                                                    child: SizedBox(
+                                                      height:
+                                                          MediaQuery.of(context)
+                                                                  .size
+                                                                  .height *
+                                                              0.85,
+                                                      child:
+                                                          CdgCurrencyExchangeScreen(
+                                                        balance: balanceText,
+                                                        price: priceText,
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              );
+                                            },
+                                            child: CustomImageWidget(
+                                              height: 24,
+                                              width: 24,
+                                              imagePath:
+                                                  StaticAssets.cdgExchange,
+                                            ),
+                                          )
+                                        else
+                                          SizedBox(
                                             width: 24,
-                                            imagePath: StaticAssets.cdgExchange,
-                                          ),
-                                        ),
+                                            height: 24,
+                                          )
                                       ],
                                     ),
                                   ),
@@ -298,7 +306,7 @@ class _CdgMasternodeDashboardScreenState
                                     child: ElevatedButton(
                                       onPressed: () {
                                         showModalBottomSheet(
-                          useSafeArea: true,
+                                          useSafeArea: true,
                                           context: context,
                                           isScrollControlled: true,
                                           elevation: 5,
