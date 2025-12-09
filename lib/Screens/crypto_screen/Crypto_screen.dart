@@ -147,12 +147,12 @@ class _CryptoScreenState extends State<CryptoScreen> {
                             borderRadius: BorderRadius.circular(16.0),
                             boxShadow: [
                               BoxShadow(
-                                color: CustomColor.black.withOpacity(0.1),
+                                color: CustomColor.black.withValues(alpha: 0.1),
                                 offset: const Offset(0, 0.25),
                                 blurRadius: 10,
                               ),
                               BoxShadow(
-                                color: CustomColor.black.withOpacity(0.2),
+                                color: CustomColor.black.withValues(alpha: 0.2),
                                 offset: const Offset(0, 0.25),
                                 blurRadius: 10,
                               ),
@@ -244,7 +244,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                         color: cashPortfolio
                                             ? CustomColor.black
                                             : CustomColor.black
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -282,7 +282,8 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       'Crypto Portfolio',
                                       style: GoogleFonts.inter(
                                         color: cashPortfolio
-                                            ? CustomColor.black.withOpacity(0.6)
+                                            ? CustomColor.black
+                                                .withValues(alpha: 0.6)
                                             : CustomColor.black,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400,
@@ -306,7 +307,8 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                     borderRadius: BorderRadius.circular(16),
                                     border: Border.all(
                                       width: 1,
-                                      color: CustomColor.black.withOpacity(0.1),
+                                      color: CustomColor.black
+                                          .withValues(alpha: 0.1),
                                     ),
                                   ),
                                   child: Column(

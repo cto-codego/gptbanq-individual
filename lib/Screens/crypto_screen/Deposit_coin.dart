@@ -17,6 +17,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class DepositScreen extends StatefulWidget {
@@ -83,7 +84,17 @@ class _DepositScreenState extends State<DepositScreen> {
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
           bloc: _cryptoBloc,
-          listener: (context, CryptoState state) async {},
+          listener: (context, CryptoState state) async {
+            // if (state.tokennetworks?.status == 0) {
+            //   CustomToast.showError(
+            //       context, "Sorry!", state.tokennetworks!.message!);
+            // }
+            //
+            // if (state.coinQrcode?.status == 0) {
+            //   CustomToast.showError(
+            //       context, "Sorry!", state.coinQrcode!.message!);
+            // }
+          },
           child: BlocBuilder(
               bloc: _cryptoBloc,
               builder: (context, CryptoState state) {
@@ -313,8 +324,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                                     color: CustomColor
                                                         .transactionDetailsTextColor,
                                                     fontSize: 14,
-                                                    fontWeight:
-                                                    FontWeight.w400,
+                                                    fontWeight: FontWeight.w400,
                                                   ),
                                                 ),
                                               ),
@@ -328,7 +338,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                                   },
                                                   icon: CustomImageWidget(
                                                     imagePath:
-                                                    StaticAssets.copy,
+                                                        StaticAssets.copy,
                                                     imageType: 'svg',
                                                     height: 24,
                                                   ))
@@ -432,15 +442,13 @@ class _DepositScreenState extends State<DepositScreen> {
                                         color: CustomColor
                                             .transactionDetailsTextColor,
                                         fontSize: 14,
-                                        fontWeight:
-                                        FontWeight.w400,
+                                        fontWeight: FontWeight.w400,
                                       ),
                                     ),
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
-
                                   PrimaryButtonWidget(
                                     onPressed: takeScreenshot,
                                     buttonText: 'Share Address',

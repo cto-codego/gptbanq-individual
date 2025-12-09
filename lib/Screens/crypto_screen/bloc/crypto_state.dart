@@ -55,6 +55,8 @@ class CryptoState {
       statusModel: StatusModel(message: '', status: 222),
       ibanlistModel: IbanlistModel(ibaninfo: [], status: 222),
       tokennetworks: Tokennetworks(
+        status: 0,
+        // message: "",
         userAddresses: [UserAddresses(address: '', network: '', qrcode: '')],
       ),
       convertModel: ConvertModel(),
@@ -62,6 +64,8 @@ class CryptoState {
           CoinQrcode(address: '', networkType: '', qrcode: '', name: ''),
       sendNetwork: SendNetwork(network: []),
       coindetailsModel: CoindetailsModel(
+          status: 0,
+          // message: "",
           coin: coininfo(
               image: '',
               currencyName: '',
