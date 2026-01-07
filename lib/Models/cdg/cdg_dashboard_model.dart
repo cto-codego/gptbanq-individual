@@ -33,24 +33,24 @@ class CdgDashboardModel {
 
   CdgDashboardModel(
       {this.status,
-        this.message,
-        this.coin,
-        this.logo,
-        this.balance,
-        this.usdBalance,
-        this.price,
-        this.totalDevice,
-        this.totalWorking,
-        this.totalOffline,
-        this.stakeUnStakeButton,
-        this.device,
-        this.offline,
-        this.working,
-        this.stakeBtn,
-        this.unStakeBtn,
-        this.unStakeAlert,
-        this.convertBtn,
-        this.popupText});
+      this.message,
+      this.coin,
+      this.logo,
+      this.balance,
+      this.usdBalance,
+      this.price,
+      this.totalDevice,
+      this.totalWorking,
+      this.totalOffline,
+      this.stakeUnStakeButton,
+      this.device,
+      this.offline,
+      this.working,
+      this.stakeBtn,
+      this.unStakeBtn,
+      this.unStakeAlert,
+      this.convertBtn,
+      this.popupText});
 
   factory CdgDashboardModel.fromJson(Map<String, dynamic> json) =>
       CdgDashboardModel(
@@ -76,40 +76,40 @@ class CdgDashboardModel {
         offline: json["offline"] == null
             ? []
             : List<Device>.from(
-            json["offline"]!.map((x) => Device.fromJson(x))),
+                json["offline"]!.map((x) => Device.fromJson(x))),
         working: json["working"] == null
             ? []
             : List<Device>.from(
-            json["working"]!.map((x) => Device.fromJson(x))),
+                json["working"]!.map((x) => Device.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-    "coin": coin,
-    "logo": logo,
-    "balance": balance,
-    "usd_balance": usdBalance,
-    "price": price,
-    "total_device": totalDevice,
-    "total_working": totalWorking,
-    "total_offline": totalOffline,
-    "popup_text": popupText,
-    "stake_untsake_button": stakeUnStakeButton,
-    "stake_btn": stakeBtn,
-    "unstake_btn": unStakeBtn,
-    "convert_btn": convertBtn,
-    "unstake_alert": unStakeAlert,
-    "device": device == null
-        ? []
-        : List<dynamic>.from(device!.map((x) => x.toJson())),
-    "offline": offline == null
-        ? []
-        : List<dynamic>.from(offline!.map((x) => x.toJson())),
-    "working": working == null
-        ? []
-        : List<dynamic>.from(working!.map((x) => x.toJson())),
-  };
+        "status": status,
+        "message": message,
+        "coin": coin,
+        "logo": logo,
+        "balance": balance,
+        "usd_balance": usdBalance,
+        "price": price,
+        "total_device": totalDevice,
+        "total_working": totalWorking,
+        "total_offline": totalOffline,
+        "popup_text": popupText,
+        "stake_untsake_button": stakeUnStakeButton,
+        "stake_btn": stakeBtn,
+        "unstake_btn": unStakeBtn,
+        "convert_btn": convertBtn,
+        "unstake_alert": unStakeAlert,
+        "device": device == null
+            ? []
+            : List<dynamic>.from(device!.map((x) => x.toJson())),
+        "offline": offline == null
+            ? []
+            : List<dynamic>.from(offline!.map((x) => x.toJson())),
+        "working": working == null
+            ? []
+            : List<dynamic>.from(working!.map((x) => x.toJson())),
+      };
 }
 
 class Device {
@@ -126,16 +126,16 @@ class Device {
   });
 
   factory Device.fromJson(Map<String, dynamic> json) => Device(
-    orderId: json["order_id"],
-    serialNumber: json["serial_number"],
-    status: json["status"],
-    image: json["image"],
-  );
+        orderId: json["order_id"],
+        serialNumber: json["serial_number"],
+        status: json["status"],
+        image: json["image"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "order_id": orderId,
-    "serial_number": serialNumber,
-    "status": status,
-    "image": image,
-  };
+        "order_id": orderId,
+        "serial_number": serialNumber,
+        "status": status,
+        "image": image,
+      };
 }

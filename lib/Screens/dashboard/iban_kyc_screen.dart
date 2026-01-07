@@ -113,7 +113,7 @@
 //     } catch (e) {
 //       debugPrint('Error: $e');
 //       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-//         content: Text('Failed to fetch access token'),
+//         content: DynText('Failed to fetch access token'),
 //       ));
 //     } finally {
 //       setState(() {
@@ -354,14 +354,14 @@
 //                                         crossAxisAlignment:
 //                                             CrossAxisAlignment.center,
 //                                         children: [
-//                                           Text(
+//                                           DynText(
 //                                             "Verify your",
 //                                             style: GoogleFonts.inter(
 //                                                 color: Color(0xff2C2C2C),
 //                                                 fontSize: 25,
 //                                                 fontWeight: FontWeight.w500),
 //                                           ),
-//                                           Text(
+//                                           DynText(
 //                                             " identity",
 //                                             style: GoogleFonts.inter(
 //                                                 color: CustomColor.green,
@@ -373,7 +373,7 @@
 //                                       const SizedBox(
 //                                         height: 10,
 //                                       ),
-//                                       Text(
+//                                       DynText(
 //                                         message,
 //                                         textAlign: TextAlign.center,
 //                                         style: GoogleFonts.inter(

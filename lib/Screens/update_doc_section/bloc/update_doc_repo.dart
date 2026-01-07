@@ -13,7 +13,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:gptbanq/Models/status_model.dart';
-import 'package:gptbanq/constant_string/User.dart';
+import 'package:gptbanq/keys/User.dart';
 import 'package:gptbanq/networking/network_manager.dart';
 import 'package:gptbanq/utils/api_exception.dart';
 import 'package:gptbanq/utils/get_imei.dart';

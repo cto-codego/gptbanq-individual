@@ -21,7 +21,6 @@ import 'package:gptbanq/Models/signup_response_model.dart';
 import 'package:gptbanq/Models/sourceoffund.dart';
 import 'package:gptbanq/Models/status_model.dart';
 import 'package:gptbanq/Models/user_get_pin_model.dart';
-import 'package:gptbanq/constant_string/User.dart';
 import 'package:gptbanq/networking/network_manager.dart';
 import 'package:gptbanq/utils/api_exception.dart';
 import 'package:gptbanq/utils/device_info.dart';
@@ -43,6 +42,7 @@ import '../../../Models/login_section/forgot_password_otp_model.dart';
 import '../../../Models/login_section/login_email_verified_model.dart';
 import '../../../Models/signup_models/signup_email_verified_model.dart';
 import '../../../Models/signup_models/user_signup_account_model.dart';
+import '../../../keys/User.dart';
 import '../../../networking/app_config.dart';
 
 class SignupRespo {

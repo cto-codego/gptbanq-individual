@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../../translation/dyn_text.dart';
 import '../image_preview/address_preview_screen.dart';
 
 class CameraScreen extends StatefulWidget {
@@ -36,7 +37,7 @@ class _CameraScreenState extends State<CameraScreen> {
         Expanded(child: Container()),
         const Padding(
           padding: EdgeInsets.all(16.0),
-          child: Text(
+          child: DynText(
             'Take a photo of your address proof',
             style: TextStyle(
               color: Colors.white,

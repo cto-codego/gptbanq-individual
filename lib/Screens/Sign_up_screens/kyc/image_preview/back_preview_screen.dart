@@ -1,13 +1,14 @@
 import 'dart:io';
-import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanq/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../translation/dyn_text.dart';
 import '../../../../utils/user_data_manager.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/buttons/secondary_button_widget.dart';
+import '../../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../../widgets/toast/custom_toast.dart';
 import '../../bloc/signup_bloc.dart';
 
@@ -84,7 +85,7 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
       children: [
         Container(
           margin: const EdgeInsets.all(10),
-          child: Text(
+          child: DynText(
             title,
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(

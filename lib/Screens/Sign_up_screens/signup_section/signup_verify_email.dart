@@ -1,17 +1,18 @@
 import 'package:gptbanq/Screens/Sign_up_screens/bloc/signup_bloc.dart';
-import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanq/utils/validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../Config/bloc/app_bloc.dart';
 import '../../../Config/bloc/app_respotary.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/custom_style.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 
 class SignupEmailVerifyScreen extends StatefulWidget {
@@ -91,7 +92,7 @@ class _SignupEmailVerifyScreenState extends State<SignupEmailVerifyScreen> {
                                     DefaultBackButtonWidget(onTap: () {
                                       Navigator.pop(context);
                                     }),
-                                  Container()
+                                    Container()
                                   ],
                                 ),
                                 const SizedBox(
@@ -99,7 +100,7 @@ class _SignupEmailVerifyScreenState extends State<SignupEmailVerifyScreen> {
                                 ),
                                 Container(
                                   alignment: Alignment.center,
-                                  child: Text(
+                                  child: DynText(
                                     Strings.loginVerifyTitle,
                                     style:
                                         CustomStyle.loginVerifyTitleTextStyle,
@@ -108,7 +109,7 @@ class _SignupEmailVerifyScreenState extends State<SignupEmailVerifyScreen> {
                                 Container(
                                   alignment: Alignment.center,
                                   padding: EdgeInsets.symmetric(horizontal: 30),
-                                  child: Text(
+                                  child: DynText(
                                     widget.message,
                                     textAlign: TextAlign.center,
                                     style: CustomStyle
@@ -214,8 +215,9 @@ class _SignupEmailVerifyScreenState extends State<SignupEmailVerifyScreen> {
                                       },
                                       validator: (value) {
                                         return Validator.validateValues(
-                                            value:
-                                                value!); // Replace with your validation logic
+                                            value: value!,
+                                            context:
+                                                context); // Replace with your validation logic
                                       },
                                     )),
                                 const SizedBox(

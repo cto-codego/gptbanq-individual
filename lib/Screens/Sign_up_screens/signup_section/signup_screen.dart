@@ -2,8 +2,6 @@ import 'dart:io';
 
 import 'package:gptbanq/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/signup_section/signup_verify_email.dart';
-import 'package:gptbanq/constant_string/User.dart';
-import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanq/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,12 +9,15 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:seon_sdk_flutter_plugin/seon_sdk_flutter_plugin.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/custom_style.dart';
 import '../../../utils/permissions/permission_manager.dart';
 import '../../../utils/strings.dart';
 import '../../../utils/user_data_manager.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/input_fields/defult_input_field_with_title_widget.dart';
 import '../../../widgets/input_fields/password_input_field_with_title_widget.dart';
 import '../../../widgets/toast/custom_toast.dart';
@@ -88,7 +89,7 @@ class _SignupScreenState extends State<SignupScreen> {
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
-              .getFingerprint("${Strings.appName}-$seonSessionId") ??
+          .getFingerprint("${Strings.appName}-$seonSessionId") ??
           'Error getting fingerprint';
     } catch (e) {
       fingerprint = 'Failed to get fingerprint $e';
@@ -156,7 +157,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             children: [
                               Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                MainAxisAlignment.spaceBetween,
                                 children: [
                                   DefaultBackButtonWidget(onTap: () {
                                     Navigator.pushNamedAndRemoveUntil(context,
@@ -168,11 +169,11 @@ class _SignupScreenState extends State<SignupScreen> {
                               const SizedBox(
                                 height: 10,
                               ),
-                              Text(
+                              DynText(
                                 Strings.signUpTitle,
                                 style: CustomStyle.loginTitleStyle,
                               ),
-                              Text(
+                              DynText(
                                 Strings.signUpSubTitle,
                                 style: CustomStyle.loginSubTitleStyle,
                               ),
@@ -186,7 +187,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                       DefaultInputFieldWithTitleWidget(
                                         controller: _firstNameController,
                                         title:
-                                            'First name (as per bank account)',
+                                        'First name (as per bank account)',
                                         hint: 'First Name',
                                         isEmail: false,
                                         keyboardType: TextInputType.name,
@@ -199,7 +200,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                       DefaultInputFieldWithTitleWidget(
                                         controller: _lastNameController,
                                         title:
-                                            'Last name (as per bank account)',
+                                        'Last name (as per bank account)',
                                         hint: 'Last Name',
                                         isEmail: false,
                                         keyboardType: TextInputType.name,
@@ -214,7 +215,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                         hint: 'Email',
                                         isEmail: true,
                                         keyboardType:
-                                            TextInputType.emailAddress,
+                                        TextInputType.emailAddress,
                                         isPassword: false,
                                         onChanged: (value) {
                                           _validateForm();
@@ -237,25 +238,25 @@ class _SignupScreenState extends State<SignupScreen> {
                               PrimaryButtonWidget(
                                 onPressed: _isButtonEnabled
                                     ? () {
-                                        if (_formKey.currentState!.validate()) {
-                                          _isButtonEnabled = false;
-                                          User.email = _emailController.text;
-                                          User.password =
-                                              _passwordController.text;
-                                          User.deviceType = Platform.isAndroid
-                                              ? 'android'
-                                              : 'ios';
+                                  if (_formKey.currentState!.validate()) {
+                                    _isButtonEnabled = false;
+                                    User.email = _emailController.text;
+                                    User.password =
+                                        _passwordController.text;
+                                    User.deviceType = Platform.isAndroid
+                                        ? 'android'
+                                        : 'ios';
 
-                                          _signupBloc.add(UserSignupEvent(
-                                              name: _firstNameController.text,
-                                              surname: _lastNameController.text,
-                                              email: _emailController.text,
-                                              password:
-                                                  _passwordController.text,
-                                              devictype: User.deviceType!,
-                                              seonSession: _seonSession));
-                                        }
-                                      }
+                                    _signupBloc.add(UserSignupEvent(
+                                        name: _firstNameController.text,
+                                        surname: _lastNameController.text,
+                                        email: _emailController.text,
+                                        password:
+                                        _passwordController.text,
+                                        devictype: User.deviceType!,
+                                        seonSession: _seonSession));
+                                  }
+                                }
                                     : null,
                                 buttonText: 'Continue',
                               ),

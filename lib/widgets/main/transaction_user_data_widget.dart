@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 
 class TransactionUserDataWidget extends StatelessWidget {

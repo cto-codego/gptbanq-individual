@@ -1,14 +1,20 @@
 // ignore_for_file: camel_case_types, must_be_immutable
 
-import 'package:gptbanq/constant_string/User.dart';
+import 'package:gptbanq/keys/User.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/utils/validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+// ✅ ADDED (only for dynamic hint translation)
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../Config/locale_cubit.dart';
+import '../../translation/dynamic_translator.dart';
+
 import '../../Models/base_model.dart';
 import '../../Models/country_info_model.dart';
+import '../../translation/dyn_text.dart';
 import '../../widgets/buttons/custom_icon_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../custom_style.dart';
@@ -57,6 +63,11 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
       []; // Country list to display in selector
   List<CountryInfoModel> filteredItems = []; // Filtered list based on search
 
+  // ✅ ADDED: only for dynamic hint translation (NO OTHER LOGIC CHANGE)
+  String _hintTr = '';
+  String? _lastLocaleTag;
+  bool _loadingTr = false;
+
   @override
   void initState() {
     super.initState();
@@ -68,6 +79,44 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
     myFocusNode.addListener(() {
       setState(() {});
     });
+  }
+
+  // ✅ ADDED: detect locale changes and translate ONLY hint
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _loadHint(localeTag);
+    }
+  }
+
+  // ✅ ADDED: translate ONLY widget.hint (nothing else)
+  Future<void> _loadHint(String localeTag) async {
+    if (_loadingTr) return;
+    _loadingTr = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+      await translator.predownloadTargetModel(localeTag);
+
+      final hintOut = await translator.translateTo(
+        widget.hint,
+        localeTag,
+        detectSource: false,
+        sourceBcp47: 'en',
+      );
+
+      if (!mounted) return;
+      setState(() => _hintTr = hintOut);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _hintTr = widget.hint);
+    } finally {
+      _loadingTr = false;
+    }
   }
 
   // Function to load the country list using appRepo
@@ -102,7 +151,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 10, bottom: 5),
-          child: Text(
+          child: DynText(
             widget.label,
             style: GoogleFonts.inter(
               color: myFocusNode.hasFocus
@@ -119,13 +168,13 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
           readOnly: true,
           onTap: () {
             showModalBottomSheet(
-                          useSafeArea: true,
+              useSafeArea: true,
               context: context,
               isDismissible: true,
               enableDrag: true,
               isScrollControlled: true,
               backgroundColor: CustomColor.whiteColor,
-              barrierColor: Colors.black.withOpacity(0.2),
+              barrierColor: Colors.black.withValues(alpha: 0.2),
               useRootNavigator: true,
               builder: (context) {
                 return StatefulBuilder(
@@ -150,7 +199,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
                                 },
                                 svgAssetPath: StaticAssets.xClose,
                               ),
-                              Text(
+                              DynText(
                                 'Select Country',
                                 style: GoogleFonts.inter(
                                   color: CustomColor.primaryColor,
@@ -277,7 +326,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
                                             width: 36,
                                           ),
                                         ),
-                                        Text(
+                                        DynText(
                                           filteredItems[index].countryName!,
                                           style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -304,9 +353,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
           minLines: 1,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: (value) {
-            return Validator.validateValues(
-              value: value,
-            );
+            return Validator.validateValues(value: value, context: context);
           },
           onChanged: (v) {
             setState(() {
@@ -315,9 +362,12 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
           },
           style: CustomStyle.loginInputTextStyle,
           decoration: InputDecoration(
-            errorStyle: TextStyle(color: CustomColor.errorColor),
+            errorStyle: GoogleFonts.inter(color: CustomColor.errorColor),
             contentPadding: const EdgeInsets.all(16),
-            hintText: widget.hint,
+
+            // ✅ ONLY CHANGED LINE IN UI: hint is now dynamic
+            hintText: _hintTr.isNotEmpty ? _hintTr : widget.hint,
+
             hintStyle: CustomStyle.loginInputTextHintStyle,
             filled: true,
             fillColor: myFocusNode.hasFocus

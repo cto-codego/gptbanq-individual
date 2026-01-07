@@ -8,7 +8,11 @@ class StaticAssets {
   //splash screen
   static const String splashBg = 'assets/gifs/splash.gif';
 
+  // static const String splashBg = 'assets/splash/splash-screen.png';
+
+
   //icons
+  static const String languageIcon = 'assets/svg/lan.svg';
   static const String fingerprint = 'assets/svg/Fingerprint.svg';
   static const String arrowNarrowLeft = 'assets/svg/arrow-narrow-left.svg';
   static const String calendar = 'assets/svg/calendar.svg';
@@ -83,7 +87,7 @@ class StaticAssets {
   static const String lock = 'assets/svg/lock.svg';
   static const String contactUs = 'assets/svg/contact-us.svg';
   static const String logout = 'assets/svg/logout.svg';
-  static const String forgotPassword = 'assets/svg/forgot-password.svg';
+  static const String forgotPassword = 'assets/images/forgot-password.png';
   static const String profile = 'assets/svg/profile.svg';
   static const String errorDialog = 'assets/svg/error-dialog.svg';
   static const String warningDialog = 'assets/svg/warning-dialog.svg';

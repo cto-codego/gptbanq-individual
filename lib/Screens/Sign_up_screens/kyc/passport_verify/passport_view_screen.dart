@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../translation/dyn_text.dart';
 import '../../../../utils/user_data_manager.dart';
 import '../captuer/capture_controller.dart';
 import '../image_preview/front_preview_screen.dart';
@@ -140,7 +141,7 @@ class _PassportViewScreenState extends State<PassportViewScreen> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: Text(
+              child: DynText(
                 widget.title,
                 style: const TextStyle(
                     color: Colors.white,
@@ -151,7 +152,7 @@ class _PassportViewScreenState extends State<PassportViewScreen> {
             if (widget.info != null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(widget.info!,
+                child: DynText(widget.info!,
                     style: const TextStyle(color: Colors.white)),
               ),
           ],
@@ -173,7 +174,7 @@ class _PassportViewScreenState extends State<PassportViewScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(20)),
-            child: const Text(
+            child: const DynText(
               "Take a photo of the front page of your Passport",
               textAlign: TextAlign.center,
               style: TextStyle(

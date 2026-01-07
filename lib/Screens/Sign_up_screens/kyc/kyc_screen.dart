@@ -14,9 +14,10 @@ import 'dart:io';
 import '../../../Config/bloc/app_bloc.dart';
 import '../../../Config/bloc/app_respotary.dart';
 import '../../../Models/kyc/kyc_document_type_model.dart';
-import '../../../cutom_weidget/cutom_progress_bar.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/strings.dart';
 import '../../../utils/user_data_manager.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/signup_bloc.dart';
 import 'id_verify/capture_view_front_screen.dart';
@@ -149,14 +150,14 @@ class _KycScreenState extends State<KycScreen> {
                       const SizedBox(
                         height: 15,
                       ),
-                      Text(
+                      DynText(
                         Strings.idDocTitle,
                         style: GoogleFonts.inter(
                             fontSize: 28,
                             fontWeight: FontWeight.w600,
                             color: CustomColor.black),
                       ),
-                      Text(
+                      DynText(
                         Strings.idDocSubTitle,
                         style: GoogleFonts.inter(
                             fontSize: 14,
@@ -225,7 +226,7 @@ class _KycScreenState extends State<KycScreen> {
                                                 imageType: "svg",
                                                 height: 24,
                                               ),
-                                              Text(
+                                              DynText(
                                                 Strings.identityDocuments,
                                                 style: GoogleFonts.inter(
                                                   fontSize: 16,
@@ -233,17 +234,20 @@ class _KycScreenState extends State<KycScreen> {
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                               ),
-                                              Text(
-                                                Strings
-                                                    .identityDocumentsSubTitle,
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                                textAlign: TextAlign.center,
-                                                style: GoogleFonts.inter(
-                                                  fontSize: 13,
-                                                  color: CustomColor
-                                                      .subtitleTextColor,
-                                                  fontWeight: FontWeight.w400,
+                                              SizedBox(
+                                                width: MediaQuery.widthOf(context) * 0.7,
+                                                child: DynText(
+                                                  Strings
+                                                      .identityDocumentsSubTitle,
+                                                  maxLines: 2,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  textAlign: TextAlign.center,
+                                                  style: GoogleFonts.inter(
+                                                    fontSize: 13,
+                                                    color: CustomColor
+                                                        .subtitleTextColor,
+                                                    fontWeight: FontWeight.w400,
+                                                  ),
                                                 ),
                                               ),
                                             ],
@@ -278,7 +282,7 @@ class _KycScreenState extends State<KycScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          DynText(
             Strings.chooseYourIdentityType,
             style: GoogleFonts.inter(
               fontSize: 18,
@@ -402,7 +406,7 @@ class _DocumentTypeSelectorState extends State<DocumentTypeSelector> {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                  child: DynText(
                     type.type!,
                     style: GoogleFonts.inter(
                       fontSize: 16,

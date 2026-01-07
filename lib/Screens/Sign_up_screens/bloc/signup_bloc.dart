@@ -14,7 +14,6 @@ import 'package:gptbanq/Models/sourceoffund.dart';
 import 'package:gptbanq/Models/status_model.dart';
 import 'package:gptbanq/Models/user_get_pin_model.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/bloc/Signup_respotary.dart';
-import 'package:gptbanq/constant_string/User.dart';
 import 'package:gptbanq/utils/api_exception.dart';
 import 'package:gptbanq/utils/connectivity_manager.dart';
 import 'package:gptbanq/utils/user_data_manager.dart';
@@ -32,6 +31,7 @@ import '../../../Models/login_section/face_bio_model.dart';
 import '../../../Models/login_section/login_email_verified_model.dart';
 import '../../../Models/signup_models/signup_email_verified_model.dart';
 import '../../../Models/signup_models/user_signup_account_model.dart';
+import '../../../keys/User.dart';
 
 part 'signup_event.dart';
 

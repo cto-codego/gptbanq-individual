@@ -1,7 +1,7 @@
-import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/signup_bloc.dart';
 
@@ -82,7 +82,7 @@ class _KycSubmitScreenState extends State<KycSubmitScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   // Expanded(
-                                  //   child: Text(
+                                  //   child: DynText(
                                   //     User.kycmessage,
                                   //     textAlign: TextAlign.center,
                                   //     style: const TextStyle(
@@ -121,7 +121,7 @@ class _KycSubmitScreenState extends State<KycSubmitScreen> {
                       //           minimumSize: const Size.fromHeight(40),
                       //           shape: RoundedRectangleBorder(
                       //               borderRadius: BorderRadius.circular(11))),
-                      //       child: const Text(
+                      //       child: const DynText(
                       //         'Proceed',
                       //         style: TextStyle(
                       //             color: Colors.white,

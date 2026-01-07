@@ -6,7 +6,7 @@ import 'package:flutter_face_api/flutter_face_api.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../../cutom_weidget/cutom_progress_bar.dart';
+import '../../../../translation/dyn_text.dart';
 import '../../../../utils/assets.dart';
 import '../../../../utils/input_fields/custom_color.dart';
 import '../../../../utils/strings.dart';
@@ -14,6 +14,7 @@ import '../../../../utils/user_data_manager.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/custom_image_widget.dart';
+import '../../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../../widgets/toast/custom_toast.dart';
 import '../../bloc/signup_bloc.dart';
 
@@ -234,7 +235,7 @@ class _FaceProofScreenState extends State<FaceProofScreen> {
               imageType: "svg",
               height: 250,
             ),
-            Text(
+            DynText(
               Strings.biometricTitle,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
@@ -243,7 +244,7 @@ class _FaceProofScreenState extends State<FaceProofScreen> {
                 color: CustomColor.black,
               ),
             ),
-            Text(
+            DynText(
               Strings.biometricSubTitle,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
@@ -252,7 +253,7 @@ class _FaceProofScreenState extends State<FaceProofScreen> {
                 color: CustomColor.subtitleTextColor,
               ),
             ),
-            Text(
+            DynText(
               status,
               style: GoogleFonts.inter(
                 fontSize: 18,

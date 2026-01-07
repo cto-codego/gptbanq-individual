@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
+import '../translation/dyn_text.dart';
 import 'input_fields/custom_color.dart';
 
 class CustomDatePicker extends StatefulWidget {
@@ -66,7 +67,7 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          DynText(
             widget.label,
             style: GoogleFonts.inter(
               fontSize: 12,

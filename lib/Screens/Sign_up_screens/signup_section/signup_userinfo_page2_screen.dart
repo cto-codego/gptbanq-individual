@@ -1,15 +1,16 @@
 import 'package:gptbanq/Config/bloc/app_respotary.dart';
-import 'package:gptbanq/constant_string/User.dart';
-import 'package:gptbanq/cutom_weidget/input_textform.dart';
 import 'package:flutter/material.dart';
 
 import '../../../Models/base_model.dart';
-import '../../../cutom_weidget/inputtext_select.dart';
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/custom_style.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/input_fields/input_textform.dart';
+import '../../../widgets/inputtext_select.dart';
 
 class SignupUserInfoPage2Screen extends StatefulWidget {
   const SignupUserInfoPage2Screen({super.key});
@@ -25,7 +26,7 @@ class _SignupUserInfoPage2ScreenState extends State<SignupUserInfoPage2Screen> {
   bool? show = false;
 
   final TextEditingController _residenceAddressController =
-  TextEditingController();
+      TextEditingController();
   final TextEditingController _countryController = TextEditingController();
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _postalCodeController = TextEditingController();
@@ -58,13 +59,13 @@ class _SignupUserInfoPage2ScreenState extends State<SignupUserInfoPage2Screen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   DefaultBackButtonWidget(onTap: () => Navigator.pop(context)),
-                  Text("Step 2/3", style: CustomStyle.loginSubTitleStyle),
+                  DynText("Step 2/3", style: CustomStyle.loginSubTitleStyle),
                 ],
               ),
               const SizedBox(height: 15),
-              Text(Strings.signUpTitleStep2,
+              DynText(Strings.signUpTitleStep2,
                   style: CustomStyle.loginTitleStyle),
-              Text(Strings.signUpSubTitleStep2,
+              DynText(Strings.signUpSubTitleStep2,
                   style: CustomStyle.loginSubTitleStyle),
 
               // Expanded must be here, not under Form's child
@@ -81,7 +82,9 @@ class _SignupUserInfoPage2ScreenState extends State<SignupUserInfoPage2Screen> {
                         nationality: false,
                         listitems: BaseModel.availableCountriesList,
                         selectString: 'Select Country',
-                        onCountrySelected: (value) {},
+                        onCountrySelected: (value) {
+                          User.Country = value.countryId;
+                        },
                         appRepo: appRespo,
                       ),
                       InputTextCustom(
@@ -131,6 +134,7 @@ class _SignupUserInfoPage2ScreenState extends State<SignupUserInfoPage2Screen> {
               PrimaryButtonWidget(
                 onPressed: () {
                   if (_signupUserInfoPage2Key.currentState!.validate()) {
+                    // User.Country = _countryController.text;
                     User.address = _residenceAddressController.text;
                     User.city = _cityController.text;
                     User.postcode = _postalCodeController.text;

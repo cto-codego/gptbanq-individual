@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:gptbanq/Screens/Sign_up_screens/bloc/signup_bloc.dart';
-import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanq/translation/dyn_text.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/widgets/custom_image_widget.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -9,10 +9,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../constant_string/User.dart';
+import '../../../keys/User.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/main_logo_widget.dart';
 import '../bloc/Signup_respotary.dart';
 
@@ -157,7 +158,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                     ),
                                   ),
 
-                                  Text(
+                                  DynText(
                                     Strings.kycStartTitle,
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
@@ -165,7 +166,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                         fontSize: 20,
                                         fontWeight: FontWeight.w600),
                                   ),
-                                  Text(
+                                  DynText(
                                     Strings.kycStartSubTitle,
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
@@ -221,7 +222,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                                           CrossAxisAlignment
                                                               .start,
                                                       children: [
-                                                        Text(
+                                                        DynText(
                                                           Strings
                                                               .identityDocuments,
                                                           style:
@@ -233,7 +234,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                                                 FontWeight.w500,
                                                           ),
                                                         ),
-                                                        Text(
+                                                        DynText(
                                                           idProofMessage,
                                                           maxLines: 2,
                                                           overflow: TextOverflow
@@ -315,7 +316,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
-                                                            Text(
+                                                            DynText(
                                                               Strings
                                                                   .addressProof,
                                                               style: GoogleFonts.inter(
@@ -327,7 +328,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                                                       FontWeight
                                                                           .w500),
                                                             ),
-                                                            Text(
+                                                            DynText(
                                                               addressProofMessage,
                                                               maxLines: 2,
                                                               overflow:
@@ -406,7 +407,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                                             CrossAxisAlignment
                                                                 .start,
                                                         children: [
-                                                          Text(
+                                                          DynText(
                                                             Strings.selfies,
                                                             style: GoogleFonts.inter(
                                                                 color:
@@ -417,7 +418,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                                                     FontWeight
                                                                         .w500),
                                                           ),
-                                                          Text(
+                                                          DynText(
                                                             selfieMessage,
                                                             maxLines: 2,
                                                             overflow:
@@ -464,7 +465,7 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                       Expanded(
                                         child: Padding(
                                           padding: EdgeInsets.all(12),
-                                          child: Text(
+                                          child: DynText(
                                             message,
                                             textAlign: TextAlign.start,
                                             style: GoogleFonts.inter(

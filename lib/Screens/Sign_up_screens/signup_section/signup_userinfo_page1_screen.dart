@@ -1,20 +1,21 @@
 import 'package:gptbanq/Config/bloc/app_respotary.dart';
 import 'package:gptbanq/Models/country_info_model.dart';
-import 'package:gptbanq/constant_string/User.dart';
-import 'package:gptbanq/cutom_weidget/input_textform.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../Models/base_model.dart';
-import '../../../cutom_weidget/inputtext_select.dart';
-import '../../../cutom_weidget/phone_input.dart';
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/custom_style.dart';
 import '../../../utils/input_fields/gender_selector_widget.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/input_fields/input_textform.dart';
+import '../../../widgets/inputtext_select.dart';
+import '../../../widgets/phone_input.dart';
 import '../bloc/signup_bloc.dart';
 
 class SignupUserInfoPage1Screen extends StatefulWidget {
@@ -58,8 +59,7 @@ class _SignupUserInfoPage1ScreenState extends State<SignupUserInfoPage1Screen> {
   }
 
   void _validateForm() {
-    setState(() {
-    });
+    setState(() {});
   }
 
   @override
@@ -79,12 +79,14 @@ class _SignupUserInfoPage1ScreenState extends State<SignupUserInfoPage1Screen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   DefaultBackButtonWidget(onTap: () => Navigator.pop(context)),
-                  Text("Step 1/3", style: CustomStyle.loginSubTitleStyle),
+                  DynText("Step 1/3", style: CustomStyle.loginSubTitleStyle),
                 ],
               ),
               const SizedBox(height: 15),
-              Text(Strings.signUpTitleStep1, style: CustomStyle.loginTitleStyle),
-              Text(Strings.signUpSubTitleStep1, style: CustomStyle.loginSubTitleStyle),
+              DynText(Strings.signUpTitleStep1,
+                  style: CustomStyle.loginTitleStyle),
+              DynText(Strings.signUpSubTitleStep1,
+                  style: CustomStyle.loginSubTitleStyle),
 
               // ↓ Expanded must wrap the Form (or be the direct child of Column)
               Expanded(
@@ -100,7 +102,9 @@ class _SignupUserInfoPage1ScreenState extends State<SignupUserInfoPage1Screen> {
                         nationality: true,
                         listitems: _countryList,
                         selectString: 'Select Country',
-                        onCountrySelected: (value) {},
+                        onCountrySelected: (value) {
+                          User.Nationality = value.countryId;
+                        },
                         appRepo: appRepo,
                       ),
                       CustomPhoneInputFieldWidget(
@@ -155,13 +159,15 @@ class _SignupUserInfoPage1ScreenState extends State<SignupUserInfoPage1Screen> {
               PrimaryButtonWidget(
                 onPressed: active
                     ? () {
-                  if (_signupUserInfoKey.currentState!.validate()) {
-                    User.Phonenumber = _phoneController.text;
-                    User.Gender = _genderController.text;
-                    User.dob = _dobController.text;
-                    Navigator.pushNamed(context, 'signUpUserInfoPage2Screen');
-                  }
-                }
+                        if (_signupUserInfoKey.currentState!.validate()) {
+                          // User.Nationality = _nationalityController.text;
+                          User.Phonenumber = _phoneController.text;
+                          User.Gender = _genderController.text;
+                          User.dob = _dobController.text;
+                          Navigator.pushNamed(
+                              context, 'signUpUserInfoPage2Screen');
+                        }
+                      }
                     : null,
                 buttonText: 'Next',
               ),
@@ -171,5 +177,4 @@ class _SignupUserInfoPage1ScreenState extends State<SignupUserInfoPage1Screen> {
       ),
     );
   }
-
 }

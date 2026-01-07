@@ -5,7 +5,7 @@ description: A new Flutter project.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 
-version: 1.0.8+12
+version: 1.0.9+13
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -14,6 +14,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  flutter_localizations:
+    sdk: flutter
+  intl:
 
   # The following adds the Cupertino Icons font to your application.
   cupertino_icons: ^1.0.2
@@ -25,9 +29,8 @@ dependencies:
   dio:
   http:
   http_parser: ^4.0.2
-  flutter_secure_storage: 9.2.4
+  flutter_secure_storage: 10.0.0
   country_picker: ^2.0.21
-  intl:
   flutter_spinkit: ^5.2.0
   flutter_slidable: 4.0.3
   curved_navigation_bar: ^1.0.3
@@ -42,35 +45,35 @@ dependencies:
   path_provider: ^2.1.4
   #  flutter_face_core: ^5.2.0
   screenshot: 3.0.0
-  share_plus: 12.0.0
-  barcode_scan2: ^4.5.1
-  image: 4.5.4
+  share_plus: 12.0.1
+  #  barcode_scan2: ^4.5.1
+  mobile_scanner: ^7.1.4
+  image: 4.7.2
   flutter_toggle_tab: 1.5.1
   webview_flutter: 4.13.0
   dropdown_textfield: ^1.2.0
-
 
   google_fonts: 6.3.3
   flutter_screenutil: ^5.9.3
   flutter_svg: 2.2.3
   uuid: 4.5.2
-  file_picker: 10.3.7
+  file_picker: 10.3.8
+
 
   #notifications:
   awesome_dialog: 3.3.0
   mime: ^2.0.0
 
   #firebase_section
-  firebase_messaging: 16.0.4
-  cloud_firestore: 6.1.0
-  firebase_core: 4.2.1
+  firebase_messaging: 16.1.0
+  cloud_firestore: 6.1.1
+  firebase_core: 4.3.0
 
   #device_info
   permission_handler: 12.0.1
-  device_info_plus: ^11.5.0
+  device_info_plus: 12.2.0
   local_auth: ^2.1.7
   dart_ipify: ^1.1.1
-  package_info_plus: 8.3.1
   location: ^8.0.0
   geolocator: 14.0.2
   battery_plus: 7.0.0
@@ -78,12 +81,12 @@ dependencies:
   mobile_operator_info: ^1.0.1
   geocoding: ^4.0.0
   image_cropper: 11.0.0
-  logger: 2.6.2
+  logger: ^2.6.1
 
 
-  syncfusion_flutter_signaturepad: 30.2.7
-  syncfusion_flutter_gauges: 30.2.7
-  syncfusion_flutter_pdfviewer: 30.2.7
+  syncfusion_flutter_signaturepad: 31.2.15
+  syncfusion_flutter_gauges: 31.2.15
+  syncfusion_flutter_pdfviewer: 31.2.15
   connectivity_plus: ^5.0.0
 
 
@@ -91,18 +94,31 @@ dependencies:
   flutter_face_api: ^7.2.407
   flutter_face_core_basic: ^7.2.235
   #seon_plugin:
-  seon_sdk_flutter_plugin: 1.1.0
+  seon_sdk_flutter_plugin: 1.2.3
   #sumsub_plugin:
-#  flutter_idensic_mobile_sdk_plugin: 1.37.371
+  #  flutter_idensic_mobile_sdk_plugin: 1.37.1
 
   #app_version_update:
   upgrader: 12.3.0
 
+  cached_network_image: ^3.4.1
+
+  #dynamic_language:
+  google_mlkit_language_id: ^0.13.0
+  google_mlkit_translation: ^0.13.0
+  crypto: 3.0.7
+  collection: ^1.19.1
+  shared_preferences: ^2.5.4
+  country_flags: 4.1.1
+  flutter_local_notifications: ^19.5.0
+#  provider: ^6.1.5+1
+
 dependency_overrides:
+  package_info_plus: 9.0.0
   location_platform_interface: ^6.0.1
 
 dev_dependencies:
-  flutter_launcher_icons: ^0.14.4
+  flutter_launcher_icons: "^0.14.4"
   change_app_package_name: ^1.5.0
 
 
@@ -136,6 +152,112 @@ flutter:
     - assets/logo/
     - assets/profile/
     - assets/svg/
+    - assets/svg/Fingerprint.svg
+    - assets/svg/add-people.svg
+    - assets/svg/add_circle.svg
+    - assets/svg/address-proof.svg
+    - assets/svg/alert-icon.svg
+    - assets/svg/arrow-down-left.svg
+    - assets/svg/arrow-exchange.svg
+    - assets/svg/arrow-narrow-left.svg
+    - assets/svg/arrow-right.svg
+    - assets/svg/arrow-up-right.svg
+    - assets/svg/arrow-white-exchange.svg
+    - assets/svg/bank.svg
+    - assets/svg/bell.svg
+    - assets/svg/biometric.svg
+    - assets/svg/block-card.svg
+    - assets/svg/buy.svg
+    - assets/svg/calendar.svg
+    - assets/svg/card-add.svg
+    - assets/svg/card-to-card.svg
+    - assets/svg/cards.svg
+    - assets/svg/cdg-exchange.svg
+    - assets/svg/chevron-down.svg
+    - assets/svg/clock-rewind.svg
+    - assets/svg/close-black.svg
+    - assets/svg/close.svg
+    - assets/svg/cloud-mining.svg
+    - assets/svg/coin.svg
+    - assets/svg/contact-us.svg
+    - assets/svg/copy.svg
+    - assets/svg/credit-card-01.svg
+    - assets/svg/credit-card-up.svg
+    - assets/svg/currency-arrow.svg
+    - assets/svg/currency-dollar-circle.svg
+    - assets/svg/currency-exchange.svg
+    - assets/svg/daily-profit.svg
+    - assets/svg/data-mining.svg
+    - assets/svg/delete.svg
+    - assets/svg/deposit.svg
+    - assets/svg/dialog-warning.svg
+    - assets/svg/error-dialog.svg
+    - assets/svg/error-icon.svg
+    - assets/svg/exchange-icon.svg
+    - assets/svg/eye-off.svg
+    - assets/svg/eye-on.svg
+    - assets/svg/forgot-password.svg
+    - assets/svg/gift-card-icon.svg
+    - assets/svg/gift-cards.svg
+    - assets/svg/help-circle.svg
+    - assets/svg/home-line.svg
+    - assets/svg/home.svg
+    - assets/svg/id-doc.svg
+    - assets/svg/info.svg
+    - assets/svg/investment.svg
+    - assets/svg/kyc_welcome.svg
+    - assets/svg/lan.svg
+    - assets/svg/light.svg
+    - assets/svg/location.svg
+    - assets/svg/lock.svg
+    - assets/svg/logout.svg
+    - assets/svg/main-investment.svg
+    - assets/svg/marker-pin-02.svg
+    - assets/svg/masternode.svg
+    - assets/svg/menu.svg
+    - assets/svg/month-profit.svg
+    - assets/svg/no-card.svg
+    - assets/svg/no-notification.svg
+    - assets/svg/no-transaction.svg
+    - assets/svg/notification-bell.svg
+    - assets/svg/paid.svg
+    - assets/svg/person-in-payment.svg
+    - assets/svg/pos-icon.svg
+    - assets/svg/pos.svg
+    - assets/svg/profile.svg
+    - assets/svg/qr-scan.svg
+    - assets/svg/rate-icon.svg
+    - assets/svg/remote-payment.svg
+    - assets/svg/replace-card.svg
+    - assets/svg/review-transaction.svg
+    - assets/svg/sale-01.svg
+    - assets/svg/search-md.svg
+    - assets/svg/security-user.svg
+    - assets/svg/selfie.svg
+    - assets/svg/sell.svg
+    - assets/svg/send.svg
+    - assets/svg/setting.svg
+    - assets/svg/share.svg
+    - assets/svg/shield-dollar.svg
+    - assets/svg/show-details.svg
+    - assets/svg/stak.svg
+    - assets/svg/staking.svg
+    - assets/svg/store-icon.svg
+    - assets/svg/success-dialog.svg
+    - assets/svg/success-icon.svg
+    - assets/svg/support_ticket.svg
+    - assets/svg/tick.svg
+    - assets/svg/total-amount.svg
+    - assets/svg/total-profit.svg
+    - assets/svg/transaction-icon.svg
+    - assets/svg/unpaid.svg
+    - assets/svg/user-01.svg
+    - assets/svg/wallet-transfer.svg
+    - assets/svg/wallet.svg
+    - assets/svg/warning-dialog.svg
+    - assets/svg/warning.svg
+    - assets/svg/withdraw.svg
+    - assets/svg/x-close.svg
     - assets/vpn/
     - assets/wallet/
     - images/

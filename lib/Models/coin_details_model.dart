@@ -19,6 +19,7 @@ class CoindetailsModel {
   int? isCstaking;
   int? isButton;
   String? paircurrency;
+  String? message;
 
   CoindetailsModel({
     this.status,
@@ -32,6 +33,7 @@ class CoindetailsModel {
     this.isCstaking,
     this.isButton,
     this.paircurrency,
+    this.message,
   });
 
   factory CoindetailsModel.fromJson(Map<String, dynamic> json) =>
@@ -47,6 +49,7 @@ class CoindetailsModel {
         isCstaking: json["is_cstaking"],
         isButton: json["is_button"],
         paircurrency: json["paircurrency"],
+        message: json["message"],
       );
 }
 

@@ -5,7 +5,6 @@ class AppConfig {
   static String subBaseUrl = "https://api7645348654.codegotech.com/new_cardapi";
   static String subBaseUrl2 = "https://api7645348654.codegotech.com/faceapi/";
 
-
   static const String version = "/api/v1/";
   static const String authKey =
       "thebank20201234567891011121crypto07a932dd17adc59b49561f";
@@ -360,9 +359,11 @@ class AppConfig {
   static const String userLoginAccount = 'sdkkyc_login';
 
   static const String userLoginVerify = 'sdkkyc_verifylogin';
+
   // static const String userLoginVerify = 'sdkkyc_verifyloginbio'; //for test
   static const String userLoginFaceBiometric = 'sdkkyc_facebiometric';
-  static const String userForgotPassFaceBiometric = 'sdkkyc_forgot_facebiometric';
+  static const String userForgotPassFaceBiometric =
+      'sdkkyc_forgot_facebiometric';
 
   static const String userLoginBiometric = 'sdkkyc_updateBioStatus';
   static const String userKycCheckStatus = 'sdkkyc_checkKycstatus';
@@ -439,9 +440,10 @@ class AppConfig {
   static const String deiceInfo = 'device_info';
   static const String userCurrentLocation = 'sendLocation';
 
-
   //notification
-  static const String updateNotificationStatus = 'iban_updateNotificationStatus';
+  static const String updateNotificationStatus =
+      'iban_updateNotificationStatus';
 
-
+  // language section
+  static const String languageApi = 'iban_updateLang';
 }

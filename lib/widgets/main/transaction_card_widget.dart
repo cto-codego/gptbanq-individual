@@ -3,6 +3,7 @@ import 'package:gptbanq/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 
 class TransactionCardWidget extends StatelessWidget {
@@ -84,7 +85,7 @@ class TransactionCardWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (beneficiaryName.isNotEmpty)
-                          Text(
+                          DynText(
                             beneficiaryName,
                             style: GoogleFonts.inter(
                               fontSize: 12,
@@ -93,7 +94,7 @@ class TransactionCardWidget extends StatelessWidget {
                             ),
                           ),
                         if (reasonPayment.isNotEmpty)
-                          Text(
+                          DynText(
                             reasonPayment,
                             style: GoogleFonts.inter(
                               fontSize: 10,
@@ -101,7 +102,7 @@ class TransactionCardWidget extends StatelessWidget {
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                        Text(
+                        DynText(
                           created,
                           style: GoogleFonts.inter(
                               fontSize: 12,
@@ -118,7 +119,7 @@ class TransactionCardWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
+                DynText(
                   amount,
                   style: GoogleFonts.inter(
                     fontSize: 15,
@@ -128,11 +129,10 @@ class TransactionCardWidget extends StatelessWidget {
                         : CustomColor.primaryColor,
                   ),
                 ),
-                Text(
+                DynText(
                   status,
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                       fontSize: 10,
-                      fontFamily: 'pop',
                       color: status == 'Completed'
                           ? CustomColor.green
                           : CustomColor.warning),

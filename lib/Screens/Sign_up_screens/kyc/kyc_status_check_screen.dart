@@ -1,8 +1,8 @@
-import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../constant_string/User.dart';
+import '../../../keys/User.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../bloc/signup_bloc.dart';
 
 class KycCheckStatusScreen extends StatefulWidget {

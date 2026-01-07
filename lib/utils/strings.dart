@@ -1,6 +1,6 @@
 class Strings {
   static String appName = 'GPTBANQ';
-  static const String appVersion = '1.0.5';
+  static const String appVersion = '1.0.9';
   static const String coinName = 'CDG';
 
   static const String tapToStart = 'Tap to start';
@@ -72,4 +72,15 @@ class Strings {
   static const String createIbanSubTitle =
       'Easily generate virtual IBANs for seamless international transactions.';
   static const String testWallet = 'Test Wallet';
+
+  //keys
+  static const String USER_ID_KEY = 'user_id';
+  static const String MOBILE_NUMBER_KEY = 'mobile_number';
+  static const String USER_ID_TOKEN = 'token';
+  static const String PINK_KEY = 'pin';
+  static const String USING_BIOMETRIC_AUTH = 'biometric_auth';
+  static const String MOBILE_NUMBER_COUNTRY_ID_KEY = 'mobile_number_country_id';
+  static const String PAYMENT_TYPE_QR_PAY = 'qr_pay';
+  static const String PAYMENT_TYPE_VOUCHER_CODE = 'voucher_code';
+  static const String PAYMENT_TYPE_LOAD_CARD = 'load_card';
 }

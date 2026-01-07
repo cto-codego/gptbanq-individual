@@ -6,6 +6,10 @@ import 'package:upgrader/upgrader.dart';
 import 'package:gptbanq/utils/input_fields/custom_color.dart';
 import 'package:gptbanq/utils/assets.dart';
 
+// 🔤 localization
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
+
 class UpdateAppScreen extends StatefulWidget {
   const UpdateAppScreen({super.key});
 
@@ -33,6 +37,8 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.dashboardBgColor,
       body: SafeArea(
@@ -54,14 +60,13 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.06),
+                              color: Colors.black.withValues(alpha:0.06),
                               blurRadius: 12,
                               offset: const Offset(0, 6),
                             ),
                           ],
                           image: DecorationImage(
                             image: AssetImage(StaticAssets.appIcon),
-                            // put your app icon here
                             fit: BoxFit.contain,
                           ),
                         ),
@@ -69,8 +74,8 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
                       const SizedBox(height: 28),
 
                       // Title
-                      Text(
-                        'Update required',
+                      DynText(
+                        t.updateRequiredTitle, // "Update required"
                         textAlign: TextAlign.center,
                         style: GoogleFonts.inter(
                           fontSize: 24,
@@ -82,8 +87,8 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
                       const SizedBox(height: 10),
 
                       // Subtitle
-                      Text(
-                        'A newer version of the app is available. Please update to continue.',
+                      DynText(
+                        t.updateRequiredSubtitle,
                         textAlign: TextAlign.center,
                         style: GoogleFonts.inter(
                           fontSize: 14,
@@ -104,11 +109,11 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: const Color(0xFFE3E3E3)),
-                            boxShadow: [
+                            boxShadow: const [
                               BoxShadow(
-                                color: const Color(0x1A000000),
+                                color: Color(0x1A000000),
                                 blurRadius: 6,
-                                offset: const Offset(0, 2.5),
+                                offset: Offset(0, 2.5),
                               ),
                             ],
                           ),
@@ -118,14 +123,14 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('Installed',
+                                    DynText(t.installedLabel, // "Installed"
                                         style: GoogleFonts.inter(
                                           fontSize: 12,
                                           color: CustomColor
                                               .inputFieldTitleTextColor,
                                         )),
                                     const SizedBox(height: 2),
-                                    Text(
+                                    DynText(
                                       _upgrader.currentInstalledVersion ?? '-',
                                       style: GoogleFonts.inter(
                                         fontSize: 16,
@@ -143,14 +148,14 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    Text('Available',
+                                    DynText(t.availableLabel, // "Available"
                                         style: GoogleFonts.inter(
                                           fontSize: 12,
                                           color: CustomColor
                                               .inputFieldTitleTextColor,
                                         )),
                                     const SizedBox(height: 2),
-                                    Text(
+                                    DynText(
                                       _upgrader.currentAppStoreVersion ?? '-',
                                       style: GoogleFonts.inter(
                                         fontSize: 16,
@@ -180,14 +185,14 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('What’s new',
+                              DynText(t.whatsNewLabel, // "What’s new"
                                   style: GoogleFonts.inter(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                     color: CustomColor.black,
                                   )),
                               const SizedBox(height: 8),
-                              Text(
+                              DynText(
                                 _upgrader.releaseNotes!,
                                 style: GoogleFonts.inter(
                                   fontSize: 13,
@@ -202,19 +207,18 @@ class _UpdateAppScreenState extends State<UpdateAppScreen> {
 
                       // Update button
                       PrimaryButtonWidget(
-                          onPressed: () async {
-                            await _upgrader.sendUserToAppStore();
-                          },
-                          buttonText: "Update now"),
+                        onPressed: () async {
+                          await _upgrader.sendUserToAppStore();
+                        },
+                        buttonText: t.updateNowButton, // "Update now"
+                      ),
 
-                      // const SizedBox(height: 8),
-
-                      // // Store link fallback (visible if Upgrader couldn't resolve)
+                      // Fallback link (optional)
                       // if ((_upgrader.currentAppStoreListingURL ?? '').isEmpty)
                       //   TextButton(
                       //     onPressed: () {},
-                      //     child: Text(
-                      //       'Can’t open the store?',
+                      //     child: DynText(
+                      //       t.cantOpenStoreLink,
                       //       style: GoogleFonts.inter(
                       //         fontSize: 13,
                       //         color: const Color(0xFF5C5C5C),
