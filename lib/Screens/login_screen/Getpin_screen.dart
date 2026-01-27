@@ -30,6 +30,7 @@ import '../../utils/strings.dart';
 import '../../widgets/success/success_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 import '../dashboard/bloc/dashboard_bloc.dart';
+import '../dashboard/terms_and_con_screen.dart';
 
 class GetpinScreen extends StatefulWidget {
   const GetpinScreen({super.key});
@@ -241,16 +242,29 @@ class _GetpinScreenState extends State<GetpinScreen> {
                     state.userGetPinModel!.hideshocloudmine!;
                 User.moduleinvestment =
                     state.userGetPinModel!.moduleinvestment!;
-                var username =  state.userGetPinModel!.uname!;
+                User.termsAndCon = state.userGetPinModel!.termsAndCon!;
+                String termsAndConPdf = state.userGetPinModel!.termsAndConPdf!;
+                var username = state.userGetPinModel!.uname!;
                 UserDataManager().setUserNameSave(username);
+                UserDataManager().setTermsAndConSave(termsAndConPdf);
 
                 debugPrint(
                     "------------------------------------testing ap-------------------");
                 // debugPrint(_userstates.user.toString());
                 debugPrint(
                     "------------------------------------testing ap-------------------");
-                Navigator.pushNamedAndRemoveUntil(
-                    context, 'dashboard', (route) => false);
+
+                if (User.termsAndCon == 1) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => TermsAndConScreen(pdfUrl: termsAndConPdf),
+                    ),
+                  );
+                } else {
+                  Navigator.pushNamedAndRemoveUntil(
+                      context, 'dashboard', (route) => false);
+                }
               } else if (state.userGetPinModel?.status == 0) {
                 // UserDataManager().saveToken(state.userGetPinModel!.token!);
                 CustomToast.showError(

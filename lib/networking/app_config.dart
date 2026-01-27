@@ -444,4 +444,17 @@ class AppConfig {
   static const String updateNotificationStatus = 'iban_updateNotificationStatus';
 
 
+  //terms and con
+  static const String termsAndCon = 'sdkkyc_updatetc';
+
+  //notification
+  static const String notificationApi = 'iban_getNotification';
+
+  //card design list
+  static const String cardDesignListApi = 'trcard_cardDesign';
+  static const String cardDesignOrderApi = 'trcard_orderCard';
+
+
+
+
 }

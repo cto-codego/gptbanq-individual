@@ -14,9 +14,7 @@ import '../../../../cutom_weidget/cutom_progress_bar.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../utils/user_data_manager.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/custom_dialog_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../Profile_screen/bloc/profile_bloc.dart';
 
 class LoginFaceVerificationScreen extends StatefulWidget {
   final String profileImage;

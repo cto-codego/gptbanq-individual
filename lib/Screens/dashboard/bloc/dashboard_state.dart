@@ -58,15 +58,18 @@ class DashboardState {
 
   //card section
   final CardIbanGetCustomAccountsModel? cardIbanGetCustomAccountsModel;
-  WalletTransferIbanListModel? walletTransferIbanListModel;
+  final WalletTransferIbanListModel? walletTransferIbanListModel;
 
   final NoResponseModel? noResponseModel;
 
   final CardLimitTypeModel? cardLimitTypeModel;
   final CardLimitDefaultTypeModel? cardLimitDefaultTypeModel;
   final DeleteCardLimitModel? deleteCardLimitModel;
+  final NotificationModel? notificationModel;
+  final CardDesignListModel? cardDesignListModel;
+  final CardDesignOrderModel? cardDesignOrderModel;
 
-  DashboardState({
+  const DashboardState({
     this.isloading,
     this.ibanlistModel,
     this.updateModel,
@@ -122,6 +125,9 @@ class DashboardState {
     this.cardLimitTypeModel,
     this.cardLimitDefaultTypeModel,
     this.deleteCardLimitModel,
+    this.notificationModel,
+    this.cardDesignListModel,
+    this.cardDesignOrderModel,
   });
 
   factory DashboardState.init() {
@@ -377,6 +383,11 @@ class DashboardState {
         ],
       ),
       deleteCardLimitModel: DeleteCardLimitModel(status: 222, message: ""),
+      notificationModel:
+          NotificationModel(status: 222, message: "", notifications: []),
+      cardDesignListModel:
+          CardDesignListModel(status: 222, message: "", cardDesignList: []),
+      cardDesignOrderModel: CardDesignOrderModel(status: 222, message: ""),
     );
   }
 
@@ -437,6 +448,9 @@ class DashboardState {
     CardLimitTypeModel? cardLimitTypeModel,
     CardLimitDefaultTypeModel? cardLimitDefaultTypeModel,
     DeleteCardLimitModel? deleteCardLimitModel,
+    NotificationModel? notificationModel,
+    CardDesignListModel? cardDesignListModel,
+    CardDesignOrderModel? cardDesignOrderModel,
   }) {
     return DashboardState(
       isloading: isloading,
@@ -515,6 +529,9 @@ class DashboardState {
       cardLimitDefaultTypeModel:
           cardLimitDefaultTypeModel ?? this.cardLimitDefaultTypeModel,
       deleteCardLimitModel: deleteCardLimitModel ?? this.deleteCardLimitModel,
+      notificationModel: notificationModel ?? this.notificationModel,
+      cardDesignListModel: cardDesignListModel ?? this.cardDesignListModel,
+      cardDesignOrderModel: cardDesignOrderModel ?? this.cardDesignOrderModel,
     );
   }
 }

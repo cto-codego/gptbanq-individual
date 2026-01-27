@@ -846,6 +846,17 @@ class UserDataManager {
     return username;
   }
 
+  void setTermsAndConSave(String termsAndCon) async {
+    SecureSt().getInstance().write(key: 'termsAndCon', value: termsAndCon);
+  }
+
+  Future<String> getTermsAndConData() async {
+    String termsAndCon =
+        await SecureSt().getInstance().read(key: 'termsAndCon') ?? '';
+    return termsAndCon;
+  }
+
+
 
   Future<void> clearUserSessionData() async {
     final storage = SecureSt().getInstance();

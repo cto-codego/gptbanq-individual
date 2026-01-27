@@ -50,6 +50,7 @@ class User {
   static int isCardEu = 0;
   static int updateDocStatus = 0;
   static int cryptoIsMemoShow = 0;
+  static int termsAndCon = 0;
 
 
   static String EuroBlamce = '';
