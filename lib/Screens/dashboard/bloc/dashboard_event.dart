@@ -360,8 +360,3 @@ class CardDesignListEvent extends DashboardEvent {
   CardDesignListEvent();
 }
 
-class CardDesignOrderEvent extends DashboardEvent {
-  String cardDesignOrderId;
-
-  CardDesignOrderEvent({required this.cardDesignOrderId});
-}

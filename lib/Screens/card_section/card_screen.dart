@@ -592,7 +592,7 @@ class _CardDesignSelectBottomSheetState
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                         itemCount: designs.length,
                         gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 12,
@@ -632,8 +632,8 @@ class _CardDesignSelectBottomSheetState
                                         fit: BoxFit.cover,
                                         errorBuilder: (_, __, ___) {
                                           return Container(
-                                            color:
-                                            CustomColor.selectContainerColor,
+                                            color: CustomColor
+                                                .selectContainerColor,
                                             alignment: Alignment.center,
                                             child: Icon(
                                               Icons.credit_card,
@@ -647,11 +647,11 @@ class _CardDesignSelectBottomSheetState
                                             (context, child, progress) {
                                           if (progress == null) return child;
                                           return Container(
-                                            color:
-                                            CustomColor.selectContainerColor,
+                                            color: CustomColor
+                                                .selectContainerColor,
                                             alignment: Alignment.center,
                                             child:
-                                            const MainLogoWidget(width: 34),
+                                                const MainLogoWidget(width: 34),
                                           );
                                         },
                                       ),
@@ -661,10 +661,10 @@ class _CardDesignSelectBottomSheetState
                                     Positioned.fill(
                                       child: AnimatedContainer(
                                         duration:
-                                        const Duration(milliseconds: 180),
+                                            const Duration(milliseconds: 180),
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                          BorderRadius.circular(14),
+                                              BorderRadius.circular(14),
                                           border: Border.all(
                                             color: isSelected
                                                 ? Colors.green
@@ -681,7 +681,7 @@ class _CardDesignSelectBottomSheetState
                                       right: 10,
                                       child: AnimatedScale(
                                         duration:
-                                        const Duration(milliseconds: 150),
+                                            const Duration(milliseconds: 150),
                                         scale: isSelected ? 1 : 0,
                                         child: Container(
                                           padding: const EdgeInsets.all(6),
@@ -713,12 +713,24 @@ class _CardDesignSelectBottomSheetState
                         onPressed: selectedDesignId == null
                             ? null
                             : () {
-                          _cardBloc.add(
-                            CardDesignOrderEvent(
-                              cardDesignOrderId: selectedDesignId!,
-                            ),
-                          );
-                        },
+                                // _cardBloc.add(
+                                //   CardDesignOrderEvent(
+                                //     cardDesignOrderId: selectedDesignId!,
+                                //   ),
+                                // );
+
+                                UserDataManager()
+                                    .cardDesignOrderId(selectedDesignId!);
+
+                                showModalBottomSheet(
+                                  useSafeArea: true,
+                                  context: context,
+                                  elevation: 5,
+                                  builder: (context) {
+                                    return const BottomSheetContent();
+                                  },
+                                );
+                              },
                         buttonText: "Continue",
                       ),
                     ),
@@ -732,7 +744,6 @@ class _CardDesignSelectBottomSheetState
     );
   }
 }
-
 
 class BottomSheetContent extends StatefulWidget {
   const BottomSheetContent({super.key});
@@ -1598,6 +1609,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
         }
 
         if (state.cardOrderConfirmModel?.status == 1) {
+          CustomToast.showSuccess(context, "Hey!", state.cardOrderConfirmModel!.message!);
           Navigator.pushNamedAndRemoveUntil(
               context, 'cardScreen', (route) => false);
         }

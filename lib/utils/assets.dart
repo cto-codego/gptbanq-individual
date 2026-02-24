@@ -8,6 +8,9 @@ class StaticAssets {
   //splash screen
   static const String splashBg = 'assets/gifs/splash.gif';
 
+  // static const String splashBg = 'assets/splash/splash-screen.png';
+
+
   //icons
   static const String fingerprint = 'assets/svg/Fingerprint.svg';
   static const String arrowNarrowLeft = 'assets/svg/arrow-narrow-left.svg';

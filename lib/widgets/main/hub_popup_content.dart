@@ -127,6 +127,13 @@ class _HubPopupContentState extends State<HubPopupContent>
         onTap: () => Navigator.pushNamedAndRemoveUntil(
             context, 'profileScreen', (r) => false),
       ),
+      _MenuItem(
+        title: "Support ticket",
+        iconPath: StaticAssets.supportTicketIcon,
+        visible: (User.supportTicket == 1) || kDebugMode,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'userTicketCheckScreen', (r) => false),
+      ),
     ].where((m) => m.visible).toList();
 
     return SlideTransition(

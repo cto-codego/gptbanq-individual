@@ -32,6 +32,7 @@ class UserGetPinModel {
   int? moduleinvestment;
   int? hideshocloudmine;
   int? termsAndCon;
+  int? supportTicket;
   String? termsAndConPdf;
 
   UserGetPinModel({
@@ -57,6 +58,7 @@ class UserGetPinModel {
     this.tcCrypto,
     this.termsAndCon,
     this.termsAndConPdf,
+    this.supportTicket,
   });
 
   factory UserGetPinModel.fromJson(Map<String, dynamic> json) =>
@@ -83,6 +85,7 @@ class UserGetPinModel {
         hideshocloudmine: json["hideshocloudmine"],
         termsAndCon: json["termsAndCon"],
         termsAndConPdf: json["termsAndConPdf"],
+        supportTicket: json["support_ticket"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -108,5 +111,6 @@ class UserGetPinModel {
         "hideshocloudmine": hideshocloudmine,
         "termsAndCon": termsAndCon,
         "termsAndConPdf": termsAndConPdf,
+        "support_ticket": supportTicket,
       };
 }

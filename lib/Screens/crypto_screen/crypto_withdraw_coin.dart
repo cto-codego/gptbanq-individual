@@ -109,7 +109,7 @@ class _DepositScreenState extends State<SendCoinScreen> {
                 child: Container(
                   alignment: Alignment.topCenter,
                   margin:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   child: ListView(
                     children: [
                       Padding(
@@ -155,19 +155,19 @@ class _DepositScreenState extends State<SendCoinScreen> {
                                 widget.coinimage.isEmpty
                                     ? const SizedBox.shrink()
                                     : Container(
-                                  width: 48,
-                                  height: 48,
-                                  margin:
-                                  const EdgeInsets.only(right: 10),
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    image: DecorationImage(
-                                      image:
-                                      NetworkImage(widget.coinimage),
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                ),
+                                        width: 48,
+                                        height: 48,
+                                        margin:
+                                            const EdgeInsets.only(right: 10),
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          image: DecorationImage(
+                                            image:
+                                                NetworkImage(widget.coinimage),
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                      ),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -220,64 +220,64 @@ class _DepositScreenState extends State<SendCoinScreen> {
                         width: MediaQuery.of(context).size.width,
                         child: networks.isEmpty
                             ? Padding(
-                          padding:
-                          const EdgeInsets.symmetric(vertical: 12),
-                          child: Text(
-                            'No networks available',
-                            style: GoogleFonts.inter(
-                              color: CustomColor.inputFieldTitleTextColor,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        )
-                            : Wrap(
-                          direction: Axis.horizontal,
-                          children: [
-                            for (int i = 0; i < networks.length; i++)
-                              InkWell(
-                                onTap: () {
-                                  setState(() => network = i);
-                                },
-                                child: Container(
-                                  width: 100,
-                                  height: 45,
-                                  alignment: Alignment.center,
-                                  margin: const EdgeInsets.symmetric(
-                                      horizontal: 7, vertical: 10),
-                                  decoration: BoxDecoration(
-                                    borderRadius:
-                                    BorderRadius.circular(10),
-                                    color: network == i
-                                        ? CustomColor.blue
-                                        : CustomColor.whiteColor,
-                                    border: Border.all(
-                                      color: network == i
-                                          ? CustomColor.blueBorder
-                                          : CustomColor.whiteColor,
-                                    ),
-                                    boxShadow: const [
-                                      BoxShadow(
-                                        color: Color(0x0D000000),
-                                        offset: Offset(0, 2),
-                                        blurRadius: 4,
-                                      ),
-                                    ],
-                                  ),
-                                  child: Text(
-                                    '${networks[i].network}',
-                                    style: GoogleFonts.inter(
-                                      color: network == i
-                                          ? CustomColor.whiteColor
-                                          : CustomColor.black,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400,
-                                    ),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 12),
+                                child: Text(
+                                  'No networks available',
+                                  style: GoogleFonts.inter(
+                                    color: CustomColor.inputFieldTitleTextColor,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
                                   ),
                                 ),
+                              )
+                            : Wrap(
+                                direction: Axis.horizontal,
+                                children: [
+                                  for (int i = 0; i < networks.length; i++)
+                                    InkWell(
+                                      onTap: () {
+                                        setState(() => network = i);
+                                      },
+                                      child: Container(
+                                        width: 100,
+                                        height: 45,
+                                        alignment: Alignment.center,
+                                        margin: const EdgeInsets.symmetric(
+                                            horizontal: 7, vertical: 10),
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          color: network == i
+                                              ? CustomColor.blue
+                                              : CustomColor.whiteColor,
+                                          border: Border.all(
+                                            color: network == i
+                                                ? CustomColor.blueBorder
+                                                : CustomColor.whiteColor,
+                                          ),
+                                          boxShadow: const [
+                                            BoxShadow(
+                                              color: Color(0x0D000000),
+                                              offset: Offset(0, 2),
+                                              blurRadius: 4,
+                                            ),
+                                          ],
+                                        ),
+                                        child: Text(
+                                          '${networks[i].network}',
+                                          style: GoogleFonts.inter(
+                                            color: network == i
+                                                ? CustomColor.whiteColor
+                                                : CustomColor.black,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
                               ),
-                          ],
-                        ),
                       ),
                       Form(
                         key: _formKey,
@@ -350,7 +350,7 @@ class _DepositScreenState extends State<SendCoinScreen> {
                                 child: InkWell(
                                   onTap: () async {
                                     final scanned =
-                                    await Navigator.push<String>(
+                                        await Navigator.push<String>(
                                       context,
                                       MaterialPageRoute(
                                         builder: (_) => const _QrScanScreen(),
@@ -400,23 +400,23 @@ class _DepositScreenState extends State<SendCoinScreen> {
                       PrimaryButtonWidget(
                         onPressed: active
                             ? () {
-                          if (_formKey.currentState?.validate() ??
-                              false) {
-                            setState(() => active = false);
+                                if (_formKey.currentState?.validate() ??
+                                    false) {
+                                  setState(() => active = false);
 
-                            _cryptoBloc.add(
-                              SendCoinEvent(
-                                address: _address.text,
-                                amount: _amount.text,
-                                memo: _memoController.text,
-                                currencyId: widget.symbol,
-                                network: networks.isNotEmpty
-                                    ? networks[network].network
-                                    : "",
-                              ),
-                            );
-                          }
-                        }
+                                  _cryptoBloc.add(
+                                    SendCoinEvent(
+                                      address: _address.text,
+                                      amount: _amount.text,
+                                      memo: _memoController.text,
+                                      currencyId: widget.symbol,
+                                      network: networks.isNotEmpty
+                                          ? networks[network].network
+                                          : "",
+                                    ),
+                                  );
+                                }
+                              }
                             : null,
                         buttonText: 'Send',
                       ),
@@ -573,7 +573,7 @@ class _QrScanScreenState extends State<_QrScanScreen>
               child: Center(
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.55),
                     borderRadius: BorderRadius.circular(24),
@@ -642,7 +642,7 @@ class _ScannerOverlayPainter extends CustomPainter {
       );
 
     final overlayPath =
-    Path.combine(PathOperation.difference, backgroundPath, cutOutPath);
+        Path.combine(PathOperation.difference, backgroundPath, cutOutPath);
     canvas.drawPath(overlayPath, overlayPaint);
 
     final cornerPaint = Paint()

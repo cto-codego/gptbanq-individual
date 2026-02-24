@@ -466,6 +466,16 @@ class UserDataManager {
     return cardId;
   }
 
+  void cardDesignOrderId(String cardId) async {
+    SecureSt().getInstance().write(key: 'cardDesignOrderId', value: cardId);
+  }
+
+  Future<String> getCArdDesignOrderId() async {
+    String cardId =
+        await SecureSt().getInstance().read(key: 'cardDesignOrderId') ?? '';
+    return cardId;
+  }
+
   void cardDailyLimitSave(String dailyLimit) async {
     SecureSt().getInstance().write(key: 'dailyLimit', value: dailyLimit);
   }
@@ -695,7 +705,6 @@ class UserDataManager {
     return statusMessage;
   }
 
-
   void statusTitleSave(String statusTitle) async {
     SecureSt().getInstance().write(key: 'statusTitle', value: statusTitle);
   }
@@ -802,7 +811,6 @@ class UserDataManager {
     await SecureSt().getInstance().delete(key: 'depositButton');
   }
 
-
   void userDeviceInfoSave(String image) async {
     SecureSt().getInstance().write(key: 'userDeviceInfo', value: image);
   }
@@ -813,26 +821,22 @@ class UserDataManager {
     return userImage;
   }
 
-
   //location data
   void setLongDataSave(String long) async {
     SecureSt().getInstance().write(key: 'long', value: long);
   }
 
   Future<String> getLongData() async {
-    String data =
-        await SecureSt().getInstance().read(key: 'long') ?? '';
+    String data = await SecureSt().getInstance().read(key: 'long') ?? '';
     return data;
   }
-
 
   void setLetDataSave(String let) async {
     SecureSt().getInstance().write(key: 'let', value: let);
   }
 
   Future<String> getLetData() async {
-    String data =
-        await SecureSt().getInstance().read(key: 'let') ?? '';
+    String data = await SecureSt().getInstance().read(key: 'let') ?? '';
     return data;
   }
 
@@ -856,7 +860,56 @@ class UserDataManager {
     return termsAndCon;
   }
 
+  //create ticket section
 
+  void userTicketTokenSave(String token) async {
+    SecureSt().getInstance().write(key: 'ticketToken', value: token);
+  }
+
+  Future<String> getUserTicketToken() async {
+    String token =
+        await SecureSt().getInstance().read(key: 'ticketToken') ?? '';
+    return token;
+  }
+
+  void tenantSave(String tenant) async {
+    SecureSt().getInstance().write(key: 'tenant', value: tenant);
+  }
+
+  Future<String> getTenant() async {
+    String tenant = await SecureSt().getInstance().read(key: 'tenant') ?? '';
+    return tenant;
+  }
+
+  void ticketApiUrlSave(String ticketApiUrl) async {
+    SecureSt().getInstance().write(key: 'ticketApiUrl', value: ticketApiUrl);
+  }
+
+  Future<String> getTicketApiUrl() async {
+    String ticketApiUrl =
+        await SecureSt().getInstance().read(key: 'ticketApiUrl') ?? '';
+    return ticketApiUrl;
+  }
+
+  Future<void> userMetaDataSave(String metaData) async {
+    SecureSt().getInstance().write(key: 'metaData', value: metaData);
+  }
+
+  Future<String> getUserMetaData() async {
+    String metaData =
+        await SecureSt().getInstance().read(key: 'metaData') ?? '';
+    return metaData;
+  }
+
+  Future<void> userTicketIdSave(String ticketId) async {
+    SecureSt().getInstance().write(key: 'ticketId', value: ticketId);
+  }
+
+  Future<String> getUserTicketId() async {
+    String ticketId =
+        await SecureSt().getInstance().read(key: 'ticketId') ?? '';
+    return ticketId;
+  }
 
   Future<void> clearUserSessionData() async {
     final storage = SecureSt().getInstance();
@@ -867,6 +920,7 @@ class UserDataManager {
       ConstantStrings.MOBILE_NUMBER_KEY,
       ConstantStrings.PINK_KEY,
       'chatid',
+      'ticketToken',
       'fixedImei',
       'username',
       'long',

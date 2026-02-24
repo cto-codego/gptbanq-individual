@@ -164,7 +164,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 child: imageUrl == null
                     ? Icon(Icons.person,
-                    size: 48, color: CustomColor.black.withOpacity(0.3))
+                        size: 48, color: CustomColor.black.withOpacity(0.3))
                     : null,
               ),
               Positioned(
@@ -607,11 +607,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               // NEW: Support Ticket (kept commented exactly as provided)
               // CustomActionButton(
-              //   icon: StaticAssets.supportTicketIcon,
-              //   label: 'Support Ticket',
-              //   onTap: () => Navigator.pushNamedAndRemoveUntil(
-              //       context, 'supportTicketDashboardScreen', (route) => true),
+              //   icon: StaticAssets.supportTicketIcon, // keep your icon
+              //   label: 'Support Tickets',
+              //   onTap: () => Navigator.push(
+              //     context,
+              //     PageTransition(
+              //       child: const OpenTicketListScreen(),
+              //       type: PageTransitionType.rightToLeft,
+              //       alignment: Alignment.center,
+              //       duration: const Duration(milliseconds: 300),
+              //       reverseDuration: const Duration(milliseconds: 200),
+              //     ),
+              //   ),
               // ),
+
               // Divider(color: CustomColor.black.withValues(alpha: 0.2)),
 
               CustomActionButton(
@@ -783,14 +792,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               context,
                               'EUR',
                               profile.paywith == '0',
-                                  () => _updatePayWith(context, 0),
+                              () => _updatePayWith(context, 0),
                             ),
                             const SizedBox(width: 4),
                             _buildPayWithButton(
                               context,
                               Strings.coinName,
                               profile.paywith == '1',
-                                  () => _updatePayWith(context, 1),
+                              () => _updatePayWith(context, 1),
                             ),
                           ],
                         ),
@@ -806,11 +815,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildPayWithButton(
-      BuildContext context,
-      String text,
-      bool isSelected,
-      VoidCallback onTap,
-      ) {
+    BuildContext context,
+    String text,
+    bool isSelected,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
       child: Padding(

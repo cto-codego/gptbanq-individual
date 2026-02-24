@@ -954,7 +954,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                                       onCloseNotification: (notifId) {
                                         _dashboardBloc.add(
                                           UpdateNotificationEvent(
-                                              notificationId: notifId.toString()),
+                                              notificationId:
+                                                  notifId.toString()),
                                         );
                                       },
                                       btnOkOnPressed: () {
@@ -991,7 +992,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                                       onTap: () {},
                                     ),
                                   if (dm?.ticketopen == 1)
-                                    TicketBanner(label: dm?.ticketopenlabel),
+                                    TicketBanner(
+                                        label: dm?.ticketopenlabel ??
+                                            "Support ticket"),
                                   if ((dm?.ticketopen ?? 0) == 0 &&
                                           User.hidecdg == 0 ||
                                       kDebugMode)

@@ -6,6 +6,8 @@ import 'package:gptbanq/Screens/Sign_up_screens/kyc/face_verify/face_proof_scree
 import 'package:gptbanq/Screens/currency_convert_screen/currency_exchange_dashboard_screen.dart';
 import 'package:gptbanq/Screens/investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
 import 'package:gptbanq/Screens/investment/investment_screen.dart';
+import 'package:gptbanq/Screens/support_ticket/user_ticket/open_ticket_list_screen.dart';
+import 'package:gptbanq/Screens/support_ticket/user_ticket/user_ticket_check_screen.dart';
 import 'package:gptbanq/Screens/transfer_screen/dynamic_add_binficary.dart';
 import 'package:gptbanq/Screens/update_doc_section/update_doc_screen.dart';
 
@@ -13,7 +15,6 @@ import '../Screens/Splash_screen/loader_screen.dart';
 import '../Screens/card_section/card_change_pin_screen.dart';
 import '../Screens/dashboard/dashboard_screen.dart';
 import '../Screens/dashboard/create_iban_screen.dart';
-import '../Screens/dashboard/iban_kyc_screen.dart';
 import '../Screens/dashboard/transaction_screen.dart';
 import '../Screens/Profile_screen/source_of_wealth_screen.dart';
 import 'package:gptbanq/Screens/Sign_up_screens/Setpin_screen.dart';
@@ -644,6 +645,22 @@ Route generatroutecustomRoute(
     case 'supportTicketDashboardScreen':
       return PageTransition(
         child: SupportTicketDashboardScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+      case 'openTicketListScreen':
+      return PageTransition(
+        child: OpenTicketListScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+      case 'userTicketCheckScreen':
+      return PageTransition(
+        child: UserTicketCheckScreen(),
         type: PageTransitionType.rightToLeft,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),

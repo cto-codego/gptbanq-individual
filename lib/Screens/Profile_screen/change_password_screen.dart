@@ -9,9 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-import '../../utils/assets.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/password_input_field_with_title_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 

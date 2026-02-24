@@ -360,9 +360,11 @@ class AppConfig {
   static const String userLoginAccount = 'sdkkyc_login';
 
   static const String userLoginVerify = 'sdkkyc_verifylogin';
+
   // static const String userLoginVerify = 'sdkkyc_verifyloginbio'; //for test
   static const String userLoginFaceBiometric = 'sdkkyc_facebiometric';
-  static const String userForgotPassFaceBiometric = 'sdkkyc_forgot_facebiometric';
+  static const String userForgotPassFaceBiometric =
+      'sdkkyc_forgot_facebiometric';
 
   static const String userLoginBiometric = 'sdkkyc_updateBioStatus';
   static const String userKycCheckStatus = 'sdkkyc_checkKycstatus';
@@ -439,10 +441,9 @@ class AppConfig {
   static const String deiceInfo = 'device_info';
   static const String userCurrentLocation = 'sendLocation';
 
-
   //notification
-  static const String updateNotificationStatus = 'iban_updateNotificationStatus';
-
+  static const String updateNotificationStatus =
+      'iban_updateNotificationStatus';
 
   //terms and con
   static const String termsAndCon = 'sdkkyc_updatetc';
@@ -452,9 +453,16 @@ class AppConfig {
 
   //card design list
   static const String cardDesignListApi = 'trcard_cardDesign';
-  static const String cardDesignOrderApi = 'trcard_orderCard';
 
+  // static const String cardDesignOrderApi = 'trcard_orderCard';
 
-
-
+  //ticket section
+  static const String userGetTicketTokenApi = 'iban_getTicketAuthtoken';
+  static const String getUserMetaDataApi = 'iban_getMetadata';
+  static const String ticketCategoriesApi = 'tickets/categories';
+  static const String createTicketApi = 'tickets';
+  static const String ticketListApi = 'tickets/my';
+  static const String ticketDetailsApi = 'tickets';
+  static const String ticketMessageList = 'tickets';
+  static const String ticketSendMessageApi = "tickets";
 }
