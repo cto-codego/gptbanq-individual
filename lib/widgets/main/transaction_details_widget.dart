@@ -29,25 +29,25 @@ class TransactionDetailsWidget extends StatelessWidget {
       required this.status,
       required this.onTap});
 
-  String trxDataMode;
-  String amount;
-  String beneficiaryName;
-  String beneficiaryCurrency;
-  String transactionDate;
-  String fee;
-  String status;
-  String accountHolder;
-  String reference;
-  String label;
-  String currency;
-  String beforeBalance;
-  String afterBalance;
-  String receiverIban;
-  String receiverBic;
-  String transactionType;
-  String paymentMode;
-  String transactionId;
-  VoidCallback onTap;
+  final String trxDataMode;
+  final String amount;
+  final String beneficiaryName;
+  final String beneficiaryCurrency;
+  final String transactionDate;
+  final String fee;
+  final String status;
+  final String accountHolder;
+  final String reference;
+  final String label;
+  final String currency;
+  final String beforeBalance;
+  final String afterBalance;
+  final String receiverIban;
+  final String receiverBic;
+  final String transactionType;
+  final String paymentMode;
+  final String transactionId;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -349,10 +349,10 @@ class TransactionSmallContainerWidget extends StatelessWidget {
 class TransactionTextRowWidget extends StatelessWidget {
   final String label;
   final String value;
-  VoidCallback? onTap;
-  Color valueColor;
+  final VoidCallback? onTap;
+  final Color valueColor;
 
-  TransactionTextRowWidget({
+  const TransactionTextRowWidget({
     super.key,
     required this.label,
     required this.value,

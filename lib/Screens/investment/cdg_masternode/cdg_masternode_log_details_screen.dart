@@ -12,7 +12,7 @@ import '../../../widgets/toast/custom_toast.dart';
 class CdgMasternodeLogDetailsScreen extends StatefulWidget {
   CdgMasternodeLogDetailsScreen({super.key, this.orderId});
 
-  String? orderId;
+  final String? orderId;
 
   @override
   State<CdgMasternodeLogDetailsScreen> createState() =>
@@ -277,7 +277,7 @@ class _CdgMasternodeLogDetailsScreenState
                                               color: isDailyRewards
                                                   ? CustomColor.whiteColor
                                                   : Colors.grey
-                                                      .withOpacity(0.6),
+                                                      .withValues(alpha: 0.6),
                                               fontSize: 13,
                                               fontWeight: FontWeight.w400),
                                         ),

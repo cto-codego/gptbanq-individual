@@ -14,8 +14,8 @@ class SecondaryButtonWidget extends StatelessWidget {
   final double elevation;
   final BorderRadiusGeometry borderRadius;
   final TextStyle? textStyle; // Optional text style property
-  Color defaultTextColor; // Default text color property
-  Color? borderColor; // Border color property for customization
+  final Color defaultTextColor; // Default text color property
+  final Color? borderColor; // Border color property for customization
   final double borderWidth; // Property to control border thickness
 
   SecondaryButtonWidget({

@@ -14,8 +14,8 @@ import '../../widgets/toast/custom_toast.dart';
 class ResetPasswordScreen extends StatefulWidget {
   ResetPasswordScreen({super.key, required this.userId, required this.message});
 
-  String userId;
-  String message;
+  final String userId;
+  final String message;
 
   @override
   State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();

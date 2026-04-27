@@ -137,7 +137,7 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
-      barrierColor: Colors.black.withOpacity(0.2),
+      barrierColor: Colors.black.withValues(alpha: 0.2),
       builder: (context) {
         return StatefulBuilder(
           builder: (buildContext, setState) {

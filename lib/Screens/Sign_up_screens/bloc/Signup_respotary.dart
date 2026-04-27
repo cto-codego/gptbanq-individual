@@ -98,7 +98,7 @@ class SignupRespo {
       if (imei.isEmpty) {
         imei = await DeviceIMEI().creatrandom();
       }
-      String? sessionData = await UserDataManager().getUserDeviceInfo();
+      String ipAddress = await GetIPAddress().getIps();
       String? userId = await UserDataManager().getUserId();
       String? token = await UserDataManager().getToken();
 
@@ -107,6 +107,7 @@ class SignupRespo {
         "secretkey": AppConfig.secretKey,
         "whitelablel": AppConfig.whiteLabel,
         "imei": imei,
+        "ipaddress": ipAddress,
         "user_id": userId,
         "token": token,
         "userimage": userImage,
@@ -180,8 +181,7 @@ class SignupRespo {
     if (imei.isEmpty) {
       imei = await DeviceIMEI().creatrandom();
     }
-    String ipAddress = '';
-    ipAddress = await GetIPAddress().getIps();
+    String ipAddress = await GetIPAddress().getIps();
 
     try {
       Map<String, dynamic> bodyData = {
@@ -530,8 +530,6 @@ class SignupRespo {
     if (imei.isEmpty) {
       imei = await DeviceIMEI().creatrandom();
     }
-    String ipAddress = '';
-    ipAddress = await GetIPAddress().getIps();
 
     try {
       Map<String, dynamic> bodyData = {

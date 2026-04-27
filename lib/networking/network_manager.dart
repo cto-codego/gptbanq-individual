@@ -140,6 +140,7 @@ class NetworkManager {
     bool isMedia = false,
     String? customUserAgent,
     bool userBaseUrl2 = false,
+    String? fullUrl,
   }) async {
     setDioOptions();
 
@@ -147,9 +148,9 @@ class NetworkManager {
       dio.options.headers['User-Agent'] = customUserAgent;
     }
 
-    var requestURL = (userBaseUrl2 == false
-        ? AppConfig.baseUrl
-        : AppConfig.subBaseUrl2) + urlEndPoint;
+    var requestURL = fullUrl ??
+      ((userBaseUrl2 == false ? AppConfig.baseUrl : AppConfig.subBaseUrl2) +
+        urlEndPoint);
     debugPrint("Request URL: $requestURL");
 
     if (await ConnectionStatusSingleton.getInstance().isConnectedToInternet()) {

@@ -8,7 +8,7 @@ class CustomIconButtonWidget extends StatelessWidget {
   final VoidCallback onTap;
   final double iconSize;
   final String svgAssetPath;
-   Color? apiColor; // Optional API-provided color
+  final Color? apiColor; // Optional API-provided color
   final Color defaultColor; // Default color
 
    CustomIconButtonWidget({

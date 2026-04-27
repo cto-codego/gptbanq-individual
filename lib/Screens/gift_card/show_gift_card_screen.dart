@@ -123,12 +123,12 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                               Text(
                                 "Current balance",
                                 style: GoogleFonts.inter(
-                                    color: CustomColor.black.withOpacity(0.7),
+                                    color: CustomColor.black.withValues(alpha: 0.7),
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500),
                               ),
                               Text(
-                                "€${state.giftCardDetailsModel!.card!.balance!.toString() ?? ''}",
+                                "€${state.giftCardDetailsModel!.card!.balance!.toString()}",
                                 style: GoogleFonts.inter(
                                     color: Colors.black,
                                     fontSize: 50,
@@ -140,13 +140,10 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                         _detailsWidget(
                             context,
                             state.giftCardDetailsModel!.card!.cardNumber
-                                    .toString() ??
-                                "",
+                                    .toString(),
                             state.giftCardDetailsModel!.card!.expiryDate
-                                    .toString() ??
-                                "",
-                            state.giftCardDetailsModel!.card!.cvv.toString() ??
-                                ""),
+                                    .toString(),
+                            state.giftCardDetailsModel!.card!.cvv.toString()),
                         const SizedBox(height: 10),
                         _transactionTitleWidget(context),
                         Expanded(
@@ -166,7 +163,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                         "No Transactions",
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black
-                                              .withOpacity(0.6),
+                                              .withValues(alpha: 0.6),
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
                                         ),
@@ -194,7 +191,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                           backgroundColor:
                                               CustomColor.whiteColor,
                                           barrierColor:
-                                              Colors.black.withOpacity(0.2),
+                                              Colors.black.withValues(alpha: 0.2),
                                           builder: (context) {
                                             return Container(
                                               height: MediaQuery.of(context)
@@ -228,7 +225,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                                   ),
                                                   Center(
                                                     child: Text(
-                                                      "€${state.giftCardDetailsModel!.card!.trx![index].amount.toString() ?? ''}",
+                                                      "€${state.giftCardDetailsModel!.card!.trx![index].amount.toString()}",
                                                       style: GoogleFonts.inter(
                                                           color: Colors.black,
                                                           fontSize: 50,
@@ -897,7 +894,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                                                       .black),
                                                         ),
                                                         Text(
-                                                          "Date: ${state.giftCardDetailsModel!.card!.trx![index].transactionDate.toString() ?? ""}",
+                                                          "Date: ${state.giftCardDetailsModel!.card!.trx![index].transactionDate.toString()}",
                                                           style: GoogleFonts.inter(
                                                               fontSize: 12,
                                                               fontWeight:
@@ -958,7 +955,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                                   CrossAxisAlignment.end,
                                               children: [
                                                 Text(
-                                                  "${state.giftCardDetailsModel!.card!.trx![index].symbol.toString() ?? ""}${state.giftCardDetailsModel!.card!.trx![index].amount.toString() ?? ""}",
+                                                  "${state.giftCardDetailsModel!.card!.trx![index].symbol.toString()}${state.giftCardDetailsModel!.card!.trx![index].amount.toString()}",
                                                   style: GoogleFonts.inter(
                                                       fontSize: 15,
                                                       fontWeight:
@@ -979,8 +976,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                                           .card!
                                                           .trx![index]
                                                           .type
-                                                          .toString() ??
-                                                      "",
+                                                          .toString(),
                                                   style: GoogleFonts.inter(
                                                       fontSize: 15,
                                                       fontWeight:
@@ -1052,7 +1048,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                   context: context,
                   isScrollControlled: true,
                   backgroundColor: CustomColor.whiteColor,
-                  barrierColor: Colors.black.withOpacity(0.2),
+                  barrierColor: Colors.black.withValues(alpha: 0.2),
                   builder: (context) {
                     return Container(
                       height: MediaQuery.of(context).size.height * 0.5,
@@ -1236,7 +1232,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                   context: context,
                   isScrollControlled: true,
                   backgroundColor: CustomColor.whiteColor,
-                  barrierColor: Colors.black.withOpacity(0.2),
+                  barrierColor: Colors.black.withValues(alpha: 0.2),
                   builder: (context) {
                     return Container(
                       height: MediaQuery.of(context).size.height * 0.8,
@@ -1360,7 +1356,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                     descTextStyle: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: CustomColor.black.withOpacity(0.7)),
+                        color: CustomColor.black.withValues(alpha: 0.7)),
                     btnCancelColor: CustomColor.green,
                     dialogBackgroundColor: Colors.white,
                     animType: AnimType.scale,

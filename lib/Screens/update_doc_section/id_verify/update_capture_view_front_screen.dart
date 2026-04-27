@@ -4,7 +4,6 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../utils/input_fields/custom_color.dart';
 import '../../Sign_up_screens/kyc/captuer/capture_controller.dart';
 import '../image_preview/update_front_preview_screen.dart';
 

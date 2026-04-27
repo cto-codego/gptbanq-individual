@@ -6,20 +6,20 @@ class SupportTicketEvent {}
 class SupportTicketListEvent extends SupportTicketEvent {}
 
 class SupportTicketChatEvent extends SupportTicketEvent {
-  String tId;
+  final String tId;
 
   SupportTicketChatEvent({required this.tId});
 }
 
 class SupportTicketChatDetailsEvent extends SupportTicketEvent {
-  String tId;
+  final String tId;
 
   SupportTicketChatDetailsEvent({required this.tId});
 }
 
 class SupportTicketUserSendMessageEvent extends SupportTicketEvent {
-  String tId;
-  String message;
+  final String tId;
+  final String message;
 
   SupportTicketUserSendMessageEvent({
     required this.tId,
@@ -28,8 +28,8 @@ class SupportTicketUserSendMessageEvent extends SupportTicketEvent {
 }
 
 class SupportTicketUserSendFileEvent extends SupportTicketEvent {
-  String tId;
-  File file;
+  final String tId;
+  final File file;
 
   SupportTicketUserSendFileEvent({
     required this.tId,
@@ -46,11 +46,11 @@ class UserTicketListEvent extends SupportTicketEvent {}
 class UserMetaDataEvent extends SupportTicketEvent {}
 
 class CreateTicketEvent extends SupportTicketEvent {
-  String subject;
-  String category;
-  String priority;
-  String message;
-  List<File>? files;
+  final String subject;
+  final String category;
+  final String priority;
+  final String message;
+  final List<File>? files;
 
   CreateTicketEvent(
       {required this.subject,
@@ -61,21 +61,21 @@ class CreateTicketEvent extends SupportTicketEvent {
 }
 
 class TicketDetailsEvent extends SupportTicketEvent {
-  String ticketId;
+  final String ticketId;
 
   TicketDetailsEvent({required this.ticketId});
 }
 
 class TicketMessageListEvent extends SupportTicketEvent {
-  String ticketId;
+  final String ticketId;
 
   TicketMessageListEvent({required this.ticketId});
 }
 
 class UserTicketMessageSendEvent extends SupportTicketEvent {
-  String ticketId;
-  String message;
-  List<File>? files;
+  final String ticketId;
+  final String message;
+  final List<File>? files;
 
   UserTicketMessageSendEvent(
       {required this.ticketId, required this.message, this.files});

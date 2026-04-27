@@ -9,7 +9,6 @@ import 'package:gptbanq/Models/card/card_active_model.dart';
 import 'package:gptbanq/Models/card/card_beneficiary_list_model.dart';
 import 'package:gptbanq/Models/card/card_block_unblock_model.dart';
 import 'package:gptbanq/Models/card/card_design_list_model.dart';
-import 'package:gptbanq/Models/card/card_design_order_model.dart';
 import 'package:gptbanq/Models/card/card_details_model.dart';
 import 'package:gptbanq/Models/card/card_iban_get_custom_account_model.dart';
 import 'package:gptbanq/Models/card/card_iban_list_model.dart';
@@ -66,7 +65,6 @@ class DashboardRespotary {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
-      String ibanId = await UserDataManager().getDashboardIban();
 
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
@@ -597,7 +595,8 @@ class DashboardRespotary {
     }
   }
 
-  Future approveTransaction({String? uniqueId, String? completed}) async {
+  Future<TransactionApprovedModel> approveTransaction(
+      {String? uniqueId, String? completed}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -621,11 +620,7 @@ class DashboardRespotary {
 
       debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
-      if (jsonResponse["status"] == 0) {
-        return StatusModel.fromJson(jsonResponse);
-      } else {
-        return TransactionApprovedModel.fromJson(jsonResponse);
-      }
+      return TransactionApprovedModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
       rethrow;
@@ -1581,8 +1576,6 @@ class DashboardRespotary {
     try {
       String userId = await UserDataManager().getUserId();
       String email = await UserDataManager().getUserEmail();
-      String token = await UserDataManager().getToken();
-      String deviceInfo = await UserDataManager().getUserDeviceInfo();
       String longs = await UserDataManager().getLongData();
       String lat = await UserDataManager().getLetData();
       String userName = await UserDataManager().getUserNameData();
@@ -2823,7 +2816,6 @@ class DashboardRespotary {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
-      String type = await UserDataManager().getCard();
 
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,

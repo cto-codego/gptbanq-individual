@@ -12,7 +12,7 @@ class AmountInputField extends StatelessWidget {
   final String currencySymbol;
   final bool autofocus;
   final bool readOnly;
-  void Function(String)? onChanged;
+  final void Function(String)? onChanged;
 
    AmountInputField({
     super.key,

@@ -371,8 +371,6 @@ class UpdateDocRepo {
 
     String userImage;
     userImage = image;
-    String similarity;
-    similarity = await UserDataManager().getSimilarityData();
     String ipAddress = await GetIPAddress().getIps();
 
     debugPrint(userImage);

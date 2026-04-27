@@ -8,8 +8,8 @@ import '../../Models/iban_list/iban_list.dart';
 class IbanAccountListWidget extends StatelessWidget {
   IbanAccountListWidget({super.key, required this.ibanInfo, required this.onTapChange});
 
-  List<Ibaninfo> ibanInfo;
-  VoidCallback onTapChange;
+  final List<Ibaninfo> ibanInfo;
+  final VoidCallback onTapChange;
 
 
   @override
@@ -79,7 +79,7 @@ class IbanAccountListWidget extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           ListView.builder(
-            itemCount: ibanInfo.length ?? 0,
+            itemCount: ibanInfo.length,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (BuildContext context, int index) {

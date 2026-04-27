@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class CustomCircleButtonWidget extends StatelessWidget {
   final VoidCallback onPressed;
   final String icon;
-  bool? transferButton;
+  final bool? transferButton;
 
   CustomCircleButtonWidget({
     super.key,

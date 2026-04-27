@@ -551,7 +551,7 @@ class _CardDesignSelectBottomSheetState
                         width: 44,
                         height: 5,
                         decoration: BoxDecoration(
-                          color: CustomColor.black.withOpacity(0.12),
+                          color: CustomColor.black.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(99),
                         ),
                       ),
@@ -615,7 +615,7 @@ class _CardDesignSelectBottomSheetState
                                 borderRadius: BorderRadius.circular(14),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: CustomColor.black.withOpacity(0.08),
+                                    color: CustomColor.black.withValues(alpha: 0.08),
                                     blurRadius: 10,
                                     offset: const Offset(0, 6),
                                   ),
@@ -639,7 +639,7 @@ class _CardDesignSelectBottomSheetState
                                               Icons.credit_card,
                                               size: 34,
                                               color: CustomColor.black
-                                                  .withOpacity(0.3),
+                                                  .withValues(alpha: 0.3),
                                             ),
                                           );
                                         },
@@ -861,7 +861,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                           color: isInstant
                                               ? CustomColor.black
                                               : CustomColor.black
-                                                  .withOpacity(0.4),
+                                                  .withValues(alpha: 0.4),
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500),
                                     ),
@@ -891,7 +891,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                       style: GoogleFonts.inter(
                                           color: isInstant
                                               ? CustomColor.black
-                                                  .withOpacity(0.4)
+                                                  .withValues(alpha: 0.4)
                                               : CustomColor.black,
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500),
@@ -938,7 +938,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                   borderRadius: BorderRadius.circular(9),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: CustomColor.black.withOpacity(0.4),
+                                      color: CustomColor.black.withValues(alpha: 0.4),
                                       offset: Offset(0, 2),
                                       blurRadius: 4,
                                       spreadRadius: -2,
@@ -1052,7 +1052,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                   borderRadius: BorderRadius.circular(9),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: CustomColor.black.withOpacity(0.4),
+                                      color: CustomColor.black.withValues(alpha: 0.4),
                                       // Equivalent to #0000000D (rgba(0, 0, 0, 0.05))
                                       offset: Offset(0, 2),
                                       // X: 0, Y: 2
@@ -1237,7 +1237,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                               borderRadius: BorderRadius.circular(9),
                               boxShadow: [
                                 BoxShadow(
-                                  color: CustomColor.black.withOpacity(0.4),
+                                  color: CustomColor.black.withValues(alpha: 0.4),
                                   // Equivalent to #0000000D (rgba(0, 0, 0, 0.05))
                                   offset: Offset(0, 2),
                                   // X: 0, Y: 2
@@ -1329,7 +1329,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                               borderRadius: BorderRadius.circular(9),
                               boxShadow: [
                                 BoxShadow(
-                                  color: CustomColor.black.withOpacity(0.4),
+                                  color: CustomColor.black.withValues(alpha: 0.4),
                                   // Equivalent to #0000000D (rgba(0, 0, 0, 0.05))
                                   offset: Offset(0, 2),
                                   // X: 0, Y: 2
@@ -1683,8 +1683,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                         "${iban.label} (${iban.balance} ${iban.currency})",
                                     value: iban,
                                   );
-                                }).toList() ??
-                                [],
+                                }).toList(),
                             onChanged: (val) {
                               setState(() {
                                 selectedIban =
@@ -1719,7 +1718,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                 Text(
                                   "${state.cardOderDetailsModel!.symbol} $cardFee",
                                   style: GoogleFonts.inter(
-                                    color: CustomColor.black.withOpacity(0.7),
+                                    color: CustomColor.black.withValues(alpha: 0.7),
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -1753,7 +1752,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                     "${state.cardOderDetailsModel!.symbol} $shippingFee",
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w400,
                                     ),
@@ -1781,7 +1780,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                     "${state.cardOderDetailsModel!.symbol} ${totalFee.toString()}",
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w400,
                                     ),
@@ -2007,7 +2006,7 @@ class _TrxConfirmationScreenState extends State<TrxConfirmationScreen> {
                                           'Decline',
                                           style: TextStyle(
                                             color:
-                                                Colors.black.withOpacity(0.7),
+                                                Colors.black.withValues(alpha: 0.7),
                                             fontSize: 16,
                                             decoration:
                                                 TextDecoration.underline,

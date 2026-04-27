@@ -6,7 +6,7 @@ class Taxinput extends StatefulWidget {
   final TextEditingController controller;
   final String label, hint, selectString;
 
-  bool? nationality = true;
+  final bool? nationality;
 
   final String? variable;
 
@@ -74,7 +74,7 @@ class _TaxinputState extends State<Taxinput> {
                 enableDrag: true,
                 isScrollControlled: true,
                 backgroundColor: Colors.transparent,
-                barrierColor: Colors.black.withOpacity(0.7),
+                barrierColor: Colors.black.withValues(alpha: 0.7),
                 useRootNavigator: true,
                 builder: (context) {
                   return StatefulBuilder(builder: (buildContext,

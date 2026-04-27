@@ -82,7 +82,7 @@ class SupportTicketBloc extends Bloc<SupportTicketEvent, SupportTicketState> {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
               await supportTicketRepo.supportTicketSendMessageApi(
-                  tId: event.tId, message: event.message ?? " ");
+                  tId: event.tId, message: event.message);
 
           emit(state.update(isloading: false, statusModel: response));
         } else {
@@ -293,7 +293,7 @@ class SupportTicketBloc extends Bloc<SupportTicketEvent, SupportTicketState> {
       } on ApiException catch (e) {
         debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
         debugPrint(e.toString());
         emit(state.update(isloading: false));

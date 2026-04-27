@@ -116,7 +116,9 @@ class _HubPopupContentState extends State<HubPopupContent>
       _MenuItem(
         title: "Investment",
         iconPath: StaticAssets.mianInvestmentIcon,
-        visible: (User.moduleinvestment == 0) || kDebugMode,
+        // visible: (User.moduleinvestment == 0) || kDebugMode,
+        visible: (User.hidepage == 0) || kDebugMode,
+
         onTap: () => Navigator.pushNamedAndRemoveUntil(
             context, 'investmentMenuScreen', (r) => false),
       ),
@@ -152,7 +154,7 @@ class _HubPopupContentState extends State<HubPopupContent>
                   const BorderRadius.vertical(top: Radius.circular(20)),
               boxShadow: [
                 BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Colors.black.withValues(alpha: 0.06),
                     blurRadius: 24,
                     offset: const Offset(0, -4))
               ],
@@ -221,8 +223,8 @@ class _HubPopupContentState extends State<HubPopupContent>
                           color: CustomColor.primaryColor,
                           boxShadow: [
                             BoxShadow(
-                                color:
-                                    CustomColor.primaryColor.withOpacity(0.35),
+                                color: CustomColor.primaryColor
+                                    .withValues(alpha: 0.35),
                                 blurRadius: 18)
                           ],
                         ),
@@ -313,7 +315,7 @@ class _HubTileState extends State<_HubTile>
                     style: GoogleFonts.inter(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
-                        color: CustomColor.black.withOpacity(0.85),
+                        color: CustomColor.black.withValues(alpha: 0.85),
                         height: 1.2),
                     maxLines: 2,
                   ),
@@ -367,7 +369,7 @@ class _Grabber extends StatelessWidget {
         height: 5,
         margin: const EdgeInsets.only(bottom: 8),
         decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.12),
+            color: Colors.black.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(100)),
       ),
     );
@@ -536,10 +538,9 @@ class TermsNavigator {
         useSafeArea: true,
         context: context,
         isScrollControlled: true,
-        barrierColor: Colors.black.withOpacity(0.25),
+        barrierColor: Colors.black.withValues(alpha: 0.25),
         backgroundColor: Colors.transparent,
         builder: (_) {
-          final screenHeight = MediaQuery.of(context).size.height;
           return FractionallySizedBox(
             heightFactor: 0.7, // 70% of screen
             child: _Frosted(

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:gptbanq/Models/investment/node_check_module_model.dart';
 import 'package:gptbanq/Models/status_model.dart';
 import 'package:gptbanq/Screens/support_ticket/model/create_ticket_model.dart';
 import 'package:gptbanq/Screens/support_ticket/model/support_ticket_chat_model.dart';

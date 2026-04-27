@@ -234,8 +234,8 @@ class TransactionSmallContainerWidget extends StatelessWidget {
 class TransactionTextRowWidget extends StatelessWidget {
   final String label;
   final String value;
-  VoidCallback? onTap;
-  Color valueColor;
+  final VoidCallback? onTap;
+  final Color valueColor;
 
   TransactionTextRowWidget({
     super.key,

@@ -8,13 +8,13 @@ class Inputuploadimage extends StatefulWidget {
   final TextEditingController controller;
   final String label, hint;
 
-  bool? isconirmpassword = false;
+  final bool? isconirmpassword;
 
-  String? password = '';
+  final String? password;
 
-  bool isEmail, ispassword;
+  final bool isEmail, ispassword;
 
-  bool? ishide = false;
+  final bool? ishide;
 
   final ontap;
 

@@ -25,8 +25,8 @@ import '../../widgets/main/transaction_user_data_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 class SendMoneyScreen extends StatefulWidget {
-  String? image, name, account, accountType, symbol;
-  String id;
+  final String? image, name, account, accountType, symbol;
+  final String id;
 
   SendMoneyScreen(
       {super.key,

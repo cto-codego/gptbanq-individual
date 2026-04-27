@@ -7,7 +7,7 @@ import '../../utils/input_fields/custom_color.dart';
 
 @immutable
 class SwiftTransactionDetailsWidget extends StatelessWidget {
-  SwiftTransactionDetailsWidget(
+  const SwiftTransactionDetailsWidget(
       {super.key,
       required this.trxDataMode,
       required this.amount,
@@ -39,35 +39,35 @@ class SwiftTransactionDetailsWidget extends StatelessWidget {
       required this.note,
       required this.onTap});
 
-  String trxDataMode;
-  String amount;
-  String beneficiaryName;
-  String beneficiaryCurrency;
-  String transactionDate;
-  String fee;
-  String status;
-  String accountHolder;
-  String reference;
-  String label;
-  String currency;
-  String beforeBalance;
-  String afterBalance;
-  String receiverIban;
-  String receiverBic;
-  String exchangeRate;
-  String exchangeAmount;
-  String yourTotal;
-  String recipientGets;
-  String exchangeFee;
-  String internationFee;
-  String receiverAccountHolder;
-  String transactionType;
-  String paymentMode;
-  String transactionId;
-  String convertAmount;
-  String trxMode;
-  String note;
-  VoidCallback onTap;
+  final String trxDataMode;
+  final String amount;
+  final String beneficiaryName;
+  final String beneficiaryCurrency;
+  final String transactionDate;
+  final String fee;
+  final String status;
+  final String accountHolder;
+  final String reference;
+  final String label;
+  final String currency;
+  final String beforeBalance;
+  final String afterBalance;
+  final String receiverIban;
+  final String receiverBic;
+  final String exchangeRate;
+  final String exchangeAmount;
+  final String yourTotal;
+  final String recipientGets;
+  final String exchangeFee;
+  final String internationFee;
+  final String receiverAccountHolder;
+  final String transactionType;
+  final String paymentMode;
+  final String transactionId;
+  final String convertAmount;
+  final String trxMode;
+  final String note;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -530,10 +530,10 @@ class TransactionSmallContainerWidget extends StatelessWidget {
 class TransactionTextRowWidget extends StatelessWidget {
   final String label;
   final String value;
-  VoidCallback? onTap;
-  Color valueColor;
-  bool feeDataShow;
-  VoidCallback? feeOnTap;
+  final VoidCallback? onTap;
+  final Color valueColor;
+  final bool feeDataShow;
+  final VoidCallback? feeOnTap;
 
   TransactionTextRowWidget({
     super.key,

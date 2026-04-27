@@ -7,7 +7,7 @@ class AssetsRes {
   AssetsRes._();
 
   static const String PROJECT_NAME = 'gptbanq';
-  static const String PROJECT_VERSION = '1.0.13+16';
+  static const String PROJECT_VERSION = '1.0.15+18';
   static const String FINGERPRINT = 'assets/svg/Fingerprint.svg';
   static const String ADD_PEOPLE = 'assets/svg/add-people.svg';
   static const String ADD_CIRCLE = 'assets/svg/add_circle.svg';

@@ -156,8 +156,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                       Text(
                                         state.giftCardGetFeeDataModel!.plan!
                                             .first.title
-                                            .toString() ??
-                                            "",
+                                            .toString(),
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black,
                                           fontSize: 14,
@@ -166,12 +165,11 @@ class _BuyGiftCardConfirmDetailsScreenState
                                       ),
                                       Expanded(
                                         child: Text(
-                                          '€${state.giftCardGetFeeDataModel!.plan!.first.fee}' ??
-                                              "",
+                                          '€${state.giftCardGetFeeDataModel!.plan!.first.fee}',
                                           textAlign: TextAlign.right,
                                           style: GoogleFonts.inter(
                                             color: CustomColor.black
-                                                .withOpacity(0.7),
+                                                .withValues(alpha: 0.7),
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
                                           ),
@@ -192,8 +190,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                       Text(
                                         state.giftCardGetFeeDataModel!
                                             .plan![1].title
-                                            .toString() ??
-                                            "",
+                                            .toString(),
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black,
                                           fontSize: 14,
@@ -205,7 +202,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                         textAlign: TextAlign.right,
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black
-                                              .withOpacity(0.7),
+                                              .withValues(alpha: 0.7),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -225,8 +222,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                       Text(
                                         state.giftCardGetFeeDataModel!
                                             .plan![2].title
-                                            .toString() ??
-                                            "",
+                                            .toString(),
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black,
                                           fontSize: 14,
@@ -238,7 +234,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                         textAlign: TextAlign.right,
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black
-                                              .withOpacity(0.7),
+                                              .withValues(alpha: 0.7),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -258,8 +254,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                       Text(
                                         state.giftCardGetFeeDataModel!
                                             .plan![3].title
-                                            .toString() ??
-                                            "",
+                                            .toString(),
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black,
                                           fontSize: 14,
@@ -271,7 +266,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                         textAlign: TextAlign.right,
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black
-                                              .withOpacity(0.7),
+                                              .withValues(alpha: 0.7),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),

@@ -50,12 +50,11 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
       _selectedCountry; // Stores the selected country information
   FocusNode myFocusNode = FocusNode();
   bool bordershoww = false;
-  bool _isCountryListLoaded =
-      false; // Indicates if country list has been loaded
   TextEditingController searchController = TextEditingController();
   List<CountryInfoModel> _countryList =
       []; // Country list to display in selector
   List<CountryInfoModel> filteredItems = []; // Filtered list based on search
+  bool _isCountryListLoaded = false;
 
   @override
   void initState() {
@@ -118,6 +117,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
           focusNode: myFocusNode,
           readOnly: true,
           onTap: () {
+            if (!_isCountryListLoaded) return;
             showModalBottomSheet(
                           useSafeArea: true,
               context: context,
@@ -125,7 +125,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
               enableDrag: true,
               isScrollControlled: true,
               backgroundColor: CustomColor.whiteColor,
-              barrierColor: Colors.black.withOpacity(0.2),
+              barrierColor: Colors.black.withValues(alpha: 0.2),
               useRootNavigator: true,
               builder: (context) {
                 return StatefulBuilder(

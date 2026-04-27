@@ -16,8 +16,8 @@ import '../../widgets/toast/custom_toast.dart';
 import 'login_face_verification_screen.dart';
 
 class LoginVerifyScreen extends StatefulWidget {
-  String? userId, token;
-  var loginCode;
+  final String? userId, token;
+  final dynamic loginCode;
 
   LoginVerifyScreen({
     super.key,

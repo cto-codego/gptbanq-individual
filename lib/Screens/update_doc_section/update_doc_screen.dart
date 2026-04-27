@@ -4,7 +4,7 @@ import 'package:gptbanq/Screens/update_doc_section/bloc/update_doc_repo.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanq/utils/assets.dart';
 import 'package:gptbanq/widgets/custom_image_widget.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -26,8 +26,6 @@ class UpdateDocScreen extends StatefulWidget {
 class _UpdateDocScreenState extends State<UpdateDocScreen> {
   // SNSMobileSDK? snsMobileSDK;
   bool completed = false;
-
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   final UpdateDocBloc _updateDocBloc = UpdateDocBloc();
   UpdateDocRepo updateDocRepo = UpdateDocRepo();
@@ -541,7 +539,7 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                               borderRadius:
                                                   BorderRadius.circular(52.58),
                                               color: CustomColor.errorColor
-                                                  .withOpacity(0.2),
+                                                  .withValues(alpha: 0.2),
                                               border: Border.all(
                                                   color: CustomColor.whiteColor,
                                                   width: 2)),

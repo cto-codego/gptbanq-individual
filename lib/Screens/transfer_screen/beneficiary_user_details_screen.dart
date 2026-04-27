@@ -16,7 +16,7 @@ class BeneficiaryUserDetailsScreen extends StatefulWidget {
     required this.userId,
   });
 
-  String userId;
+  final String userId;
 
   @override
   State<BeneficiaryUserDetailsScreen> createState() =>
@@ -138,7 +138,7 @@ class _BeneficiaryUserDetailsScreenState
                                                 color: details
                                                     ? CustomColor.black
                                                     : CustomColor.black
-                                                        .withOpacity(0.6),
+                                                        .withValues(alpha: 0.6),
                                                 fontSize: 13,
                                                 fontWeight: FontWeight.w400),
                                           ),
@@ -182,7 +182,7 @@ class _BeneficiaryUserDetailsScreenState
                                             style: GoogleFonts.inter(
                                                 color: details
                                                     ? CustomColor.black
-                                                        .withOpacity(0.6)
+                                                        .withValues(alpha: 0.6)
                                                     : CustomColor.black,
                                                 fontSize: 13,
                                                 fontWeight: FontWeight.w400),
@@ -208,7 +208,7 @@ class _BeneficiaryUserDetailsScreenState
                                             children: [
                                               BeneficiaryInfoWidget(
                                                 label: "Total sent",
-                                                title: "00" ?? "",
+                                                title: "00",
                                               ),
                                             ],
                                           ),
@@ -223,19 +223,19 @@ class _BeneficiaryUserDetailsScreenState
                                             children: [
                                               BeneficiaryInfoWidget(
                                                 label: "IBAN",
-                                                title: "asdfaskjdfjhh" ?? "",
+                                                title: "asdfaskjdfjhh",
                                               ),
                                               BeneficiaryInfoWidget(
                                                 label: "BIC/Swift",
-                                                title: "asdfaskjdfjhh" ?? "",
+                                                title: "asdfaskjdfjhh",
                                               ),
                                               BeneficiaryInfoWidget(
                                                 label: "Country/region",
-                                                title: "asdfaskjdfjhh" ?? "",
+                                                title: "asdfaskjdfjhh",
                                               ),
                                               BeneficiaryInfoWidget(
                                                 label: "Currency",
-                                                title: "asdfaskjdfjhh" ?? "",
+                                                title: "asdfaskjdfjhh",
                                               ),
                                             ],
                                           ),
@@ -271,7 +271,7 @@ class _BeneficiaryUserDetailsScreenState
                                                 style: GoogleFonts.inter(
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 15,
-                                                  color: CustomColor.transactionDetailsTextColor.withOpacity(0.7),
+                                                  color: CustomColor.transactionDetailsTextColor.withValues(alpha: 0.7),
                                                 ),
                                               ),
                                             ],
@@ -526,7 +526,7 @@ void copyToClipboard(BuildContext context, String textToCopy) {
 
 class BeneficiaryInfoWidget extends StatelessWidget {
   final String label;
-  String? title;
+  final String? title;
 
   BeneficiaryInfoWidget({
     super.key,
@@ -555,7 +555,7 @@ class BeneficiaryInfoWidget extends StatelessWidget {
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w500,
               fontSize: 15,
-              color: CustomColor.transactionDetailsTextColor.withOpacity(0.7),
+              color: CustomColor.transactionDetailsTextColor.withValues(alpha: 0.7),
             ),
           ),
         ],

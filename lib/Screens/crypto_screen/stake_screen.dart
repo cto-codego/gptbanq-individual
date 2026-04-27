@@ -127,7 +127,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withValues(alpha: 0.05),
                               ),
                               child: Column(
                                 // mainAxisAlignment:
@@ -243,7 +243,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withValues(alpha: 0.05),
                               ),
                               child: Column(
                                 children: [
@@ -390,7 +390,7 @@ class _StakingScreenState extends State<StakingScreen> {
                   ),
                 );
               })),
-      bottomNavigationBar: CustomBottomBar(index: 1),
+      // bottomNavigationBar: CustomBottomBar(index: 1),
     );
   }
 }

@@ -102,7 +102,7 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withValues(alpha: 0.05),
                               ),
                               child: Column(
                                 // mainAxisAlignment:
@@ -259,7 +259,7 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withValues(alpha: 0.05),
                               ),
                               child: const Column(
                                 // mainAxisAlignment:
@@ -287,7 +287,7 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                   ),
                 );
               })),
-      bottomNavigationBar: CustomBottomBar(index: 1),
+      // bottomNavigationBar: CustomBottomBar(index: 1),
     );
   }
 }

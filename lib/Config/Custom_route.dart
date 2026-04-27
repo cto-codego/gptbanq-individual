@@ -5,6 +5,8 @@ import 'package:gptbanq/Screens/Sign_up_screens/kyc/address_proof/address_proof_
 import 'package:gptbanq/Screens/Sign_up_screens/kyc/face_verify/face_proof_screen.dart';
 import 'package:gptbanq/Screens/currency_convert_screen/currency_exchange_dashboard_screen.dart';
 import 'package:gptbanq/Screens/investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
+import 'package:gptbanq/Screens/investment/cdg_usdc/cdgu_investment_dashboard_screen.dart';
+import 'package:gptbanq/Screens/investment/cdg_usdc/cdgu_masternode_dashboard_screen.dart';
 import 'package:gptbanq/Screens/investment/investment_screen.dart';
 import 'package:gptbanq/Screens/support_ticket/user_ticket/open_ticket_list_screen.dart';
 import 'package:gptbanq/Screens/support_ticket/user_ticket/user_ticket_check_screen.dart';
@@ -566,6 +568,24 @@ Route generatroutecustomRoute(
     case 'cdgInvestmentDashboardScreen':
       return PageTransition(
         child: CdgInvestmentDashboardScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'cdgUsdcInvestmentDashboardScreen':
+      return PageTransition(
+        child: CdgUsdcInvestmentDashboardScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'cdgUsdcMasternodeDashboardScreen':
+      return PageTransition(
+        child: CdgUsdcMasternodeDashboardScreen(),
         type: PageTransitionType.rightToLeft,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),

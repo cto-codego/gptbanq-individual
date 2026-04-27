@@ -105,7 +105,7 @@ class _CardCountryWidgetState extends State<CardCountryWidget> {
               enableDrag: true,
               isScrollControlled: true,
               backgroundColor: CustomColor.whiteColor,
-              barrierColor: Colors.black.withOpacity(0.2),
+              barrierColor: Colors.black.withValues(alpha: 0.2),
               useRootNavigator: true,
               builder: (context) {
                 return StatefulBuilder(

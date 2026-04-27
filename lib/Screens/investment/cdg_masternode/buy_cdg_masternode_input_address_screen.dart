@@ -23,7 +23,7 @@ class BuyCdgMasternodeInputAddressScreen extends StatefulWidget {
       required this.numberOfNode,
       required this.ibanId});
 
-  String deviceId, numberOfNode, ibanId;
+  final String deviceId, numberOfNode, ibanId;
 
   @override
   State<BuyCdgMasternodeInputAddressScreen> createState() =>

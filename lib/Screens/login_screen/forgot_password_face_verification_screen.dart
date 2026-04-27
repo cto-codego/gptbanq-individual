@@ -45,7 +45,6 @@ class _ForgotPasswordFaceVerificationScreenState
 
   MatchFacesImage? image1; // profile
   MatchFacesImage? image2; // live selfie
-  String _similarity = "nil";
   String _status = "";
 
   @override

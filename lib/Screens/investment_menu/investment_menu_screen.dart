@@ -13,6 +13,7 @@ import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/main/hub_popup_content.dart';
 import '../dashboard/bloc/dashboard_bloc.dart';
 import '../investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
+import '../investment/cdg_usdc/cdgu_investment_dashboard_screen.dart';
 import '../investment/investment_screen.dart';
 
 class InvestmentMenuScreen extends StatefulWidget {
@@ -103,8 +104,8 @@ class _InvestmentMenuScreenState extends State<InvestmentMenuScreen> {
                                             );
                                           }),
                                 ),
-                              // hideinvest visible if hideinvest==0 OR debug
-                              if (User.hideinvest == 0 || kDebugMode)
+                              // masternode visible if hideMasternode==1 OR debug
+                              if (User.hideMasternode == 1 || kDebugMode)
                                 _GridCard(
                                   iconPath: StaticAssets.masterNodeIcon,
                                   title: 'Virtual Master Node',
@@ -167,6 +168,20 @@ class _InvestmentMenuScreenState extends State<InvestmentMenuScreen> {
                                                 'cdgInvestmentDashboardScreen',
                                                 (route) => false);
                                           }),
+                                ),
+
+                              // CDG USDC visible if hidecdgu==0 OR debug
+                              // if (User.hidecdg == 0 || kDebugMode)
+                                _GridCard(
+                                  iconPath: StaticAssets.coinIcon,
+                                  title: 'CDG USDC',
+                                  onTap: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          CdgUsdcInvestmentDashboardScreen(),
+                                    ),
+                                  ),
                                 ),
 
                               // cloud mining visible if hideshocloudmine==0 OR debug

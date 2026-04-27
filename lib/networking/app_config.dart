@@ -4,7 +4,16 @@ class AppConfig {
       "https://api7645348654.codegotech.com/new_cardapi/"; // For cardapi
   static String subBaseUrl = "https://api7645348654.codegotech.com/new_cardapi";
   static String subBaseUrl2 = "https://api7645348654.codegotech.com/faceapi/";
+  static String analyticsBaseUrl =
+      "https://api7645348654.codegotech.com/analytics/";
 
+  //https://connect1.codegogroup.com
+  // static String baseUrl =
+  //     "https://connect1.codegogroup.com/new_cardapi/"; // For cardapi
+  // static String subBaseUrl = "https://connect1.codegogroup.com/new_cardapi";
+  // static String subBaseUrl2 = "https://connect1.codegogroup.com/faceapi/";
+  // static String analyticsBaseUrl =
+  //     "https://connect1.codegogroup.com/analytics/";
 
   static const String version = "/api/v1/";
   static const String authKey =
@@ -44,6 +53,8 @@ class AppConfig {
   static const String endPointdebitcard_order = 'debitcard_order';
 
   static const String endPointSendTransaction = 'crypto_withdraw';
+  static const String endPointSendTransactionBiometric =
+      'crypto_withdraw_bio_metric';
 
   static const String endPointNetwork = 'wcoin_getnetwork';
 
@@ -64,7 +75,7 @@ class AppConfig {
   static const String endPointSenmessage = 'sendMessage';
   static const String endPointReadmessages = 'readMessage';
 
-  static const String endPointSendinternalcoin = 'crypto_withdraw_beneficary';
+  // static const String endPointSendinternalcoin = 'crypto_withdraw_beneficary';
 
   static const String endPointGenerateqr = 'wcoin_generate_qrcode';
   static const String endPointlistofsavedaddress = 'wcoin_listaddress';
@@ -402,6 +413,7 @@ class AppConfig {
   /*cdg masternode section*/
   static const String cdgDeviceList = 'cdgs_listdevice';
   static const String cdgAccounts = 'cdgs_accounts';
+
   static const String cdgOrder = 'cdgs_order';
   static const String cdgDashboard = 'cdgs_dashboard';
   static const String cdgProfitLog = 'cdgs_profitLogs';
@@ -413,6 +425,16 @@ class AppConfig {
   static String cdgStakeGetOverview = 'cdgs_getOverview';
   static String cdgStakePayNow = 'cdgs_paynow';
   static String cdgUnStakeApi = 'cdgs_unstake';
+
+  /*cdg usdc section*/
+  static const String cdguDeviceList = 'cdgu_listdevice';
+  static const String cdguAccounts = 'cdgu_accounts';
+  static const String cdguDashboard = 'cdgu_dashboard';
+  static const String cdguCheckQrCode = 'cdgu_checkqrcode';
+  static const String cdguDeviceActive = 'cdgu_activate';
+  static const String cdguOrder = 'cdgu_order';
+  static const String cdguProfitLog = 'cdgu_profitLogs';
+  static const String cdguConvert = 'cdgu_convert';
 
   //profile section new pay with
   static String payWith = 'iban_updateFeesetiing';
@@ -440,6 +462,7 @@ class AppConfig {
   //device info
   static const String deiceInfo = 'device_info';
   static const String userCurrentLocation = 'sendLocation';
+  static const String analyticsTrack = 'track';
 
   //notification
   static const String updateNotificationStatus =

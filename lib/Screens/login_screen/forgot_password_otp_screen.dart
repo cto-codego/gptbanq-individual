@@ -7,7 +7,6 @@ import 'package:gptbanq/Screens/login_screen/reset_password_screen.dart';
 import 'package:gptbanq/constant_string/User.dart';
 import 'package:gptbanq/constant_string/constant_strings.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
-import 'package:gptbanq/utils/location_serveci.dart';
 import 'package:gptbanq/utils/user_data_manager.dart';
 import 'package:gptbanq/utils/validator.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -36,7 +35,7 @@ class ForgotPasswordOtpScreen extends StatefulWidget {
       required this.userId,
       required this.message});
 
-  String uniqueId, userId, message;
+  final String uniqueId, userId, message;
 
   @override
   State<ForgotPasswordOtpScreen> createState() =>
@@ -47,7 +46,6 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
   final _formkey = GlobalKey<FormState>();
   final String seonSessionId = const Uuid().v4();
   String _seonSession = 'Unknown';
-  bool _isLoading = false; // Add this state variable
 
   final _seonSdkFlutterPlugin = SeonSdkFlutterPlugin();
 
@@ -96,7 +94,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
         if (message.notification != null) {
           if (message.data['category'] == 'current-location') {
             if (await Permission.location.isGranted) {
-              LocationService().getCurrentLocation();
+              // LocationService().getCurrentLocation();
             }
           }
 
@@ -120,7 +118,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
       if (message.notification != null) {
         if (message.data['category'] == 'current-location') {
           if (await Permission.location.isGranted) {
-            LocationService().getCurrentLocation();
+            // LocationService().getCurrentLocation();
           }
         }
 
@@ -243,10 +241,6 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
 
   // Method to get fingerprint
   Future<void> getFingerprint() async {
-    setState(() {
-      _isLoading = true;
-    });
-
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
@@ -263,7 +257,6 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
       debugPrint(
           "Seon session ID ---------- ${Strings.appName}-$seonSessionId");
       debugPrint("Seon fingerprint ---------- $_seonSession");
-      _isLoading = false;
     });
   }
 
@@ -412,7 +405,7 @@ Future myBackgroundMessageHandler(RemoteMessage message) async {
     final dynamic data = message.data;
     if (message.data['category'] == 'current-location') {
       if (await Permission.location.isGranted) {
-        LocationService().getCurrentLocation();
+        // LocationService().getCurrentLocation();
       }
     }
 
@@ -427,7 +420,7 @@ Future myBackgroundMessageHandler(RemoteMessage message) async {
 
     if (message.data['category'] == 'current-location') {
       if (await Permission.location.isGranted) {
-        LocationService().getCurrentLocation();
+        // LocationService().getCurrentLocation();
       }
     }
   }

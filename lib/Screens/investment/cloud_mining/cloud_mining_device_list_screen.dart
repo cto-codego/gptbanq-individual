@@ -267,7 +267,7 @@ class _CloudMiningDeviceListScreenState
                   ),
                 );
               },
-              buttonText: buttonName ?? "Order Now",
+              buttonText: buttonName,
             ),
           ],
         ),

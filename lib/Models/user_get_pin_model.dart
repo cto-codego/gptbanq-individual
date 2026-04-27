@@ -33,6 +33,7 @@ class UserGetPinModel {
   int? hideshocloudmine;
   int? termsAndCon;
   int? supportTicket;
+  int? hideMasternode;
   String? termsAndConPdf;
 
   UserGetPinModel({
@@ -59,6 +60,7 @@ class UserGetPinModel {
     this.termsAndCon,
     this.termsAndConPdf,
     this.supportTicket,
+    this.hideMasternode,
   });
 
   factory UserGetPinModel.fromJson(Map<String, dynamic> json) =>
@@ -86,6 +88,7 @@ class UserGetPinModel {
         termsAndCon: json["termsAndCon"],
         termsAndConPdf: json["termsAndConPdf"],
         supportTicket: json["support_ticket"],
+        hideMasternode: json["hide_masternode"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -112,5 +115,6 @@ class UserGetPinModel {
         "termsAndCon": termsAndCon,
         "termsAndConPdf": termsAndConPdf,
         "support_ticket": supportTicket,
+        "hide_masternode": hideMasternode,
       };
 }

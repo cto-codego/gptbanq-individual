@@ -233,7 +233,7 @@ class CardTrx {
         symbol: json["symbol"] ?? "",
         created: json["created"] ?? "",
         image: json["image"] ?? "",
-        isShowMerchant: json["is_show_merchant"].toString() ?? "",
+        isShowMerchant: json["is_show_merchant"].toString(),
       );
 
   Map<String, dynamic> toJson() => {

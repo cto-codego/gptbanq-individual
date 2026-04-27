@@ -54,8 +54,6 @@ class _SuccessWidgetState extends State<SuccessWidget> {
         return StaticAssets.errorDialog; // Assuming you have an error icon
       case SuccessImageType.warning:
         return StaticAssets.warningDialog; // Assuming you have a warning icon
-      default:
-        return StaticAssets.warningDialog; // Fallback icon if needed
     }
   }
 
@@ -67,8 +65,6 @@ class _SuccessWidgetState extends State<SuccessWidget> {
         return 'svg'; // Assuming you have an error icon
       case SuccessImageType.warning:
         return 'svg'; // Assuming you have a warning icon
-      default:
-        return 'svg'; // Fallback icon if needed
     }
   }
 

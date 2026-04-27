@@ -2,12 +2,12 @@ part of 'wallet_transfer_bloc.dart';
 
 @immutable
 class WalletTransferState {
-  SendmoneyModel? sendmoneyModel;
-  PushModel? pushModel;
-  bool? isloading;
-  RegulaModel? regulaModel;
-  StatusModel? statusModel;
-  WalletTransferIbanListModel? walletTransferIbanListModel;
+  final SendmoneyModel? sendmoneyModel;
+  final PushModel? pushModel;
+  final bool? isloading;
+  final RegulaModel? regulaModel;
+  final StatusModel? statusModel;
+  final WalletTransferIbanListModel? walletTransferIbanListModel;
 
   WalletTransferState({
     this.isloading,

@@ -41,7 +41,7 @@ class _LoginFaceVerificationScreenState
 
   MatchFacesImage? image1; // profile
   MatchFacesImage? image2; // live selfie
-  String _similarity = "nil";
+  final String _similarity = "nil";
   String _status = "";
 
   @override

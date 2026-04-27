@@ -43,42 +43,11 @@ class PermissionManager {
     bool forceShowBottomSheet = false,
   }) async {
     final manager = PermissionManager();
-    final permissionStates = {
-      'battery': false,
-      'biometrics': false,
-      'location': false,
-      'phone': false,
-    };
 
     // Collect data
-    final data = await manager.collectDataWithPermissions(context);
-
-    // Check for missing data
-    bool hasMissingData = false;
-    if (data['battery']?.containsKey('error') ?? true) {
-      permissionStates['battery'] = false;
-      hasMissingData = true;
-    } else {
-      permissionStates['battery'] = true;
-    }
-    if (data['biometrics']?.containsKey('error') ?? true) {
-      permissionStates['biometrics'] = false;
-      hasMissingData = true;
-    } else {
-      permissionStates['biometrics'] = true;
-    }
-    if (data['location']?.containsKey('error') ?? true) {
-      permissionStates['location'] = false;
-      hasMissingData = true;
-    } else {
-      permissionStates['location'] = true;
-    }
-    if (data['carrierInfo']?.containsKey('error') ?? true) {
-      permissionStates['phone'] = false;
-      hasMissingData = true;
-    } else {
-      permissionStates['phone'] = true;
-    }
+    final data = await manager.collectDataWithPermissions();
+    final permissionStates = manager._buildPermissionStates(data);
+    final hasMissingData = permissionStates.containsValue(false);
 
     // Convert data to JSON and call callback
     final jsonData = jsonEncode(data);
@@ -89,22 +58,31 @@ class PermissionManager {
       await _showPermissionBottomSheet(context, permissionStates,
           (permission, value) async {
         await manager._handlePermissionToggle(permission, value);
-        final newData = await manager.collectDataWithPermissions(context);
+        final newData = await manager.collectDataWithPermissions();
         onDataCollected?.call(jsonEncode(newData));
+        return manager._buildPermissionStates(newData)[permission] ?? false;
       });
     }
   }
 
-  Future<Map<String, dynamic>> collectDataWithPermissions(
-      BuildContext context) async {
+  Map<String, bool> _buildPermissionStates(Map<String, dynamic> data) {
+    return {
+      'battery': !(data['battery']?.containsKey('error') ?? true),
+      'biometrics': !(data['biometrics']?.containsKey('error') ?? true),
+      'location': !(data['location']?.containsKey('error') ?? true),
+      'phone': !(data['carrierInfo']?.containsKey('error') ?? true),
+    };
+  }
+
+  Future<Map<String, dynamic>> collectDataWithPermissions() async {
     final data = <String, dynamic>{};
 
     await _collectDeviceInfo(data);
-    await _collectBatteryInfo(data, context);
-    await _collectBiometricInfo(data, context);
-    await _collectLocationAndNetworkInfo(data, context);
-    await _collectPublicIPAndVPNStatus(data, context);
-    await _collectCarrierInfo(data, context);
+    await _collectBatteryInfo(data);
+    await _collectBiometricInfo(data);
+    await _collectLocationAndNetworkInfo(data);
+    await _collectPublicIPAndVPNStatus(data);
+    await _collectCarrierInfo(data);
 
     return data;
   }
@@ -120,8 +98,7 @@ class PermissionManager {
     }
   }
 
-  Future<void> _collectBatteryInfo(
-      Map<String, dynamic> data, BuildContext context) async {
+  Future<void> _collectBatteryInfo(Map<String, dynamic> data) async {
     try {
       final batteryLevel = await _battery.batteryLevel;
       final batteryStatus = await _battery.batteryState;
@@ -139,8 +116,7 @@ class PermissionManager {
     }
   }
 
-  Future<void> _collectBiometricInfo(
-      Map<String, dynamic> data, BuildContext context) async {
+  Future<void> _collectBiometricInfo(Map<String, dynamic> data) async {
     try {
       final bioSupported = await _auth.isDeviceSupported();
       final availableBiometrics = await _auth.getAvailableBiometrics();
@@ -171,15 +147,22 @@ class PermissionManager {
     }
   }
 
-  Future<void> _collectLocationAndNetworkInfo(
-      Map<String, dynamic> data, BuildContext context) async {
+  Future<void> _collectLocationAndNetworkInfo(Map<String, dynamic> data) async {
     try {
       final serviceEnabled = await _geolocator.isLocationServiceEnabled();
       final locationPermission = await _geolocator.checkPermission();
 
-      if (serviceEnabled &&
-          (locationPermission == LocationPermission.always ||
-              locationPermission == LocationPermission.whileInUse)) {
+      if (!serviceEnabled) {
+        data['location'] = {'error': 'Location service not enabled'};
+        data['network'] = {'error': 'Location service not enabled'};
+        return;
+      }
+
+      final hasLocationPermission =
+          locationPermission == LocationPermission.always ||
+              locationPermission == LocationPermission.whileInUse;
+
+      if (hasLocationPermission) {
         final position = await _geolocator.getCurrentPosition();
         data['location'] = {
           'latitude': position.latitude,
@@ -192,7 +175,11 @@ class PermissionManager {
           'timestamp': position.timestamp.toIso8601String(),
         };
 
-        final connectivityResult = await _connectivity.checkConnectivity();
+        final connectivityResults = await _connectivity.checkConnectivity();
+        final activeConnection = connectivityResults.firstWhere(
+          (r) => r != ConnectivityResult.none,
+          orElse: () => ConnectivityResult.none,
+        );
         String? wifiName;
         try {
           wifiName = await _networkInfo.getWifiName();
@@ -201,7 +188,7 @@ class PermissionManager {
         }
 
         data['network'] = {
-          'connectionType': connectivityResult.toString(),
+          'connectionType': activeConnection.toString(),
           'wifiName': wifiName,
         };
       } else {
@@ -214,15 +201,21 @@ class PermissionManager {
     }
   }
 
-  Future<void> _collectPublicIPAndVPNStatus(
-      Map<String, dynamic> data, BuildContext context) async {
+  Future<void> _collectPublicIPAndVPNStatus(Map<String, dynamic> data) async {
     try {
-      final connectivityResult = await _connectivity.checkConnectivity();
-      if (connectivityResult == ConnectivityResult.none) {
+      final connectivityResults = await _connectivity.checkConnectivity();
+      final hasNetwork =
+          connectivityResults.any((r) => r != ConnectivityResult.none);
+      if (!hasNetwork) {
         data['publicIP'] = {'error': 'No internet connection'};
         data['vpnStatus'] = {'error': 'No internet connection'};
         return;
       }
+
+      final activeConnection = connectivityResults.firstWhere(
+        (r) => r != ConnectivityResult.none,
+        orElse: () => ConnectivityResult.none,
+      );
 
       String? localIP;
       try {
@@ -231,32 +224,26 @@ class PermissionManager {
         debugPrint('Failed to get local IP: $e');
       }
 
-      final ipv4 = await Ipify.ipv4().timeout(Duration(seconds: 5));
-      final ipv6 = await Ipify.ipv64()
-          .timeout(Duration(seconds: 5))
-          .catchError((_) => null);
+      final ipv4 = await Ipify.ipv4().timeout(const Duration(seconds: 5));
+      String? ipv6;
+      try {
+        ipv6 = await Ipify.ipv64().timeout(const Duration(seconds: 5));
+      } catch (_) {
+        ipv6 = null;
+      }
       data['publicIP'] = {
         'ipv4': ipv4,
         'ipv6': ipv6,
       };
 
       // VPN detection using ConnectionStatusSingleton logic
-      bool? isVPN;
-      if (connectivityResult == ConnectivityResult.mobile) {
-        isVPN = false;
-      } else if (connectivityResult == ConnectivityResult.wifi) {
-        isVPN = false;
-      } else if (connectivityResult == ConnectivityResult.vpn) {
-        isVPN = true;
-      } else {
-        isVPN = false;
-      }
+      final isVPN = connectivityResults.contains(ConnectivityResult.vpn);
       bool hasInternet = await _checkInternetConnection();
       data['vpnStatus'] = {
         'isVPNActive': isVPN,
         'localIP': localIP,
         'hasInternet': hasInternet,
-        'connectionType': connectivityResult.toString(),
+        'connectionType': activeConnection.toString(),
       };
     } catch (e) {
       data['publicIP'] = {'error': e.toString()};
@@ -276,28 +263,40 @@ class PermissionManager {
     }
   }
 
-  Future<void> _collectCarrierInfo(
-      Map<String, dynamic> data, BuildContext context) async {
+  Future<void> _collectCarrierInfo(Map<String, dynamic> data) async {
     try {
-      // Get current position
-      Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
-
-      // Get country from coordinates
-      List<Placemark> placemarks = await placemarkFromCoordinates(
-        position.latitude,
-        position.longitude,
-      );
-
       final carrierInfo = await MobileOperatorInfo().getMobileOperatorInfo();
+      String? countryCode = carrierInfo.mobileCountryCode;
+
+      try {
+        final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+        final permission = await Geolocator.checkPermission();
+        final hasLocationPermission = permission == LocationPermission.always ||
+            permission == LocationPermission.whileInUse;
+
+        if (serviceEnabled && hasLocationPermission) {
+          final position = await Geolocator.getCurrentPosition(
+            locationSettings:
+                const LocationSettings(accuracy: LocationAccuracy.high),
+          );
+
+          final placemarks = await placemarkFromCoordinates(
+            position.latitude,
+            position.longitude,
+          );
+
+          if (placemarks.isNotEmpty) {
+            countryCode = placemarks.first.isoCountryCode ?? countryCode;
+          }
+        }
+      } catch (_) {
+        // Keep carrier data even when live location lookup is unavailable.
+      }
 
       if (Platform.isAndroid) {
         data['carrierInfo'] = {
           'carrierName': carrierInfo.networkOperatorName,
-          'countryCode': placemarks.isNotEmpty
-              ? placemarks.first.isoCountryCode
-              : carrierInfo.mobileCountryCode,
+          'countryCode': countryCode,
           'mobileCountryCode': carrierInfo.mobileCountryCode,
           'mobileNetworkCode': carrierInfo.mobileNetworkCode,
         };
@@ -314,28 +313,41 @@ class PermissionManager {
     }
   }
 
-  Future<void> _handlePermissionToggle(String permission, bool value) async {
-    if (!value) return; // Only handle enabling permissions
+  Future<bool> _handlePermissionToggle(String permission, bool value) async {
+    if (!value) return false; // Only handle enabling permissions
 
     switch (permission) {
       case 'location':
-        final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+        var serviceEnabled = await Geolocator.isLocationServiceEnabled();
         if (!serviceEnabled) {
           await Geolocator.openLocationSettings();
-          return;
+          serviceEnabled = await Geolocator.isLocationServiceEnabled();
+          if (!serviceEnabled) {
+            return false;
+          }
         }
-        final permissionStatus = await Geolocator.requestPermission();
+
+        var permissionStatus = await Geolocator.checkPermission();
+        if (permissionStatus == LocationPermission.denied) {
+          permissionStatus = await Geolocator.requestPermission();
+        }
+
         if (permissionStatus == LocationPermission.deniedForever) {
           await openAppSettings();
+          return false;
         }
-        break;
+
+        return permissionStatus == LocationPermission.always ||
+            permissionStatus == LocationPermission.whileInUse;
     }
+
+    return false;
   }
 
   static Future<void> _showPermissionBottomSheet(
     BuildContext context,
     Map<String, bool> permissionStates,
-    Function(String, bool) onPermissionChanged,
+    Future<bool> Function(String, bool) onPermissionChanged,
   ) async {
     await showModalBottomSheet(
       useSafeArea: true,
@@ -354,7 +366,7 @@ class PermissionManager {
 
 class _PermissionBottomSheet extends StatefulWidget {
   final Map<String, bool> permissionStates;
-  final Function(String, bool) onPermissionChanged;
+  final Future<bool> Function(String, bool) onPermissionChanged;
 
   const _PermissionBottomSheet({
     required this.permissionStates,
@@ -472,13 +484,17 @@ class _PermissionBottomSheetState extends State<_PermissionBottomSheet> {
       ),
       trailing: Switch(
         activeThumbColor: CustomColor.primaryColor,
-        activeTrackColor: CustomColor.primaryColor.withOpacity(0.2),
-        inactiveTrackColor: CustomColor.black.withOpacity(0.2),
-        inactiveThumbColor: CustomColor.black.withOpacity(0.5),
+        activeTrackColor: CustomColor.primaryColor.withValues(alpha: 0.2),
+        inactiveTrackColor: CustomColor.black.withValues(alpha: 0.2),
+        inactiveThumbColor: CustomColor.black.withValues(alpha: 0.5),
         value: _permissionStates[permissionKey] ?? false,
-        onChanged: (value) {
-          setState(() => _permissionStates[permissionKey] = value);
-          widget.onPermissionChanged(permissionKey, value);
+        onChanged: (value) async {
+          final updatedValue = await widget.onPermissionChanged(
+            permissionKey,
+            value,
+          );
+          if (!mounted) return;
+          setState(() => _permissionStates[permissionKey] = updatedValue);
         },
       ),
     );

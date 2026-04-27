@@ -62,8 +62,6 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
         return StaticAssets.errorDialog; // Assuming you have an error icon
       case SuccessImageType.warning:
         return StaticAssets.warningDialog; // Assuming you have a warning icon
-      default:
-        return StaticAssets.warningDialog; // Fallback icon if needed
     }
   }
 
@@ -75,8 +73,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
         return 'svg'; // Assuming you have an error icon
       case SuccessImageType.warning:
         return 'svg'; // Assuming you have a warning icon
-      default:
-        return 'svg'; // Fallback icon if needed
+
     }
   }
 
@@ -137,7 +134,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                               '200 EUR',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha: 0.7),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -163,7 +160,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                               '50 CDG',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha: 0.7),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -189,7 +186,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                               '20,00 EUR',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha: 0.7),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -215,7 +212,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                               '220,00 EUR',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha: 0.7),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),

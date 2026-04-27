@@ -23,13 +23,13 @@ class CardLimitSheetWidget extends StatefulWidget {
     this.cardLimitId,
   });
 
-  String editType;
-  String trxType;
-  String period;
-  String currency;
-  String maxAmount;
-  String maxAttempts;
-  String? cardLimitId;
+  final String editType;
+  final String trxType;
+  final String period;
+  final String currency;
+  final String maxAmount;
+  final String maxAttempts;
+  final String? cardLimitId;
 
   @override
   State<CardLimitSheetWidget> createState() => _CardLimitSheetWidgetState();

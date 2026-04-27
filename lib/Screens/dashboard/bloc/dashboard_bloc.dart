@@ -321,7 +321,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
       try {
         if (ConnectivityManager.isNetworkAvailable) {
-          dynamic data = await _dashboardRespotary.approveTransaction(
+          final TransactionApprovedModel data =
+              await _dashboardRespotary.approveTransaction(
               completed: event.completed, uniqueId: event.uniqueId);
 
           emit(state.update(isloading: false, transactionApprovedModel: data));

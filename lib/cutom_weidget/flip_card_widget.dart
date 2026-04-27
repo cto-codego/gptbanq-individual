@@ -65,7 +65,7 @@ class _CreditCardWidgetState extends State<CreditCardWidget> {
         alignment: Alignment.center,
         children: [
           Image.network(
-            widget.cardImage ?? "",
+            widget.cardImage,
             fit: BoxFit.cover,
             loadingBuilder: (BuildContext context, Widget child,
                 ImageChunkEvent? loadingProgress) {

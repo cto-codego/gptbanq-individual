@@ -117,12 +117,24 @@ class Device {
   final String? serialNumber;
   final String? status;
   final String? image;
+    final int? contractPhase;
+    final String? profitPerDay;
+    final String? phase;
+    final int? daysActive;
+    final int? daysRemaining;
+    final int? phase2In;
 
   Device({
     this.orderId,
     this.serialNumber,
     this.status,
     this.image,
+        this.contractPhase,
+        this.profitPerDay,
+        this.phase,
+        this.daysActive,
+        this.daysRemaining,
+        this.phase2In,
   });
 
   factory Device.fromJson(Map<String, dynamic> json) => Device(
@@ -130,6 +142,12 @@ class Device {
         serialNumber: json["serial_number"],
         status: json["status"],
         image: json["image"],
+                contractPhase: json["contract_phase"],
+                profitPerDay: json["profit_per_day"],
+                phase: json["phase"],
+                daysActive: json["days_active"],
+                daysRemaining: json["days_remaining"],
+                phase2In: json["phase2_in"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -137,5 +155,11 @@ class Device {
         "serial_number": serialNumber,
         "status": status,
         "image": image,
+                "contract_phase": contractPhase,
+                "profit_per_day": profitPerDay,
+                "phase": phase,
+                "days_active": daysActive,
+                "days_remaining": daysRemaining,
+                "phase2_in": phase2In,
       };
 }

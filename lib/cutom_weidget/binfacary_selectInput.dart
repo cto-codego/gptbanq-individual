@@ -62,7 +62,7 @@ class _BinificarySelectinputState extends State<BinificarySelectinput> {
                     enableDrag: true,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,
-                    barrierColor: Colors.black.withOpacity(0.7),
+                    barrierColor: Colors.black.withValues(alpha: 0.7),
                     useRootNavigator: true,
                     builder: (context) {
                       return StatefulBuilder(builder: (buildContext,

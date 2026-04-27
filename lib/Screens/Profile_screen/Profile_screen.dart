@@ -164,7 +164,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 child: imageUrl == null
                     ? Icon(Icons.person,
-                        size: 48, color: CustomColor.black.withOpacity(0.3))
+                        size: 48, color: CustomColor.black.withValues(alpha: 0.3))
                     : null,
               ),
               Positioned(
@@ -216,7 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xffE3FFEA).withOpacity(0.1),
+                        color: const Color(0xffE3FFEA).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: const Color(0xffAEEBBD)),
                       ),
@@ -243,7 +243,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Text(
                         'My Balance',
                         style: GoogleFonts.inter(
-                          color: CustomColor.black.withOpacity(0.5),
+                          color: CustomColor.black.withValues(alpha: 0.5),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
@@ -462,7 +462,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF0A52E1).withOpacity(0.1),
+                              color: const Color(0xFF0A52E1).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -482,7 +482,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
-                          color: CustomColor.black.withOpacity(0.7),
+                          color: CustomColor.black.withValues(alpha: 0.7),
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                         ),
@@ -549,7 +549,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                      color: CustomColor.black.withOpacity(0.7),
+                      color: CustomColor.black.withValues(alpha: 0.7),
                       fontSize: 13,
                       fontWeight: FontWeight.w400,
                     ),

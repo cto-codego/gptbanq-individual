@@ -8,7 +8,6 @@ import 'package:gptbanq/Screens/Profile_screen/Profile_screen.dart';
 import 'package:gptbanq/constant_string/User.dart';
 import 'package:gptbanq/cutom_weidget/cutom_progress_bar.dart';
 
-import '../../cutom_weidget/custom_navigationBar.dart';
 import '../dashboard/bloc/dashboard_bloc.dart';
 
 class CardRequestScreen extends StatefulWidget {
@@ -141,7 +140,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                       ),
                     );
                   })),
-          bottomNavigationBar: CustomBottomBar(index: 3),
+          // bottomNavigationBar: CustomBottomBar(index: 3),
         ));
   }
 

@@ -4,7 +4,6 @@ import 'package:gptbanq/widgets/main_logo_widget.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:upgrader/upgrader.dart';
@@ -14,7 +13,6 @@ import 'package:gptbanq/Config/bloc/app_bloc.dart';
 import 'package:gptbanq/Screens/no_network_connection/Location_denied.dart';
 import 'package:gptbanq/Screens/no_network_connection/no_network_connection.dart';
 import 'package:gptbanq/utils/input_fields/custom_color.dart';
-import 'package:gptbanq/utils/location_serveci.dart';
 import 'package:gptbanq/utils/user_data_manager.dart';
 import 'package:gptbanq/widgets/success/success_widget.dart';
 
@@ -29,8 +27,6 @@ class LoaderScreen extends StatefulWidget {
 }
 
 class _LoaderScreenState extends State<LoaderScreen> {
-  // Owned instances
-  final _firebaseMessaging = FirebaseMessaging.instance;
   final _appBloc = AppBloc();
 
   // final _appRespo = AppRespo();
@@ -79,7 +75,6 @@ class _LoaderScreenState extends State<LoaderScreen> {
 
     // Existing flow
     // _appRespo.getUserStatus();
-    _initFcmListeners();
 
     // 2) Check updates first
     final redirected = await _checkForUpdateAndMaybeRedirect();
@@ -104,34 +99,6 @@ class _LoaderScreenState extends State<LoaderScreen> {
       debugPrint('Upgrader check failed: $e');
     }
     return false;
-  }
-
-  void _initFcmListeners() {
-    _firebaseMessaging.requestPermission(alert: true, badge: true, sound: true);
-
-    _firebaseMessaging.getToken().then((t) {
-      if (t != null) debugPrint('FCM token: $t');
-    });
-
-    FirebaseMessaging.onMessage.listen((m) {
-      final body = m.notification?.body;
-      if (body != null) debugPrint('onMessage: $body');
-    });
-
-    FirebaseMessaging.onMessageOpenedApp.listen((m) {
-      final body = m.notification?.body;
-      if (body != null) debugPrint('onMessageOpenedApp: $body');
-      // handle deep links via m.data if required
-    });
-
-    _firebaseMessaging.getInitialMessage().then((m) {
-      final category = m?.data['category'] as String?;
-      if (category == 'current-location') {
-        // handle cold-start deep link if needed
-      }
-    });
-
-    FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
   }
 
   // ---------------- UI helpers ----------------
@@ -282,25 +249,5 @@ class _LoaderScreenState extends State<LoaderScreen> {
 
   void _goNamed(String routeName) {
     Navigator.pushNamedAndRemoveUntil(context, routeName, (_) => false);
-  }
-}
-
-// --------- FCM background handler (top-level) ---------
-@pragma('vm:entry-point')
-Future<void> myBackgroundMessageHandler(RemoteMessage message) async {
-  final data = message.data;
-  if (data.isNotEmpty) {
-    debugPrint('BG data category: ${data['category']}');
-    if (data['category'] == 'current-location') {
-      LocationService().getbgcurruntlocation();
-    }
-  }
-
-  final notification = message.notification;
-  if (notification != null) {
-    debugPrint('BG notification category: ${data['category']}');
-    if (data['category'] == 'current-location') {
-      // Optionally gate location access here.
-    }
   }
 }

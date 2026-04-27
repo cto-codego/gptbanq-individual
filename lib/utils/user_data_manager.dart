@@ -914,44 +914,7 @@ class UserDataManager {
   Future<void> clearUserSessionData() async {
     final storage = SecureSt().getInstance();
 
-    final keysToDelete = [
-      ConstantStrings.USER_ID_KEY,
-      ConstantStrings.USER_ID_TOKEN,
-      ConstantStrings.MOBILE_NUMBER_KEY,
-      ConstantStrings.PINK_KEY,
-      'chatid',
-      'ticketToken',
-      'fixedImei',
-      'username',
-      'long',
-      'let',
-      'userImage',
-      'similarityUserImage',
-      'similarity',
-      'similarityImage',
-      'idCardFrontsPath',
-      'idCardBackPath',
-      'passportImagePath',
-      'addressImagePath',
-      'userIban',
-      'ibanData',
-      'sumSubToken',
-      'statusMessage',
-      'statusTitle',
-      'email',
-      'uniqueId',
-      'userId',
-      'card',
-      'cardId',
-      'cardNumber',
-      'cardIban',
-      'amount',
-      // ... add more keys if needed
-    ];
-
-    for (final key in keysToDelete) {
-      await storage.delete(key: key);
-    }
+    await storage.deleteAll();
 
     debugPrint("✅ User session data cleared.");
   }
